@@ -1,0 +1,497 @@
+<div class="slide" id="slide-6">
+  <div class="slide-grid full">
+    <div class="canvas">
+  <div class="slide-header">
+    <div class="slide-eyebrow">План 09 · штат минимум для GMP</div>
+    <div class="slide-title">Полный список штата</div>
+    <div class="slide-desc">
+      Минимально необходимый штат для прохождения GMP-инспекции и работы в режиме Сц.2 (с собственным синтезом АФС).
+      {{stats.sc1_staff}} штатных для Сц.1 (розлив) + 5 аппаратчиков синтеза + 9 позиций аутсорса. Зарплаты по hh.ru СПб / Ленобласть.
+    </div>
+  </div>
+
+      <!-- Сводка -->
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:24px;">
+<div class="stat-cell"><div class="stat-label">Полный штат</div><div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--ds-ink-1);font-feature-settings:'tnum';">{{stats.total}} чел</div><div style="font-size:11px;color:var(--ink-3);margin-top:4px;">{{stats.staff}} штат + {{stats.outsource}} аутсорс</div></div>
+<div class="stat-cell"><div class="stat-label">Розлив · Сц.1</div><div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--ds-ink-1);font-feature-settings:'tnum';">{{stats.sc1_staff}} чел</div><div style="font-size:11px;color:var(--ink-3);margin-top:4px;">штатные, GMP-минимум</div></div>
+<div class="stat-cell"><div class="stat-label">Синтез · Сц.2</div><div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--ds-ink-1);font-feature-settings:'tnum';">+{{stats.synth}} чел</div><div style="font-size:11px;color:var(--ink-3);margin-top:4px;">аппаратчики синтеза АФС</div></div>
+<div class="stat-cell"><div class="stat-label">Аутсорс</div><div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--ds-ink-1);font-feature-settings:'tnum';">{{stats.outsource}}</div><div style="font-size:11px;color:var(--ink-3);margin-top:4px;">параллельно, не в штате</div></div>
+<div class="stat-cell"><div class="stat-label">Взносы 30%</div><div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--ds-ink-1);font-feature-settings:'tnum';">+{{stats.contrib_mln}} млн</div><div style="font-size:11px;color:var(--ink-3);margin-top:4px;">₽/мес · стандарт РФ</div></div>
+<div class="stat-cell accent"><div class="stat-label">ФОТ полный</div><div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--accent-dark);font-feature-settings:'tnum';">{{stats.full_mln}} млн</div><div style="font-size:11px;color:var(--ink-3);margin-top:4px;">₽/мес · ФОТ 5,29 + взносы 1,59 + аутсорс 1,09</div></div>
+      </div>
+
+      <!-- БЛОК 1: Ключевые GMP -->
+      <div class="section-header">БЛОК 1 · Ключевые GMP-лица (не совмещаются по п. 2.6)</div>
+      <table class="staff-table">
+        <thead><tr>
+          <th style="width: 40px;">#</th>
+          <th style="width: 280px;">Должность</th>
+          <th>Чем занимается</th>
+          <th style="width: 160px;">Конечный продукт</th>
+          <th style="width: 100px;">Зона</th>
+          <th style="width: 100px; text-align: right;">ЗП, ₽/мес</th>
+          <th style="width: 110px;">GMP</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><div class="role-name">Генеральный директор</div><div class="role-why">совмещает коммерческую функцию</div></td>
+            <td>Стратегия, представительство, крупные сделки, отношения с регулятором и инвестором</td>
+            <td>Разрешения, партнёрства, финансирование</td>
+            <td><span class="zone-badge" style="background:var(--cls-cnc-bg);">Офис</span></td>
+            <td style="text-align: right; font-weight: 700;">1 700 000</td>
+            <td><span class="gmp-badge gmp-no">не обязателен</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><div class="role-name">Директор по производству (Head of Production)</div><div class="role-why">п. 2.7 · отделён от Head of QC</div></td>
+            <td>Планы выпуска, SOP, валидация процессов, контроль смен</td>
+            <td>Произведённая серия, документация</td>
+            <td><span class="zone-badge" style="background:var(--cls-cnc-bg);">Офис</span></td>
+            <td style="text-align: right; font-weight: 700;">350 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><div class="role-name">Head of Quality Control</div><div class="role-why">п. 2.8 · отделён от Производства</div></td>
+            <td>Руководство ОКК, утверждение методов контроля, выпуск серий</td>
+            <td>Сертификат качества, разрешение на выпуск</td>
+            <td><span class="zone-badge" style="background:var(--cls-d-bg);">Лаб. ОКК</span></td>
+            <td style="text-align: right; font-weight: 700;">300 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><div class="role-name">Уполномоченное лицо (QP)</div><div class="role-why">п. 2.6 · юр. ответственность за выпуск</div></td>
+            <td>Финальная подпись на выпуск каждой серии, расследование отклонений</td>
+            <td>Разрешение на обращение препарата</td>
+            <td><span class="zone-badge" style="background:var(--cls-cnc-bg);">Офис</span></td>
+            <td style="text-align: right; font-weight: 700;">300 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- БЛОК 2: Производство -->
+      <div class="section-header">БЛОК 2 · Производство (1 смена)</div>
+      <table class="staff-table">
+        <thead><tr>
+          <th style="width: 40px;">#</th>
+          <th style="width: 280px;">Должность</th>
+          <th>Чем занимается</th>
+          <th style="width: 160px;">Конечный продукт</th>
+          <th style="width: 100px;">Зона</th>
+          <th style="width: 100px; text-align: right;">ЗП, ₽/мес</th>
+          <th style="width: 110px;">GMP</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>5</td>
+            <td><div class="role-name">Технолог / начальник смены</div><div class="role-why">организация смены, отчёты</div></td>
+            <td>Планирование смены, контроль операций, запись параметров, отчётность</td>
+            <td>Сменный журнал, протоколы серий</td>
+            <td><span class="zone-badge" style="background:var(--cls-c-bg);">Приготовление C</span></td>
+            <td style="text-align: right; font-weight: 700;">170 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><div class="role-name">Оператор подготовки растворов</div><div class="role-why">работа с компаундером</div></td>
+            <td>Загрузка АФС в компаундер, добавление буферов, перемешивание, стер. фильтрация</td>
+            <td>Стерильный раствор к розливу</td>
+            <td><span class="zone-badge" style="background:var(--cls-c-bg);">Приготовление C</span></td>
+            <td style="text-align: right; font-weight: 700;">120 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><div class="role-name">Оператор линии розлива 1</div><div class="role-why">работа через перчатки RABS</div></td>
+            <td>Загрузка пустых картриджей, запуск линии, контроль дозирования, замена фильтров</td>
+            <td>Заполненные картриджи с препаратом</td>
+            <td><span class="zone-badge" style="background:var(--cls-a-bg);">A в B RABS</span></td>
+            <td style="text-align: right; font-weight: 700;">110 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><div class="role-name">Оператор линии розлива 2</div><div class="role-why">сменщик + разгрузка</div></td>
+            <td>Разгрузка заполненных картриджей, передача на инспекцию, уборка RABS</td>
+            <td>Партия картриджей к инспекции</td>
+            <td><span class="zone-badge" style="background:var(--cls-a-bg);">A в B RABS</span></td>
+            <td style="text-align: right; font-weight: 700;">110 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td><div class="role-name">Оператор визуальной инспекции</div><div class="role-why">выбраковка дефектов</div></td>
+            <td>100% визуальный контроль каждого картриджа на включения, уровень, целостность</td>
+            <td>Прошедшие инспекцию картриджи</td>
+            <td><span class="zone-badge" style="background:var(--cls-c-bg);">Инспекция C</span></td>
+            <td style="text-align: right; font-weight: 700;">110 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td><div class="role-name">Сборщик шприц-ручек</div><div class="role-why">работа со сборочным автоматом</div></td>
+            <td>Загрузка картриджей и корпусов в сборочный автомат, выборочный контроль сборки</td>
+            <td>Готовые собранные шприц-ручки</td>
+            <td><span class="zone-badge" style="background:var(--cls-c-bg);">Сборка C</span></td>
+            <td style="text-align: right; font-weight: 700;">100 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td><div class="role-name">Упаковщик 1</div><div class="role-why">вторичная упаковка</div></td>
+            <td>Укладка ручек в пачки, работа с автоматом cartoner, контроль маркировки</td>
+            <td>Упакованные пачки препарата</td>
+            <td><span class="zone-badge" style="background:var(--cls-d-bg);">Упаковка D</span></td>
+            <td style="text-align: right; font-weight: 700;">90 000</td>
+            <td><span class="gmp-badge gmp-no">необязателен</span></td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td><div class="role-name">Упаковщик 2</div><div class="role-why">вторая на упаковке + термоусадка</div></td>
+            <td>Групповая упаковка, термоусадка, укладка на паллеты, формирование транспорт. тары</td>
+            <td>Паллеты готовой продукции</td>
+            <td><span class="zone-badge" style="background:var(--cls-d-bg);">Упаковка D</span></td>
+            <td style="text-align: right; font-weight: 700;">90 000</td>
+            <td><span class="gmp-badge gmp-no">необязателен</span></td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td><div class="role-name">Оператор ЧЗ (Честный ЗНАК)</div><div class="role-why">сериализация обязательна</div></td>
+            <td>Работа с системой сериализации, печать и агрегация кодов ЧЗ, отчёты</td>
+            <td>Сериализованные коды в системе ЧЗ</td>
+            <td><span class="zone-badge" style="background:var(--cls-d-bg);">Упаковка D</span></td>
+            <td style="text-align: right; font-weight: 700;">100 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>25</td>
+            <td><div class="role-name">Оператор подготовки (мойка / туннель)</div><div class="role-why">мойка картриджей, депирогенизация</div></td>
+            <td>Мойка и депирогенизация картриджей и стекла, загрузка туннеля, передача в зону приготовления</td>
+            <td>Стерильные картриджи на розлив</td>
+            <td><span class="zone-badge" style="background:var(--cls-d-bg);">Мойка D</span></td>
+            <td style="text-align: right; font-weight: 700;">100 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- БЛОК 3: ОКК -->
+      <div class="section-header">БЛОК 3 · Контроль качества (ОКК)</div>
+      <table class="staff-table">
+        <thead><tr>
+          <th style="width: 40px;">#</th>
+          <th style="width: 280px;">Должность</th>
+          <th>Чем занимается</th>
+          <th style="width: 160px;">Конечный продукт</th>
+          <th style="width: 100px;">Зона</th>
+          <th style="width: 100px; text-align: right;">ЗП, ₽/мес</th>
+          <th style="width: 110px;">GMP</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>14</td>
+            <td><div class="role-name">Химик-аналитик ВЭЖХ</div><div class="role-why">рутинная аналитика</div></td>
+            <td>ВЭЖХ-анализ сырья, промежуточных и готовой продукции, протоколы</td>
+            <td>Отчёты по анализу, спецификации</td>
+            <td><span class="zone-badge" style="background:var(--cls-d-bg);">Лаб. ОКК</span></td>
+            <td style="text-align: right; font-weight: 700;">130 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>15</td>
+            <td><div class="role-name">Старший микробиолог</div><div class="role-why">микробокс, ЛАЛ</div></td>
+            <td>Микробиол. контроль чистых зон, продукции, работа с ЛАЛ-тестом, отчёты по стерильности</td>
+            <td>Протоколы микроконтроля, разрешение на выпуск</td>
+            <td><span class="zone-badge" style="background:var(--cls-d-bg);">Лаб. ОКК</span></td>
+            <td style="text-align: right; font-weight: 700;">150 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>26</td>
+            <td><div class="role-name">Пробоотборщик</div><div class="role-why">отбор проб сырья и продукции</div></td>
+            <td>Отбор проб сырья, промежуточных и готовой продукции, маркировка, передача в лабораторию</td>
+            <td>Пробы в ОКК с маркировкой</td>
+            <td><span class="zone-badge" style="background:var(--cls-d-bg);">Отбор проб</span></td>
+            <td style="text-align: right; font-weight: 700;">95 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- БЛОК 4: Инженерия -->
+      <div class="section-header">БЛОК 4 · Инженерия и инфраструктура</div>
+      <table class="staff-table">
+        <thead><tr>
+          <th style="width: 40px;">#</th>
+          <th style="width: 280px;">Должность</th>
+          <th>Чем занимается</th>
+          <th style="width: 160px;">Конечный продукт</th>
+          <th style="width: 100px;">Зона</th>
+          <th style="width: 100px; text-align: right;">ЗП, ₽/мес</th>
+          <th style="width: 110px;">GMP</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>16</td>
+            <td><div class="role-name">Инженер HVAC/WFI</div><div class="role-why">обслуживание инж. систем</div></td>
+            <td>Мониторинг HVAC и WFI, замена фильтров, калибровка, валидация, отчёты</td>
+            <td>Работоспособные инж. системы, протоколы PQ</td>
+            <td><span class="zone-badge" style="background:var(--tech-bg);">Техзона</span></td>
+            <td style="text-align: right; font-weight: 700;">175 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>17</td>
+            <td><div class="role-name">Кладовщик</div><div class="role-why">приёмка + взвешивание + склад</div></td>
+            <td>Приёмка материалов, взвешивание АФС, ведение складского учёта, FEFO</td>
+            <td>Товарные операции, отбор проб</td>
+            <td><span class="zone-badge" style="background:var(--cls-cnc-bg);">Склады</span></td>
+            <td style="text-align: right; font-weight: 700;">95 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- БЛОК 5: Админ -->
+      <div class="section-header">БЛОК 5 · Административный блок</div>
+      <table class="staff-table">
+        <thead><tr>
+          <th style="width: 40px;">#</th>
+          <th style="width: 280px;">Должность</th>
+          <th>Чем занимается</th>
+          <th style="width: 160px;">Конечный продукт</th>
+          <th style="width: 100px;">Зона</th>
+          <th style="width: 100px; text-align: right;">ЗП, ₽/мес</th>
+          <th style="width: 110px;">GMP</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>18</td>
+            <td><div class="role-name">Главный бухгалтер</div><div class="role-why">учёт + налоги</div></td>
+            <td>Бухгалтерский и налоговый учёт, отчётность, взаимодействие с ФНС, зарплата</td>
+            <td>Налоговая и фин. отчётность</td>
+            <td><span class="zone-badge" style="background:var(--cls-cnc-bg);">Офис</span></td>
+            <td style="text-align: right; font-weight: 700;">215 000</td>
+            <td><span class="gmp-badge gmp-no">необязателен</span></td>
+          </tr>
+          <tr>
+            <td>19</td>
+            <td><div class="role-name">Менеджер по закупкам</div><div class="role-why">сырьё и материалы</div></td>
+            <td>Планирование закупок АФС/реагентов, работа с поставщиками, контрактация</td>
+            <td>Заказы, договоры, график поставок</td>
+            <td><span class="zone-badge" style="background:var(--cls-cnc-bg);">Офис</span></td>
+            <td style="text-align: right; font-weight: 700;">140 000</td>
+            <td><span class="gmp-badge gmp-no">необязателен</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- БЛОК 6: Синтез АФС - только Сц.2 -->
+      <div class="section-header" style="background: var(--accent);">БЛОК 6 · Синтез АФС (только Сц.2) · +5 человек</div>
+      <table class="staff-table">
+        <thead><tr>
+          <th style="width: 40px;">#</th>
+          <th style="width: 280px;">Должность</th>
+          <th>Чем занимается</th>
+          <th style="width: 160px;">Конечный продукт</th>
+          <th style="width: 100px;">Зона</th>
+          <th style="width: 100px; text-align: right;">ЗП, ₽/мес</th>
+          <th style="width: 110px;">GMP</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>20</td>
+            <td><div class="role-name" style="color:var(--accent);">Ведущий технолог-пептидчик</div><div class="role-why">программирование Sonata+</div></td>
+            <td>Разработка и валидация протокола SPPS, программирование Sonata+, замена флаконов АК</td>
+            <td>Программа синтеза, управление циклом</td>
+            <td><span class="zone-badge" style="background:var(--cls-d-bg);">Синтез АФС</span></td>
+            <td style="text-align: right; font-weight: 700;">220 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>21</td>
+            <td><div class="role-name" style="color:var(--accent);">Аппаратчик SPPS</div><div class="role-why">обслуживание синтеза</div></td>
+            <td>Загрузка смолы и растворителей, запуск циклов, контроль хода реакции, выгрузка</td>
+            <td>Сырой пептид после отщепления</td>
+            <td><span class="zone-badge" style="background:var(--cls-d-bg);">Синтез АФС</span></td>
+            <td style="text-align: right; font-weight: 700;">130 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>22</td>
+            <td><div class="role-name" style="color:var(--accent);">Аппаратчик ВЭЖХ</div><div class="role-why">препаративная очистка</div></td>
+            <td>Загрузка на DAC-колонны, настройка градиента, сбор фракций, контроль УФ-профиля</td>
+            <td>Очищенный пептид в растворе</td>
+            <td><span class="zone-badge" style="background:var(--cls-c-bg);">Преп. ВЭЖХ</span></td>
+            <td style="text-align: right; font-weight: 700;">130 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>23</td>
+            <td><div class="role-name" style="color:var(--accent);">Аппаратчик лиофилизации</div><div class="role-why">испаритель + лиофил</div></td>
+            <td>Концентрирование на испарителе, загрузка лиофилизатора, контроль профиля, выгрузка АФС</td>
+            <td>Готовая АФС в порошке</td>
+            <td><span class="zone-badge" style="background:var(--cls-c-bg);">Лиофил.</span></td>
+            <td style="text-align: right; font-weight: 700;">120 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>24</td>
+            <td><div class="role-name" style="color:var(--accent);">Химик IPC синтеза</div><div class="role-why">промежуточный контроль</div></td>
+            <td>Анализ промежуточных стадий (отбор проб, ВЭЖХ-контроль, протоколы)</td>
+            <td>Разрешение на следующую стадию синтеза</td>
+            <td><span class="zone-badge" style="background:var(--cls-d-bg);">ОКК IPC</span></td>
+            <td style="text-align: right; font-weight: 700;">130 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- БЛОК 7: Аутсорс -->
+      <div class="section-header" style="background: var(--ink-3);">БЛОК 7 · Аутсорс · параллельно штату · 9 позиций</div>
+      <table class="staff-table">
+        <thead><tr>
+          <th style="width: 40px;">—</th>
+          <th style="width: 280px;">Функция</th>
+          <th>Что делает</th>
+          <th style="width: 160px;">Форма</th>
+          <th style="width: 100px;">Через кого</th>
+          <th style="width: 100px; text-align: right;">Стоимость/мес</th>
+          <th style="width: 110px;">GMP</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>—</td><td><div class="role-name">QA + обучение</div></td>
+            <td>Разработка SOP, обучение персонала, расследования, CAPA</td>
+            <td>Договор с CRO</td>
+            <td><span class="zone-badge gmp-out">Аутсорс</span></td>
+            <td style="text-align: right;">150 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>—</td><td><div class="role-name">Регуляторика (RA)</div></td>
+            <td>Досье регистрации, взаимодействие с МЗ РФ, изменения в РУ</td>
+            <td>Контракт с рег. агентством</td>
+            <td><span class="zone-badge gmp-out">Аутсорс</span></td>
+            <td style="text-align: right;">200 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>—</td><td><div class="role-name">Фармаконадзор (GVP)</div></td>
+            <td>Сбор и обработка нежелательных реакций, PSUR</td>
+            <td>Договор с лицензир. компанией</td>
+            <td><span class="zone-badge gmp-out">Аутсорс</span></td>
+            <td style="text-align: right;">80 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>—</td><td><div class="role-name">CFO (My Strategy)</div></td>
+            <td>Фин. планирование, бюджет, казначейство, отчётность инвестору</td>
+            <td>Контракт My Strategy</td>
+            <td><span class="zone-badge gmp-out">Аутсорс</span></td>
+            <td style="text-align: right;">180 000</td>
+            <td><span class="gmp-badge gmp-no">необязателен</span></td>
+          </tr>
+          <tr>
+            <td>—</td><td><div class="role-name">Юрист</div></td>
+            <td>Договоры, патентные вопросы, корпоративные</td>
+            <td>Юр. фирма</td>
+            <td><span class="zone-badge gmp-out">Аутсорс</span></td>
+            <td style="text-align: right;">70 000</td>
+            <td><span class="gmp-badge gmp-no">необязателен</span></td>
+          </tr>
+          <tr>
+            <td>—</td><td><div class="role-name">CSV-консультант</div></td>
+            <td>Валидация компьютеризированных систем (21 CFR Part 11)</td>
+            <td>Договор</td>
+            <td><span class="zone-badge gmp-out">Аутсорс</span></td>
+            <td style="text-align: right;">120 000</td>
+            <td><span class="gmp-badge gmp-yes">обязателен</span></td>
+          </tr>
+          <tr>
+            <td>—</td><td><div class="role-name">Охрана ЧОП</div></td>
+            <td>Периметр, пропускной режим, 24/7</td>
+            <td>Договор ЧОП</td>
+            <td><span class="zone-badge gmp-out">Аутсорс</span></td>
+            <td style="text-align: right;">180 000</td>
+            <td><span class="gmp-badge gmp-no">необязателен</span></td>
+          </tr>
+          <tr>
+            <td>—</td><td><div class="role-name">Клининг общих зон</div></td>
+            <td>Офис, коридоры, санузлы (не чистые зоны!)</td>
+            <td>Клининг. компания</td>
+            <td><span class="zone-badge gmp-out">Аутсорс</span></td>
+            <td style="text-align: right;">60 000</td>
+            <td><span class="gmp-badge gmp-no">необязателен</span></td>
+          </tr>
+          <tr>
+            <td>—</td><td><div class="role-name">IT-поддержка</div></td>
+            <td>Железо, сеть, 1С, резервы, мониторинг (БЕЗ CSV-валидации)</td>
+            <td>IT-подрядчик</td>
+            <td><span class="zone-badge gmp-out">Аутсорс</span></td>
+            <td style="text-align: right;">50 000</td>
+            <td><span class="gmp-badge gmp-no">необязателен</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- ПЛАН РАЗВИТИЯ ШТАТА ПО ЭТАПАМ -->
+      <div style="margin-top: 32px;">
+        <div class="section-header" style="background: var(--ds-accent);">План развития штата по этапам</div>
+        <table class="staff-table">
+          <thead><tr>
+            <th style="width: 80px;">Этап</th>
+            <th style="width: 90px;">Год</th>
+            <th style="width: 100px;">Штат</th>
+            <th>Что добавляется</th>
+            <th style="width: 160px; text-align: right;">ФОТ год (с взносами)</th>
+            <th style="width: 140px; text-align: right;">ФОТ месяц</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700;">Этап 1</td>
+              <td>Y0 · 2027</td>
+              <td style="font-weight:700;">10 чел</td>
+              <td>Стройка + подача на лицензию: ГД, Дир. произв, QP (c мес.6), Head QC (c мес.3), инженер HVAC, инженер WFI, ведущий валидации (с мес.9), главбух, менеджер закупок, RA (с мес.9)</td>
+              <td style="text-align: right; font-weight:700;">~62 млн ₽/год</td>
+              <td style="text-align: right; color: var(--ink-3);">~5,2 млн ₽/мес</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">Этап 2</td>
+              <td>Y1 · 2028</td>
+              <td style="font-weight:700;">20 чел</td>
+              <td>Получение GMP + РУ, валид. серии, старт коммерции (6,94%). +QA, технолог, нач. смены, 2 опер. розлива, оп. инспекции, оп. сборки, 2 упаковщика, микробиолог, химик ВЭЖХ, пробоотборщик, GVP, RA менеджер, кладовщик, 2 санитара, IT-админ</td>
+              <td style="text-align: right; font-weight:700;">~86 млн ₽/год</td>
+              <td style="text-align: right; color: var(--ink-3);">~7,2 млн ₽/мес</td>
+            </tr>
+            <tr style="background: var(--ds-bg-elevated);">
+              <td style="font-weight:700;">Этап 3</td>
+              <td>Y2 · 2029</td>
+              <td style="font-weight:700;">30–35 чел</td>
+              <td>Разгон 80,56%. +2 опер. розлива, +1 опер. сборки, +2 упаковщика, +1 микробиолог, +1 специалист стабильности, +1 инженер квалификации, +1 электрик, +1 кладовщик, <span style="color:var(--cls-c-text); font-weight:700;">+ Директор по продажам, + Менеджер по аптекам</span></td>
+              <td style="text-align: right; font-weight:700;">~130 млн ₽/год</td>
+              <td style="text-align: right; color: var(--ink-3);">~10,8 млн ₽/мес</td>
+            </tr>
+            <tr style="background: var(--accent-soft);">
+              <td style="font-weight:700; color:var(--accent-dark);">Этап 4</td>
+              <td>Y3+ · 2030</td>
+              <td style="font-weight:700; color:var(--accent-dark);">40–50 чел</td>
+              <td>Пик 100% + Сц.2 синтез: <strong>+5 аппаратчиков синтеза</strong> (пептидчик, SPPS, ВЭЖХ, лиофил, IPC), + <strong>вторая смена</strong> критичных позиций (операторы розлива/сборки — ещё 10–12 чел), + 2–3 медпреда в коммерции</td>
+              <td style="text-align: right; font-weight:700; color:var(--accent-dark);">~180 млн ₽/год</td>
+              <td style="text-align: right; color:var(--accent-dark); font-weight:700;">~15 млн ₽/мес</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top: 14px; padding: 14px; background: var(--ds-bg-elevated); border-radius: var(--r-card); font-size: 12px; color: var(--ink-3); line-height: 1.6;">
+          <strong style="color:var(--ink);">Логика:</strong> нанимаем по мере готовности завода, не держим людей простаивать. Сц.2 синтез подключаем только когда отработан Сц.1 розлив и есть деньги на SPPS-оборудование (+100 млн CAPEX).
+          Вторая смена — опционально если спрос позволит грузить производство круглосуточно.<br><br>
+          <strong style="color:var(--ds-accent);">О валидационном плане (VMP):</strong> внутренний GMP-документ описывающий как мы валидируем оборудование через DQ→IQ→OQ→PQ. Делает CSV-консультант (аутсорс 120к/мес) + инженер HVAC/WFI подписывает. Нужен до подачи на лицензию.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

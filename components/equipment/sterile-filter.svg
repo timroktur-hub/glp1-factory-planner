@@ -1,0 +1,10 @@
+<!-- Стерильная фильтрация 0,22 мкм · Pall -->
+<symbol id="eq-sterile-filter" viewBox="-45 -55 150 180">
+  <rect x="-40" y="-50" width="80" height="140" rx="6" fill="#fff" stroke="var(--ds-ink-2)" stroke-width="1.2"/>
+  <rect x="-35" y="-45" width="70" height="25" rx="3" fill="var(--ds-bg-soft)" stroke="var(--ds-ink-4)" stroke-width=".6"/>
+  <text y="-28" text-anchor="middle" style="font-family:var(--ds-font-label);font-size:9px;font-weight:700;fill:var(--ds-ink-1);">0,22 мкм</text>
+  <g stroke="var(--ds-ink-4)" stroke-width=".4"><line x1="-30" y1="-5" x2="30" y2="-5"/><line x1="-30" y1="0" x2="30" y2="0"/><line x1="-30" y1="5" x2="30" y2="5"/><line x1="-30" y1="10" x2="30" y2="10"/><line x1="-30" y1="15" x2="30" y2="15"/><line x1="-30" y1="20" x2="30" y2="20"/><line x1="-30" y1="25" x2="30" y2="25"/></g>
+  <g transform="translate(0 60)" fill="var(--ds-positive)"><circle cx="-18" r="4"/><circle r="4"/><circle cx="18" r="4"/></g>
+  <path d="M0 90L0 115L60 115" fill="none" stroke="var(--ds-ink-2)" stroke-width="1.5"/>
+  <circle cx="60" cy="115" r="3" fill="var(--ds-accent)"/>
+</symbol>

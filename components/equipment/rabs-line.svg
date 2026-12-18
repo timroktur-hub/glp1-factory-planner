@@ -1,0 +1,8 @@
+<!-- Линия розлива O-RABS (A в B) -->
+<symbol id="eq-rabs-line" viewBox="0 0 220 90">
+  <rect x="2" y="10" width="216" height="76" rx="8" fill="var(--cls-a-bg)" fill-opacity=".5" stroke="var(--cls-a-stroke)" stroke-width="1.2"/>
+  <rect x="2" y="2" width="216" height="8" rx="3" fill="var(--ds-bg-soft)" stroke="var(--ds-ink-4)" stroke-width=".6"/>
+  <g fill="#fff" stroke="var(--ds-ink-2)"><rect x="20" y="34" width="36" height="36" rx="4"/><rect x="92" y="34" width="36" height="36" rx="4"/><rect x="164" y="34" width="36" height="36" rx="4"/></g>
+  <path d="M56 52H92M128 52H164" stroke="var(--flow-material)" stroke-width="1.5" marker-end="url(#ms-arrow)"/>
+  <text x="110" y="82" text-anchor="middle" style="font-family:var(--ds-font-label);font-size:8px;font-weight:600;fill:var(--cls-a-text);">O-RABS · 3 головки</text>
+</symbol>

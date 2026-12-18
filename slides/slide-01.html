@@ -1,0 +1,152 @@
+<div class="slide active" id="slide-1">
+  <div class="slide-grid">
+    <div class="canvas">
+  <div class="slide-header">
+    <div class="slide-eyebrow">План 01 · общий + GMP чеклист</div>
+    <div class="slide-title">Коробка завода · <em>функциональные блоки + двери/коридоры</em></div>
+    <div class="slide-desc">
+      Вид сверху, план этажа <b id="s1-dims">40 × 20,7 м</b>. Главный коридор посередине, двери в каждую зону, отдельный материальный проход.
+      Справа — GMP-чеклист обязательных зон по Решению №77 + Приложение 1.
+    </div>
+  </div>
+      <div class="plan-toolbar" id="plan-toolbar"></div>
+      <div class="plan-wrap" id="plan-wrap"><svg id="plan-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;"></svg></div>
+      <div class="plan-stats" id="plan-stats"></div>
+      <script type="application/json" id="plan-layout">{{layout.json}}</script>
+
+      <!-- ── Legend: классы · потоки · сценарии · GMP ── -->
+      <div class="legend-grid">
+
+        <!-- КЛАССЫ ЧИСТОТЫ -->
+        <div class="legend-card">
+          <div class="legend-card-title">Классы чистоты</div>
+          <div class="legend-row">
+            <span class="leg-swatch" style="background:var(--cls-a-bg);border:1.5px solid var(--cls-a-stroke);"></span>
+            <span><b style="font-family:var(--font-mono);font-weight:700;">A</b> · ламинарный 0,36–0,54 м/с</span>
+          </div>
+          <div class="legend-row">
+            <span class="leg-swatch" style="background:var(--cls-b-bg);border:1.5px solid var(--cls-b-stroke);"></span>
+            <span><b style="font-family:var(--font-mono);font-weight:700;">B</b> · окружение зоны A</span>
+          </div>
+          <div class="legend-row">
+            <span class="leg-swatch" style="background:var(--cls-c-bg);border:1.5px solid var(--cls-c-stroke);"></span>
+            <span><b style="font-family:var(--font-mono);font-weight:700;">C</b> · приготовление растворов</span>
+          </div>
+          <div class="legend-row">
+            <span class="leg-swatch" style="background:var(--cls-d-bg);border:1.5px solid var(--cls-d-stroke);"></span>
+            <span><b style="font-family:var(--font-mono);font-weight:700;">D</b> · производственные зоны</span>
+          </div>
+          <div class="legend-row">
+            <span class="leg-swatch" style="background:var(--cls-cnc-bg);border:1.5px solid var(--cls-cnc-stroke);"></span>
+            <span><b style="font-family:var(--font-mono);font-weight:700;">CNC</b> · неклассифицируемые</span>
+          </div>
+          <div class="legend-row">
+            <span class="leg-swatch" style="background:var(--tech-bg);border:1.5px solid var(--tech-stroke);"></span>
+            <span><b style="font-family:var(--font-mono);font-weight:700;">Tex</b> · HVAC, WFI, пар</span>
+          </div>
+        </div>
+
+        <!-- ПОТОКИ -->
+        <div class="legend-card">
+          <div class="legend-card-title">Потоки</div>
+          <div class="legend-row">
+            <span class="leg-line" style="background:var(--flow-material);"></span>
+            <span><b>Материалы</b> · сырьё → продукт</span>
+          </div>
+          <div class="legend-row">
+            <span class="leg-line" style="background:var(--flow-personnel);"></span>
+            <span><b>Персонал</b> · через шлюзы</span>
+          </div>
+          <div class="legend-row">
+            <span class="leg-line" style="background:var(--flow-waste);"></span>
+            <span><b>Отходы</b> · TFA, растворители</span>
+          </div>
+          <div class="legend-row">
+            <span class="leg-line" style="background:var(--wfi);"></span>
+            <span><b>WFI / пар</b> · инженерные</span>
+          </div>
+          <div class="legend-row" style="margin-top:4px;">
+            <span class="leg-swatch" style="background:white;border:1.5px solid var(--ds-border-mid);"></span>
+            <span style="color:var(--ds-ink-3);">Шлюз · +10–15 Па перепад</span>
+          </div>
+        </div>
+
+        <!-- РАЗМЕТКА СЦЕНАРИЕВ -->
+        <div class="legend-card">
+          <div class="legend-card-title">Разметка сценариев</div>
+          <div class="legend-row" style="align-items:flex-start;">
+            <span class="leg-swatch" style="background:transparent;border:1.5px solid var(--ds-ink-2);margin-top:2px;"></span>
+            <span><b>Сплошная рамка</b> — зоны обоих сценариев</span>
+          </div>
+          <div class="legend-row" style="align-items:flex-start;">
+            <span class="leg-swatch" style="background:transparent;border:1.5px dashed var(--ds-ink-3);margin-top:2px;"></span>
+            <span><b>Пунктир</b> — только Сц.2 (синтез)</span>
+          </div>
+          <div class="leg-scenario-block">
+            <div>Сц.1 — только розлив, покупаем АФС</div>
+            <div><b>~400 м²</b> · <b>{{stats.sc1_people}} чел</b> · ~{{stats.sc1_mln1}} млн ФОТ/мес</div>
+            <div style="margin-top:5px;">Сц.2 — свой синтез SPPS Sonata+</div>
+            <div><b>~720 м²</b> · <b>{{stats.total}} чел</b> · ~{{stats.sc2_mln1}} млн ФОТ/мес</div>
+          </div>
+        </div>
+
+        <!-- GMP ТРЕБОВАНИЯ -->
+        <div class="legend-card">
+          <div class="legend-card-title">GMP Требования · Решение №77</div>
+          <div class="leg-gmp-row"><span class="leg-gmp-dot"></span><span>Решение ЕЭК №77 + Прил. 1</span></div>
+          <div class="leg-gmp-row"><span class="leg-gmp-dot"></span><span>Потоки не пересекаются</span></div>
+          <div class="leg-gmp-row"><span class="leg-gmp-dot"></span><span>Отдельные шлюзы вход/выход</span></div>
+          <div class="leg-gmp-row"><span class="leg-gmp-dot"></span><span>Каскад +10–15 Па A→B→C→D</span></div>
+          <div class="leg-gmp-row"><span class="leg-gmp-dot"></span><span>Отдельная зона взвешивания</span></div>
+          <div class="leg-gmp-row"><span class="leg-gmp-dot"></span><span>ОКК изолирована от производства</span></div>
+        </div>
+
+      </div>
+      <!-- ── end legend ── -->
+    </div>
+
+    <!-- SIDE PANEL: GMP checklist -->
+    <div class="side-panel">
+      <h3><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>GMP чеклист зон · Решение №77</h3>
+      <div class="sp-group">
+        <div class="sp-group-title">Производственные</div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Отдельная зона взвешивания<div class="ref">п. 3.13 · ламинарный бокс</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Зона подготовки (компаундер)<div class="ref">класс C · +10 Па</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Асептический розлив<div class="ref">Прил.1 · A в B RABS</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Инспекция + сборка<div class="ref">класс C</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Вторичная упаковка + ЧЗ<div class="ref">D · отдельная зона</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Мойка стекла + депирогенизация<div class="ref">п. 3.14 · пыль</div></div></div>
+      </div>
+      <div class="sp-group">
+        <div class="sp-group-title">Складские (п. 3.18-3.25)</div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Приёмка/карантин сырья<div class="ref">п. 3.20 · защита от погоды</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Склад сырья -20°C (АФС)<div class="ref">п. 3.19 · спец. условия</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Склад готовой +2+8°C<div class="ref">холодовая цепь</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Отдельный склад ЛВЖ<div class="ref">[Сц.2] · взрывобезопасный</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Зона отбора проб<div class="ref">п. 3.22 · раздельная</div></div></div>
+      </div>
+      <div class="sp-group">
+        <div class="sp-group-title">Персонал (п. 2.15-2.22)</div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Гардероб GMP D→C→B<div class="ref">3 стадии переодевания</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Отдельные шлюзы вход/выход<div class="ref">п. 2.22</div></div></div>
+      </div>
+      <div class="sp-group">
+        <div class="sp-group-title">Контроль качества (п. 3.26-3.27)</div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Лаборатория ОКК изолирована<div class="ref">физ-хим + микро</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Микробиология отдельно<div class="ref">п. 3.26</div></div></div>
+      </div>
+      <div class="sp-group">
+        <div class="sp-group-title">Инженерные</div>
+        <div class="checklist-item"><span class="status-dot"></span><div>HVAC + HEPA H13-H14<div class="ref">Прил.1 · классы A/B/C/D</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>WFI + парогенератор<div class="ref">250-300 л/ч</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Каскад давлений 10-15 Па<div class="ref">между классами</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Отдельные потоки мат./перс./отх.<div class="ref">п. 3.6-3.8</div></div></div>
+      </div>
+      <div class="sp-group">
+        <div class="sp-group-title">Отделка</div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Гладкие поверхности, галтели<div class="ref">п. 3.9 · без щелей</div></div></div>
+        <div class="checklist-item"><span class="status-dot"></span><div>Скрытая разводка<div class="ref">п. 3.10 · доступ снаружи</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>

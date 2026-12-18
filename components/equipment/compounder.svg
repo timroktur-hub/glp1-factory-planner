@@ -1,0 +1,16 @@
+<!-- Compounder Joston 100 L · line-art (образец зоны C) -->
+<symbol id="eq-compounder" viewBox="-80 -75 160 170">
+  <ellipse cx="0" cy="88" rx="68" ry="7" fill="var(--ds-bg-soft)" stroke="var(--ds-ink-4)" stroke-width=".8"/>
+  <path d="M-52 -50L-52 80Q-52 88 0 88Q52 88 52 80L52 -50Z" fill="#fff" stroke="var(--ds-ink-2)" stroke-width="1.2"/>
+  <ellipse cx="0" cy="-50" rx="52" ry="12" fill="var(--ds-bg-elevated)" stroke="var(--ds-ink-2)" stroke-width="1.2"/>
+  <path d="M-47 10Q-47 15 0 15Q47 15 47 10L47 75Q47 82 0 82Q-47 82 -47 75Z" fill="url(#ms-liquid)" opacity=".65"/>
+  <line x1="0" y1="-50" x2="0" y2="65" stroke="var(--ds-ink-2)" stroke-width="1.5"/>
+  <ellipse cx="0" cy="55" rx="20" ry="3" fill="var(--ds-ink-3)" fill-opacity=".3" stroke="var(--ds-ink-2)"/>
+  <rect x="-8" y="-72" width="16" height="22" rx="3" fill="#2E60A8" stroke="#1A4070" stroke-width=".8"/>
+  <circle cx="0" cy="-61" r="2.5" fill="var(--ds-accent)"/>
+  <path d="M-40 -50L-60 -65L-75 -65" fill="none" stroke="var(--ds-ink-2)" stroke-width="1.2"/>
+  <circle cx="-77" cy="-65" r="3" fill="var(--ds-positive)"/>
+  <path d="M45 50L70 50L70 20" fill="none" stroke="var(--ds-ink-2)" stroke-width="1.5"/>
+  <rect x="66" y="16" width="8" height="8" rx="1" fill="var(--ds-accent)"/>
+  <g transform="translate(-30 40)"><rect width="60" height="18" rx="4" fill="#fff" stroke="var(--ds-ink-4)" stroke-width=".6"/><text x="30" y="12" text-anchor="middle" style="font-family:var(--ds-font-label);font-size:10px;font-weight:700;fill:var(--ds-ink-1);">100 L</text></g>
+</symbol>

@@ -1,0 +1,7 @@
+<!-- Универсальный блок оборудования (упаковка, инспекция, сборка, конвейер, ЧЗ) -->
+<symbol id="eq-generic-unit" viewBox="0 0 90 60">
+  <rect x="2" y="6" width="86" height="48" rx="6" fill="#fff" stroke="var(--ds-ink-2)" stroke-width="1.2"/>
+  <rect x="2" y="6" width="86" height="12" rx="6" fill="var(--ds-bg-soft)" stroke="var(--ds-ink-4)" stroke-width=".6"/>
+  <circle cx="14" cy="12" r="2.5" fill="var(--ds-positive)"/>
+  <rect x="14" y="28" width="62" height="16" rx="3" fill="none" stroke="var(--ds-ink-4)" stroke-dasharray="3 2"/>
+</symbol>

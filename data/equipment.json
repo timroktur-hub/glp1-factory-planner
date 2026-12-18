@@ -1,0 +1,202 @@
+[
+  {
+    "id": "eq01",
+    "name": "Ламинарный бокс + весы",
+    "zone": "Класс D · подготовка",
+    "class": "D",
+    "characteristics": "Mettler Toledo XPR · ±0.1мг · LAF HEPA",
+    "slide": 2
+  },
+  {
+    "id": "eq02",
+    "name": "Мойка картриджей",
+    "zone": "Класс D · подготовка",
+    "class": "D",
+    "characteristics": "WFI + передат. окно",
+    "slide": 2
+  },
+  {
+    "id": "eq03",
+    "name": "Сухожаровой туннель",
+    "zone": "Класс D · подготовка",
+    "class": "D",
+    "characteristics": "Tofflon · класс 100 · 350°C",
+    "slide": 2
+  },
+  {
+    "id": "eq04",
+    "name": "Compounder 100 L",
+    "zone": "Класс C · приготовление",
+    "class": "C",
+    "characteristics": "Joston · 316L · магн. мешалка · pH/T°",
+    "slide": 2
+  },
+  {
+    "id": "eq05",
+    "name": "Стерильная фильтрация",
+    "zone": "Класс C · приготовление",
+    "class": "C",
+    "characteristics": "Pall · каскад 0,22 мкм в азоте",
+    "slide": 2
+  },
+  {
+    "id": "eq06",
+    "name": "pH-метры, весы 316L",
+    "zone": "Класс C · приготовление",
+    "class": "C",
+    "characteristics": "Mettler · онлайн контроль",
+    "slide": 2
+  },
+  {
+    "id": "eq07",
+    "name": "Линия розлива O-RABS",
+    "zone": "Класс A в B · розлив",
+    "class": "A",
+    "characteristics": "Marya · 25-40 карт/мин · 3 головки",
+    "slide": 2
+  },
+  {
+    "id": "eq08",
+    "name": "Инспекционный пост",
+    "zone": "Класс C · контроль+сборка",
+    "class": "C",
+    "characteristics": "Shengde · полярис. свет",
+    "slide": 2
+  },
+  {
+    "id": "eq09",
+    "name": "Сборочный автомат",
+    "zone": "Класс C · контроль+сборка",
+    "class": "C",
+    "characteristics": "WEGO · 3 станции · шприц-ручки",
+    "slide": 2
+  },
+  {
+    "id": "eq10",
+    "name": "Этикетировщик + ЧЗ",
+    "zone": "Класс D · упаковка",
+    "class": "D",
+    "characteristics": "сериализация",
+    "slide": 2
+  },
+  {
+    "id": "eq11",
+    "name": "Автомат пачки",
+    "zone": "Класс D · упаковка",
+    "class": "D",
+    "characteristics": "cartoner",
+    "slide": 2
+  },
+  {
+    "id": "eq12",
+    "name": "Автомат групповой + термоусадка",
+    "zone": "Класс D · упаковка",
+    "class": "D",
+    "characteristics": "групповая упаковка",
+    "slide": 2
+  },
+  {
+    "id": "eq13",
+    "name": "Контрольный конвейер",
+    "zone": "Класс D · упаковка",
+    "class": "D",
+    "characteristics": "чеквейер весовой + сканер",
+    "slide": 2
+  },
+  {
+    "id": "eq14",
+    "name": "PurePep Sonata+ 4,2 L",
+    "zone": "Синтез АФС (D)",
+    "class": "D",
+    "characteristics": "20 портов · 21 CFR 11 · 4 цикла/мес",
+    "slide": 3
+  },
+  {
+    "id": "eq15",
+    "name": "Реактор отщепления",
+    "zone": "Синтез АФС (D)",
+    "class": "D",
+    "characteristics": "PTFE 15-20 L · ТФУ · скруббер",
+    "slide": 3
+  },
+  {
+    "id": "eq16",
+    "name": "Реактор осаждения",
+    "zone": "Синтез АФС (D)",
+    "class": "D",
+    "characteristics": "MTBE 40-60 L · -10°C",
+    "slide": 3
+  },
+  {
+    "id": "eq17",
+    "name": "Нутч-фильтр",
+    "zone": "Синтез АФС (D)",
+    "class": "D",
+    "characteristics": "нерж/PTFE",
+    "slide": 3
+  },
+  {
+    "id": "eq18",
+    "name": "Вакуумная сушилка",
+    "zone": "Синтез АФС (D)",
+    "class": "D",
+    "characteristics": "50-100 L",
+    "slide": 3
+  },
+  {
+    "id": "eq19",
+    "name": "Танк DMF 200 L + обвязка",
+    "zone": "Синтез АФС (D)",
+    "class": "D",
+    "characteristics": "подача ДМФА",
+    "slide": 3
+  },
+  {
+    "id": "eq20",
+    "name": "Скруббер нейтрализ. TFA",
+    "zone": "Синтез АФС (D)",
+    "class": "D",
+    "characteristics": "безопасность",
+    "slide": 3
+  },
+  {
+    "id": "eq21",
+    "name": "Препаративная DAC-ВЭЖХ",
+    "zone": "Очистка (C)",
+    "class": "C",
+    "characteristics": "100-150 мм · C18 + C8 · 100 бар",
+    "slide": 3
+  },
+  {
+    "id": "eq22",
+    "name": "Роторный испаритель 50 L",
+    "zone": "Очистка (C)",
+    "class": "C",
+    "characteristics": "Ex-proof · отгонка ACN",
+    "slide": 3
+  },
+  {
+    "id": "eq23",
+    "name": "Пилотный лиофилизатор",
+    "zone": "Очистка (C)",
+    "class": "C",
+    "characteristics": "1,2 м² · конденсор -80°C · 5 полок",
+    "slide": 3
+  },
+  {
+    "id": "eq24",
+    "name": "Аналитическая ВЭЖХ",
+    "zone": "ОКК IPC (D)",
+    "class": "D",
+    "characteristics": "контроль промежуточных стадий",
+    "slide": 3
+  },
+  {
+    "id": "eq25",
+    "name": "Титратор Фишера",
+    "zone": "ОКК IPC (D)",
+    "class": "D",
+    "characteristics": "контроль воды",
+    "slide": 3
+  }
+]

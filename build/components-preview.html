@@ -1,0 +1,3019 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Strategy · Завод GLP-1 пептидов · Схема v5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── DS tokens (globals.css) ── */
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  DESIGN SYSTEM · GLOBALS
+ *  Единая точка правды для всех CSS переменных дизайн-системы.
+ *  Компоненты читают отсюда через var(--ds-*).
+ *
+ *  Синхронизировано с:
+ *    src/design-system/tokens/*.ts (TypeScript-значения)
+ *    docs/PROTOTYPES/proto_7_v2_master_ds.html (визуальный референс)
+ *
+ *  При любом изменении значений — обновлять и TypeScript токен, и здесь.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ══════ FONTS ══════ */
+  --ds-font-content: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-ui:      'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-label:   'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+  --ds-font-numeric: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+
+  /* ══════ FONT WEIGHTS — единый источник для всех CellValue* и Frame-компонентов ══════ */
+  --ds-fw-regular:  400;
+  --ds-fw-medium:   500;
+  --ds-fw-semibold: 600;
+  --ds-fw-bold:     700;
+
+  /* ══════ WORKSPACE SIZE (глобальный множитель) ══════ */
+  --ds-ws-scale: 1.0;
+
+  /* ══════ TYPOGRAPHY · BASE (контент) ══════ */
+  --ds-fs-caption:       calc(10.5px * var(--ds-ws-scale));
+  --ds-fs-label:         calc(11px   * var(--ds-ws-scale));
+  --ds-fs-body-sm:       calc(12px   * var(--ds-ws-scale));
+  --ds-fs-body:          calc(13px   * var(--ds-ws-scale));
+  --ds-fs-body-lg:       calc(14px   * var(--ds-ws-scale));
+  --ds-fs-h4:            calc(16px   * var(--ds-ws-scale));
+  --ds-fs-h3:            calc(18px   * var(--ds-ws-scale));
+  --ds-fs-h2:            calc(22px   * var(--ds-ws-scale));
+  --ds-fs-h1:            calc(28px   * var(--ds-ws-scale));
+
+  /* ══════ TYPOGRAPHY · CHROME (UI обвязка) ══════ */
+  --ds-fs-chrome-caption:  calc(9px  * var(--ds-ws-scale));
+  --ds-fs-chrome-label:    calc(10px * var(--ds-ws-scale));
+  --ds-fs-chrome-body-sm:  calc(11px * var(--ds-ws-scale));
+  --ds-fs-chrome-body:     calc(12px * var(--ds-ws-scale));
+  --ds-fs-chrome-body-lg:  calc(13px * var(--ds-ws-scale));
+  --ds-fs-chrome-h4:       calc(14px * var(--ds-ws-scale));
+
+  /* ══════ SPACING (структурные константы, БЕЗ ws-scale) ══════ */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-7: 32px;
+  --ds-space-8: 40px;
+  --ds-space-9: 48px;
+
+  /* ══════ RADII ══════ */
+  --ds-r-tiny:   4px;
+  --ds-r-chip:   5px;
+  --ds-r-small:  6px;
+  --ds-r-medium: 8px;
+  --ds-r-card:   10px;
+  --ds-r-panel:  14px;
+  --ds-r-modal:  18px;
+  --ds-modal-z-index: 1050;        /* ниже popover (1100), выше обычного контента */
+  --ds-r-pill:   999px;
+
+  /* ══════ MOTION ══════ */
+  --ds-motion-instant: 100ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ds-motion-fast:    160ms cubic-bezier(0, 0, 0.2, 1);
+  --ds-motion-base:    240ms cubic-bezier(0, 0, 0.2, 1);
+  --ds-motion-slow:    360ms cubic-bezier(0, 0, 0.2, 1);
+  --ds-motion-spring:  400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ══════ BLURS ══════ */
+  --ds-blur-1: 4px;
+  --ds-blur-2: 10px;
+  --ds-blur-3: 20px;
+
+  /* ══════ ACCENT (одинаковый на всех темах — signature бренда) ══════ */
+  --ds-accent:    #F85D37;
+  --ds-accent-2:  #F28705;
+  --ds-accent-hi: rgba(248, 93, 55, 0.35);
+  --ds-accent-lo: rgba(248, 93, 55, 0.08);
+
+  /* ══════ LAYOUT · SHELL ══════ */
+  --ds-shell-sidebar-width-expanded:  220px;
+  --ds-shell-sidebar-width-collapsed: 64px;
+  --ds-shell-right-panel-width:       360px;
+  --ds-shell-top-bar-height:          56px;
+  --ds-shell-breakpoint-desktop:      1280px;  /* было 1024px */
+  --ds-shell-breakpoint-compact:      768px;
+
+  /* ══════ LAYOUT · FORM ══════ */
+  --ds-form-content-max-width: 720px;
+
+  /* ══════ FAMILY COLORS ══════ */
+  /* Не темочувствительны. INSPECTOR_MASTER_SPEC · Часть 3. */
+  --fam-fieldtype: #64748B;
+  --fam-fieldtype-rgb: 100, 116, 139;
+  --fam-layout: #8B5CF6;
+  --fam-layout-rgb: 139, 92, 246;
+  --fam-visual: #4F46E5;
+  --fam-visual-rgb: 79, 70, 229;
+  --fam-data: #14B8A6;
+  --fam-data-rgb: 20, 184, 166;
+  --fam-filters: #F59E0B;
+  --fam-filters-rgb: 245, 158, 11;
+  --fam-logic: #7F77DD;
+  --fam-logic-rgb: 127, 119, 221;
+  --fam-logic-bg: rgba(127, 119, 221, 0.08);
+  --fam-logic-bg-mid: rgba(127, 119, 221, 0.14);
+  --fam-logic-bg-hi: rgba(127, 119, 221, 0.25);
+  --fam-logic-border: rgba(127, 119, 221, 0.22);
+  /* AI-акцент — тёмный вариант для текста (PR-L4g) */
+  --fam-logic-text: #534AB7;
+
+  /* AI accent aliases (используются в AiIcon, AiCorner, AiSettingsSection) */
+  --ds-ai-color:  var(--fam-logic);
+  --ds-ai-bg:     var(--fam-logic-bg);
+  --ds-ai-border: var(--fam-logic-border);
+  --ds-ai-text:   var(--fam-logic-text);
+  --fam-rule: #14B8A6;
+  --fam-rule-rgb: 20, 184, 166;
+  --fam-rule-bg: rgba(20, 184, 166, 0.08);
+  --fam-auto: #3B82F6;
+  --fam-auto-rgb: 59, 130, 246;
+  --fam-auto-bg: rgba(59, 130, 246, 0.08);
+  --fam-automation: #3B82F6;
+  --fam-automation-rgb: 59, 130, 246;
+  --fam-automation-bg: rgba(59, 130, 246, 0.08);
+  --fam-skill: #EC4899;
+  --fam-skill-rgb: 236, 72, 153;
+  --fam-skill-bg: rgba(236, 72, 153, 0.08);
+  --fam-agent: #7F77DD;
+  --fam-agent-rgb: 127, 119, 221;
+  --fam-agent-bg: rgba(127, 119, 221, 0.08);
+  --fam-mcp: #0891B2;
+  --fam-mcp-rgb: 8, 145, 178;
+  --fam-mcp-bg: rgba(8, 145, 178, 0.08);
+
+  /* Formula DSL syntax tokens — алиасы на --ds-formula-* (single source of truth) */
+  --syn-function:     var(--ds-formula-function);
+  --syn-field-ref:    var(--ds-text-primary);
+  --syn-callable-ref: var(--fam-logic);
+  --syn-keyword:      var(--ds-formula-keyword);
+  --syn-string:       var(--ds-formula-string);
+  --syn-number:       var(--ds-formula-number);
+  --syn-operator:     var(--ds-formula-operator);
+  --fam-format: #EC4899;
+  --fam-format-rgb: 236, 72, 153;
+  --fam-schema: #6E7480;
+  --fam-schema-rgb: 110, 116, 128;
+  --fam-record: #3B82F6;
+  --fam-record-rgb: 59, 130, 246;
+  --fam-record-bg: rgba(59, 130, 246, 0.08);
+  --fam-record-border: rgba(59, 130, 246, 0.35);
+  --fam-metric: #7F77DD;
+  --fam-metric-rgb: 127, 119, 221;
+  --fam-metric-bg: rgba(127, 119, 221, 0.08);
+  --fam-metric-border: rgba(127, 119, 221, 0.35);
+  --fam-embedded: #14B8A6;
+  --fam-embedded-rgb: 20, 184, 166;
+  --fam-embedded-bg: rgba(20, 184, 166, 0.08);
+  --fam-embedded-border: rgba(20, 184, 166, 0.35);
+  --fam-filter: #F59E0B;
+  --fam-filter-rgb: 245, 158, 11;
+  --fam-filter-bg: rgba(245, 158, 11, 0.08);
+  --fam-filter-border: rgba(245, 158, 11, 0.35);
+  --fam-spatial: #10B981;
+  --fam-spatial-rgb: 16, 185, 129;
+  --fam-spatial-bg: rgba(16, 185, 129, 0.08);
+  --fam-spatial-border: rgba(16, 185, 129, 0.35);
+  --fam-action: #F85D37;
+  --fam-action-rgb: 248, 93, 55;
+  --fam-action-bg: rgba(248, 93, 55, 0.08);
+  --fam-action-border: rgba(248, 93, 55, 0.35);
+  --fam-document: #92400E;
+  --fam-document-rgb: 146, 64, 14;
+  --fam-document-bg: rgba(146, 64, 14, 0.08);
+  --fam-document-border: rgba(146, 64, 14, 0.35);
+  --fam-external: #6E7480;
+  --fam-external-rgb: 110, 116, 128;
+  --fam-external-bg: rgba(110, 116, 128, 0.08);
+  --fam-external-border: rgba(110, 116, 128, 0.35);
+  --fam-layout-bg: rgba(139, 92, 246, 0.08);
+  --fam-layout-border: rgba(139, 92, 246, 0.35);
+
+  /* ══════════════════════════════════════════════════════
+     Node family colors — для FlowCanvas nodes и Palette items.
+     Единый source of truth для семантики визуального языка нод:
+     синий = trigger (событие), оранжевый = condition (ветвление),
+     фиолетовый = action (универсальное действие, R1a), фиолетовый = ai,
+     серый = control, бирюзовый = data.
+     Используется в BaseNode + AutomationsPaletteContent + ActionNode.
+     ══════════════════════════════════════════════════════ */
+  --fam-node-trigger:       #3B82F6;
+  --fam-node-trigger-bg:    rgba(59, 130, 246, 0.10);
+  --fam-node-condition:     #F59E0B;
+  --fam-node-condition-bg:  rgba(245, 158, 11, 0.10);
+  --fam-node-action:        #7F77DD;
+  --fam-node-action-bg:     rgba(127, 119, 221, 0.10);
+  --fam-node-action-border: rgba(127, 119, 221, 0.35);
+  --fam-node-ai:            #9333EA;
+  --fam-node-ai-bg:         rgba(147, 51, 234, 0.10);
+  --fam-node-control:       #6B7280;
+  --fam-node-control-bg:    rgba(107, 114, 128, 0.10);
+  --fam-node-data:          #14B8A6;
+  --fam-node-data-bg:       rgba(20, 184, 166, 0.10);
+
+  /* ── Translation Layer (T.3) ─────────────────────────────────────────────── */
+  --fam-translation:        #0891B2;
+  --fam-translation-rgb:    8, 145, 178;
+  --fam-translation-bg:     rgba(8, 145, 178, 0.08);
+  --fam-translation-bg-mid: rgba(8, 145, 178, 0.14);
+  --fam-translation-bg-hi:  rgba(8, 145, 178, 0.25);
+  --fam-translation-border: rgba(8, 145, 178, 0.30);
+  --fam-translation-text:   #0C7A97;
+
+  /* ── DataType Registry — 12 канонических токенов цвета (unified, R-DataType) ── */
+  /* Используются: ActionNode порты, FieldTypePopover, colorForType helper.        */
+  --type-text:           #64748B;  --type-text-bg:           rgba(100, 116, 139, 0.08);
+  --type-number:         #0891B2;  --type-number-bg:         rgba(8,   145, 178, 0.08);
+  --type-money:          #059669;  --type-money-bg:          rgba(5,   150, 105, 0.08);
+  --type-date:           #DC2626;  --type-date-bg:           rgba(220,  38,  38, 0.08);
+  --type-boolean:        #7C3AED;  --type-boolean-bg:        rgba(124,  58, 237, 0.08);
+  --type-select:         #D97706;  --type-select-bg:         rgba(217, 119,   6, 0.08);
+  --type-file:           #475569;  --type-file-bg:           rgba(71,   85, 105, 0.08);
+  --type-audio:          #8B5CF6;  --type-audio-bg:          rgba(139,  92, 246, 0.08);
+  --type-record:         #0EA5E9;  --type-record-bg:         rgba(14,  165, 233, 0.08);
+  --type-collection:     #8B5CF6;  --type-collection-bg:     rgba(139,  92, 246, 0.08);
+  --type-search-results: #EC4899;  --type-search-results-bg: rgba(236,  72, 153, 0.08);
+  --type-object:         #78716C;  --type-object-bg:         rgba(120, 113, 108, 0.08);
+
+  /* Сохранены для обратной совместимости (colorForType / legacy code) */
+  --type-link:           #3B82F6;  --type-link-bg:    rgba(59, 130, 246, 0.08);
+  --type-formula:        #14B8A6;  --type-formula-bg: rgba(20, 184, 166, 0.08);
+
+  /* ══════ TABLE FAMILY · размерная матрица S/M/L (семейство TableBlock) ══════ */
+  /* Умножаются на --ds-ws-scale (глобальный размер интерфейса)                 */
+
+  /* S · компактный */
+  --ds-tbl-s-row-h:       calc(28px   * var(--ds-ws-scale));
+  --ds-tbl-s-header-h:    calc(32px   * var(--ds-ws-scale));
+  --ds-tbl-s-pad-x:       var(--ds-cell-s-pad-x);
+  --ds-tbl-s-gutter-w:    calc(36px   * var(--ds-ws-scale));
+  --ds-tbl-s-content:     var(--ds-cell-s-content);
+  --ds-tbl-s-label:       calc(10px   * var(--ds-ws-scale));
+  --ds-tbl-s-num:         var(--ds-cell-s-num);
+
+  /* M · стандартный (по умолчанию) */
+  --ds-tbl-m-row-h:       calc(34px   * var(--ds-ws-scale));
+  --ds-tbl-m-header-h:    calc(36px   * var(--ds-ws-scale));
+  --ds-tbl-m-pad-x:       var(--ds-cell-m-pad-x);
+  --ds-tbl-m-gutter-w:    calc(44px   * var(--ds-ws-scale));
+  --ds-tbl-m-content:     var(--ds-cell-m-content);
+  --ds-tbl-m-label:       calc(11px   * var(--ds-ws-scale));
+  --ds-tbl-m-num:         var(--ds-cell-m-num);
+
+  /* L · комфортный */
+  --ds-tbl-l-row-h:       calc(42px   * var(--ds-ws-scale));
+  --ds-tbl-l-header-h:    calc(48px   * var(--ds-ws-scale));
+  --ds-tbl-l-pad-x:       var(--ds-cell-l-pad-x);
+  --ds-tbl-l-gutter-w:    calc(52px   * var(--ds-ws-scale));
+  --ds-tbl-l-content:     var(--ds-cell-l-content);
+  --ds-tbl-l-label:       calc(11px   * var(--ds-ws-scale));
+  --ds-tbl-l-num:         var(--ds-cell-l-num);
+
+  /* Толщина линий (не зависит от размера и темы) */
+  --ds-tbl-line-w:        0.5px;
+
+  /* Типографика шапки (не зависит от размера и темы) */
+  --ds-tbl-header-text-transform: none;
+  --ds-tbl-header-letter-spacing: 0;
+  --ds-tbl-header-font-weight:    500;
+
+  /* ══════ TABLE · ADD-affordances (плашка добавления записи/колонки) ══════ */
+
+  /* Системный столбец — 3 иконки status × 20 + gaps + pad = 76 (хардкод в 3 файлах, убрать в след. коммите) */
+  --ds-tbl-s-system-w: calc(64px * var(--ds-ws-scale));
+  --ds-tbl-m-system-w: calc(76px * var(--ds-ws-scale));
+  --ds-tbl-l-system-w: calc(88px * var(--ds-ws-scale));
+
+  /* Add-плашка — единая толщина для строки и колонки */
+  --ds-tbl-add-thickness: 28px;
+  --ds-tbl-add-radius:    8px;
+
+  /* Цвет плашки = цвет шапки таблицы (--ds-bg-elevated).
+   * Автоматически работает на LIGHT и DARK через ds-bg-* referencing. */
+  --ds-tbl-add-bg:         var(--ds-bg-elevated);
+  --ds-tbl-add-bg-hover:   var(--ds-bg-soft);
+  --ds-tbl-add-icon:       var(--ds-text-muted);
+  --ds-tbl-add-icon-hover: var(--ds-text-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  FIELD FAMILY · размерная матрица S/M/L (семейство RECORD.Field)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── S/M/L каноничная шкала 2:1 ─────────────────────────────────────────
+     inner-pad:    горизонтальный отступ внутри slot
+     outer-pad:    padding внешней карточки  = 2 × inner-pad
+     gap:          зазор label↔slot          = inner-pad
+     slot-h:       высота внутреннего slot
+     slot-radius:  радиус slot              = inner-pad
+     frame-radius: радиус карточки          = outer-pad
+     ─────────────────────────────────────────────────────────────────────── */
+
+  /* S — компактный */
+  --ds-field-s-inner-pad:    6px;
+  --ds-field-s-outer-pad:    12px;
+  --ds-field-s-gap:          6px;
+  --ds-field-s-slot-h:       24px;
+  --ds-field-s-slot-radius:  6px;
+  --ds-field-s-frame-radius: 12px;
+  --ds-field-s-content:      12px;
+  --ds-field-s-num:          calc(12px * var(--ds-ws-scale));
+  --ds-field-s-label:        11px;
+
+  /* M — базовый */
+  --ds-field-m-inner-pad:    8px;
+  --ds-field-m-outer-pad:    16px;
+  --ds-field-m-gap:          8px;
+  --ds-field-m-slot-h:       32px;
+  --ds-field-m-slot-radius:  8px;
+  --ds-field-m-frame-radius: 16px;
+  --ds-field-m-content:      14px;
+  --ds-field-m-num:          calc(13px * var(--ds-ws-scale));
+  --ds-field-m-label:        12px;
+
+  /* L — крупный */
+  --ds-field-l-inner-pad:    12px;
+  --ds-field-l-outer-pad:    24px;
+  --ds-field-l-gap:          12px;
+  --ds-field-l-slot-h:       44px;
+  --ds-field-l-slot-radius:  12px;
+  --ds-field-l-frame-radius: 24px;
+  --ds-field-l-content:      16px;
+  --ds-field-l-num:          calc(15px * var(--ds-ws-scale));
+  --ds-field-l-label:        13px;
+
+  /* ── deprecated aliases (старые имена → новые значения) ─────────────────
+     Убрать в F1.5.x когда нет ссылок. */
+  --ds-field-s-pad-x:      var(--ds-field-s-inner-pad);
+  --ds-field-m-pad-x:      var(--ds-field-m-inner-pad);
+  --ds-field-l-pad-x:      var(--ds-field-l-inner-pad);
+  --ds-field-outer-pad-s:  var(--ds-field-s-outer-pad);
+  --ds-field-outer-pad-m:  var(--ds-field-m-outer-pad);
+  --ds-field-outer-pad-l:  var(--ds-field-l-outer-pad);
+  --ds-field-outer-gap-s:  var(--ds-field-s-gap);
+  --ds-field-outer-gap-m:  var(--ds-field-m-gap);
+  --ds-field-outer-gap-l:  var(--ds-field-l-gap);
+
+  /* Field label width matrix — Прогон 17 */
+  --ds-field-label-w-s: calc(80px  * var(--ds-ws-scale));
+  --ds-field-label-w-m: calc(120px * var(--ds-ws-scale));
+  --ds-field-label-w-l: calc(160px * var(--ds-ws-scale));
+
+  /* Field width matrix — Прогон 17 */
+  --ds-field-width-s:    240px;
+  --ds-field-width-m:    360px;
+  --ds-field-width-l:    500px;
+  --ds-field-width-full: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  CELL CONTENT MATRIX — общий размерный ряд контента для CellValue*
+ * ═══════════════════════════════════════════════════════════════════════════ */
+/* Cell content matrix — общий размерный ряд контента для CellValue*
+   компонентов. Читается ВСЕМИ семействами (Field, Table, KPI, Kanban) —
+   не Field-specific. Семейства передают size пропсом, CellValue сам
+   берёт значения. См. matrix/cell-content.ts (B.7.h · MSP-217). */
+:root {
+  /* Content font-size (текст) */
+  --ds-cell-s-content: calc(11.5px * var(--ds-ws-scale));
+  --ds-cell-m-content: calc(12.5px * var(--ds-ws-scale));
+  --ds-cell-l-content: calc(14px   * var(--ds-ws-scale));
+
+  /* Numeric font-size (цифры) */
+  --ds-cell-s-num:     calc(12px * var(--ds-ws-scale));
+  --ds-cell-m-num:     calc(13px * var(--ds-ws-scale));
+  --ds-cell-l-num:     calc(15px * var(--ds-ws-scale));
+
+  /* Chip font-size (плашки-суффиксы GEL/USD/%) */
+  --ds-cell-s-chip:    calc(10px * var(--ds-ws-scale));
+  --ds-cell-m-chip:    calc(11px * var(--ds-ws-scale));
+  --ds-cell-l-chip:    calc(12px * var(--ds-ws-scale));
+
+  /* Padding X */
+  --ds-cell-s-pad-x:   calc(8px  * var(--ds-ws-scale));
+  --ds-cell-m-pad-x:   calc(12px * var(--ds-ws-scale));
+  --ds-cell-l-pad-x:   calc(14px * var(--ds-ws-scale));
+
+  /* Padding Y */
+  --ds-cell-s-pad-y:   calc(4px  * var(--ds-ws-scale));
+  --ds-cell-m-pad-y:   calc(8px  * var(--ds-ws-scale));
+  --ds-cell-l-pad-y:   calc(12px * var(--ds-ws-scale));
+
+  /* Gap между элементами контента */
+  --ds-cell-s-gap:     calc(6px  * var(--ds-ws-scale));
+  --ds-cell-m-gap:     calc(8px  * var(--ds-ws-scale));
+  --ds-cell-l-gap:     calc(10px * var(--ds-ws-scale));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  DATE PICKER — календарь и popover (MSP-259)
+ *  Единый источник размеров и цветов для DatePicker.
+ *  Используется в CellValueDate (таблица), форм, inspector, filters, reports.
+ *  Цветовые токены ссылаются на --ds-* → наследуют light/dark автоматически.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Container */
+  --ds-datepicker-width:               268px;
+  --ds-datepicker-container-radius:    var(--ds-r-medium);
+  --ds-datepicker-container-padding:   10px;
+  --ds-datepicker-bg:                  var(--ds-bg-surface);
+  --ds-datepicker-shadow:              var(--ds-shadow-2);
+
+  /* Cell — Notion-стиль двухуровневый (outer × inner mark) */
+  --ds-datepicker-cell-width:          34px;
+  --ds-datepicker-cell-height:         32px;
+  --ds-datepicker-cell-mark-size:      28px;
+  --ds-datepicker-cell-radius:         var(--ds-r-tiny);
+
+  /* Typography */
+  --ds-datepicker-day-fs:              var(--ds-cell-m-num);
+  --ds-datepicker-weekday-fs:          var(--ds-cell-m-chip);
+  --ds-datepicker-month-fs:            var(--ds-cell-m-content);
+  --ds-datepicker-footer-fs:           var(--ds-cell-m-chip);
+  --ds-datepicker-chip-fs:             var(--ds-cell-m-num);
+  --ds-datepicker-settings-fs:         12px;
+
+  /* Chip'ы */
+  --ds-datepicker-chip-bg:             var(--ds-bg-surface);
+  --ds-datepicker-chip-border:         var(--ds-border);
+  --ds-datepicker-chip-hover-bg:       var(--ds-tbl-row-hover);
+  --ds-datepicker-chip-hover-border:   var(--ds-border-strong);
+  --ds-datepicker-chip-active-bg:      var(--ds-tbl-row-hover);
+  --ds-datepicker-chip-active-border:  var(--ds-border-strong);
+
+  /* Дни */
+  --ds-datepicker-day-hover:           var(--ds-tbl-row-hover);
+  --ds-datepicker-day-selected:        var(--ds-accent);
+  --ds-datepicker-day-selected-text:   #FFFFFF;
+  --ds-datepicker-day-today-color:     var(--ds-accent);
+  --ds-datepicker-day-out:             var(--ds-text-placeholder);
+  --ds-datepicker-day-range-mid:       var(--ds-accent-lo);
+
+  /* Weekday, footer, settings */
+  --ds-datepicker-weekday-color:       var(--ds-text-muted);
+  --ds-datepicker-divider:             var(--ds-tbl-line-soft);
+  --ds-datepicker-settings-hover-bg:   var(--ds-tbl-row-hover);
+  --ds-datepicker-settings-disabled-opacity: 0.4;
+
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  DS POPOVER — универсальный плавающий контейнер (MSP-260)
+ *  Используется для ВСЕХ выпадающих элементов платформы:
+ *  Select, DatePicker, ContextMenu, Tooltip, UserMenu, ColumnMenu, FilterBuilder.
+ *  Один визуальный язык для всей платформы.
+ *  Все токены ссылаются на --ds-* → наследуют light/dark автоматически.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Размеры и форма */
+  --ds-popover-radius:              var(--ds-r-card);        /* 10px, мягкое скругление */
+  --ds-popover-border-width:        0.5px;
+  --ds-popover-border:              var(--ds-border-strong);
+
+  /* Цвета */
+  --ds-popover-bg:                  var(--ds-bg-surface);
+
+  /* Тень (многослойная мягкая как в Notion) */
+  --ds-popover-shadow:              var(--ds-shadow-3);
+
+  /* Позиционирование */
+  --ds-popover-z-index:             1100;                    /* выше Modal overlay */
+  --ds-popover-offset-default:      4px;                     /* дефолтный отступ от trigger */
+
+  /* Анимация */
+  --ds-popover-animation-duration:  160ms;
+  --ds-popover-animation-easing:    cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  CREATE DROPDOWN — MSP-XXX
+ *  Выпадающий список создания записи в TopBar (кнопка «создать»).
+ *  Показывает window-презентации из БД, сгруппированные по коллекциям.
+ *  Токены наследуют базовые --ds-* → light/dark автоматически.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Container */
+  --ds-create-dropdown-width:              220px;
+  --ds-create-dropdown-max-height:         340px;
+  --ds-create-dropdown-radius:             var(--ds-r-panel);
+  --ds-create-dropdown-bg:                 var(--ds-bg-surface);
+  --ds-create-dropdown-border:             var(--ds-border-strong);
+  --ds-create-dropdown-shadow:             var(--ds-shadow-3);
+  --ds-create-dropdown-offset:             8px;
+  --ds-create-dropdown-z-index:            9999;
+
+  /* Search field */
+  --ds-create-dropdown-search-pad-y:       10px;
+  --ds-create-dropdown-search-pad-x:       10px;
+  --ds-create-dropdown-search-border:      var(--ds-border);
+  --ds-create-dropdown-search-gap:         var(--ds-space-2);
+  --ds-create-dropdown-search-icon-fs:     15px;
+  --ds-create-dropdown-search-fs:          var(--ds-fs-body);
+  --ds-create-dropdown-search-color:       var(--ds-text-primary);
+  --ds-create-dropdown-search-placeholder: var(--ds-text-placeholder);
+
+  /* List */
+  --ds-create-dropdown-list-pad-y:         var(--ds-space-1);
+
+  /* Group */
+  --ds-create-dropdown-group-pad-top:      var(--ds-space-2);
+  --ds-create-dropdown-group-pad-bot:      var(--ds-space-1);
+  --ds-create-dropdown-group-gap-between:  var(--ds-space-2);
+  --ds-create-dropdown-group-divider:      var(--ds-border);
+
+  /* Group title */
+  --ds-create-dropdown-group-title-pad-x:  16px;
+  --ds-create-dropdown-group-title-pad-t:  var(--ds-space-1);
+  --ds-create-dropdown-group-title-pad-b:  var(--ds-space-2);
+  --ds-create-dropdown-group-title-fs:     9px;
+  --ds-create-dropdown-group-title-fw:     var(--ds-fw-semibold);
+  --ds-create-dropdown-group-title-color:  var(--ds-text-muted);
+  --ds-create-dropdown-group-title-tt:     uppercase;
+  --ds-create-dropdown-group-title-ls:     0.6px;
+  --ds-create-dropdown-group-count-color:  var(--ds-text-placeholder);
+
+  /* Item */
+  --ds-create-dropdown-item-pad-y:         6px;
+  --ds-create-dropdown-item-pad-x:         10px;
+  --ds-create-dropdown-item-mar-x:         var(--ds-space-1);
+  --ds-create-dropdown-item-radius:        var(--ds-r-small);
+  --ds-create-dropdown-item-gap:           var(--ds-space-2);
+  --ds-create-dropdown-item-hover-bg:      var(--ds-bg-tinted);
+  --ds-create-dropdown-item-transition:    background 100ms;
+
+  /* Item icon */
+  --ds-create-dropdown-icon-size:          24px;
+  --ds-create-dropdown-icon-radius:        var(--ds-r-small);
+  --ds-create-dropdown-icon-inner-size:    14px;
+  --ds-create-dropdown-icon-bg-opacity:    0.10;
+
+  /* Item title и sub */
+  --ds-create-dropdown-title-fs:           var(--ds-fs-body);
+  --ds-create-dropdown-title-fw:           var(--ds-fw-medium);
+  --ds-create-dropdown-title-color:        var(--ds-text-primary);
+  --ds-create-dropdown-sub-fs:             var(--ds-fs-label);
+  --ds-create-dropdown-sub-color:          var(--ds-text-muted);
+  --ds-create-dropdown-sub-mar-t:          1px;
+
+  /* Empty state */
+  --ds-create-dropdown-empty-pad-y:        40px;
+  --ds-create-dropdown-empty-pad-x:        20px;
+  --ds-create-dropdown-empty-color:        var(--ds-text-muted);
+  --ds-create-dropdown-empty-fs:           var(--ds-fs-body-sm);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  LINKPICKER — размеры/отступы для LinkPicker и связанных
+ *  компонентов (MSP-270 · часть MSP-264 второй раунд UI polish)
+ *
+ *  Токены размерные, в dark theme не дублируются.
+ *  TS-константы: src/design-system/tokens/linkpicker.ts
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Размеры контейнера */
+  --ds-linkpicker-w:                    260px;
+  --ds-linkpicker-max-h:                380px;
+  --ds-linkpicker-sub-w:                220px;
+
+  /* Отступы */
+  --ds-linkpicker-header-pad-y:         6px;
+  --ds-linkpicker-header-pad-x:         8px;
+  --ds-linkpicker-row-pad-y:            5px;
+  --ds-linkpicker-row-pad-x:            10px;
+  --ds-linkpicker-settings-label-w:     68px;
+
+  /* Иконки */
+  --ds-linkpicker-gear-size:            26px;
+  --ds-linkpicker-gear-icon-size:       14px;
+  --ds-linkpicker-dots-size:            20px;
+  --ds-linkpicker-dots-icon-size:       12px;
+  --ds-linkpicker-drag-w:               8px;
+
+  /* Опция chip+текст */
+  --ds-linkpicker-option-gap:           8px;
+  --ds-linkpicker-option-chip-max-w:    100px;
+
+  /* Палитра цветов */
+  --ds-linkpicker-color-swatch-size:    24px;
+  --ds-linkpicker-color-grid-gap:       4px;
+
+  /* Панель настроек — отступы карточки */
+  --ds-linkpicker-settings-outer-pad:   6px;
+  --ds-linkpicker-settings-inner-pad:   2px;
+
+  /* Анимации */
+  --ds-linkpicker-settings-open-ms:     200ms;
+  --ds-linkpicker-option-expand-ms:     180ms;
+
+  /* Expansion — скролл */
+  --ds-linkpicker-expansion-row-h:      32px;
+  --ds-linkpicker-expansion-max-rows:   7;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  DS SCROLLBAR — тонкий полупрозрачный scrollbar (MSP-260)
+ *  Используется в DSPopover и других scrollable-контейнерах ДС.
+ *  Появляется при hover/scroll, исчезает в idle.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --ds-scrollbar-width:        6px;
+  --ds-scrollbar-thumb:        rgba(15, 23, 42, 0.15);
+  --ds-scrollbar-thumb-hover:  rgba(15, 23, 42, 0.28);
+  --ds-scrollbar-thumb-active: rgba(15, 23, 42, 0.40);
+  --ds-scrollbar-track:        transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  WORKSPACE TEXT SIZE
+ * ═══════════════════════════════════════════════════════════════════════════ */
+[data-ws-size="xs"] { --ds-ws-scale: 0.9; }
+[data-ws-size="md"] { --ds-ws-scale: 1.0; }
+[data-ws-size="lg"] { --ds-ws-scale: 1.15; }
+[data-ws-size="xl"] { --ds-ws-scale: 1.3; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  THEME · LIGHT (базовые значения — применяются по умолчанию)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root,
+[data-theme="light"] {
+  /* Backgrounds */
+  --ds-bg-page:        #EAECF3;
+  --ds-bg-surface:     #FFFFFF;
+  /* MSP-166.W · Солидный цвет визуально имитирующий стекло sidebar над серым фоном страницы */
+  --ds-bg-elevated:    #FAFBFC;
+  --ds-bg-soft:        #F4F5F8;
+  --ds-bg-tinted:      #EEF0F5;
+  --ds-bg-glass:       rgba(255, 255, 255, 0.75);
+  --ds-bg-glass-solid: rgba(255, 255, 255, 0.90);
+  --ds-bg-overlay:     rgba(15, 23, 42, 0.35);
+
+  /* Text */
+  --ds-text-primary:       #18181B;
+  --ds-text-secondary:     #4A5060;
+  --ds-text-muted:         #6E7480;
+  --ds-text-placeholder:   #A5AAB8;   /* Placeholder-текст + out-of-month дни — светлее muted (MSP-259) */
+  --ds-text-inverse:       #FFFFFF;
+
+  /* Borders */
+  --ds-border:         rgba(15, 23, 42, 0.08);
+  --ds-border-strong:  rgba(15, 23, 42, 0.14);
+  --ds-border-glass:   rgba(255, 255, 255, 0.92);
+  --ds-border-focus:   rgba(24, 24, 27, 0.35);
+
+  /* Semantic */
+  --ds-positive: #2CB67D;
+  --ds-negative: #E53E3E;
+  --ds-info:     #6B7AFF;
+  --ds-warning:  #F59E0B;
+
+  /* Semantic backgrounds */
+  --ds-positive-bg: rgba(44, 182, 125, 0.10);
+  --ds-negative-bg: rgba(229, 62, 62, 0.10);
+  --ds-info-bg:     rgba(107, 122, 255, 0.10);
+  --ds-lookup:      #A78BFA;
+  --ds-lookup-bg:   rgba(167, 139, 250, 0.10);
+  --ds-accent-bg:   rgba(248, 93, 55, 0.10);
+
+  /* ═══ Chip color families (CHIP_COLOR_BY_KIND · chip-colors.ts) ═══ */
+  --chip-indigo-bg: #E0E2FA;  --chip-indigo-fg: #2E2E7C;
+  --chip-purple-bg: #EAE4F2;  --chip-purple-fg: #492F64;
+  --chip-blue-bg:   #DDEBF1;  --chip-blue-fg:   #183347;
+  --chip-green-bg:  #DBEDDB;  --chip-green-fg:  #1C3829;
+  --chip-yellow-bg: #FDECC8;  --chip-yellow-fg: #64461B;
+  --chip-orange-bg: #FADEC9;  --chip-orange-fg: #5C3B23;
+  --chip-red-bg:    #FFE2DD;  --chip-red-fg:    #5D1715;
+  --chip-pink-bg:   #F5E0E9;  --chip-pink-fg:   #4C2337;
+  --chip-gray-bg:   #E3E2E0;  --chip-gray-fg:   #37352F;
+  --chip-cyan-bg:   #D3E5EF;  --chip-cyan-fg:   #0B4A6F;
+  --chip-brown-bg:  #EEE0DA;  --chip-brown-fg:  #442A1F;
+
+  /* Shadows */
+  --ds-shadow-1: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+  --ds-shadow-2: 0 4px 12px rgba(15,23,42,0.08), 0 2px 4px rgba(15,23,42,0.04);
+  --ds-shadow-3: 0 12px 32px rgba(15,23,42,0.12), 0 4px 8px rgba(15,23,42,0.06);
+  --ds-shadow-4: 0 24px 64px rgba(15,23,42,0.18), 0 8px 16px rgba(15,23,42,0.08);
+  --ds-shadow-accent: 0 4px 14px rgba(248, 93, 55, 0.28);
+  --ds-shadow-hover:  0 1px 3px rgba(15, 23, 42, 0.05);
+  /* Alias на --ds-shadow-2 — тот же tier, что TriggerNode уже использует
+     для hover/selected (см. TriggerNode.module.css). Не новое physical-
+     значение, чтобы не разъезжаться с уже интегрированной шкалой теней. */
+  --ds-shadow-hover-strong: var(--ds-shadow-2);
+
+  /* Board window shell (MSP-295.11) */
+  --ds-window-bg:     var(--ds-bg-surface);
+  --ds-window-border: var(--ds-border);
+  --ds-window-shadow: var(--ds-shadow-2);
+  --ds-window-radius: 12px;
+
+  /* ═══════════════════════════════════════════════════════════════
+     Inspector controls · Прогон 21
+     Активные чипы через мягкую тень (парение), не через inset рамку.
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* Тень для active chip / toggle — микро-подъём над фоном */
+  --ds-shadow-chip: 0 1px 2px rgba(15, 23, 42, 0.08), 0 1px 1px rgba(15, 23, 42, 0.04);
+
+  /* Overview панель — как парящая карточка */
+  --ds-inspector-overview-bg:      var(--ds-bg-surface);
+  --ds-inspector-overview-border:  var(--ds-border);
+  --ds-inspector-overview-shadow:  var(--ds-shadow-1);
+  --ds-inspector-overview-radius:  var(--ds-r-card);
+  --ds-inspector-overview-pad:     16px;
+
+  /* Segment buttons (S/M/L switchers) */
+  --ds-inspector-seg-track-bg:     var(--ds-bg-soft);
+  --ds-inspector-seg-track-pad:    3px;
+  --ds-inspector-seg-track-radius: var(--ds-r-small);
+  --ds-inspector-seg-btn-h:        24px;
+  --ds-inspector-seg-btn-radius:   4px;
+  --ds-inspector-seg-btn-gap:      3px;
+
+  /* Chip active state — WHITE + shadow-chip (не inset рамка!) */
+  --ds-inspector-chip-active-bg:      var(--ds-bg-surface);
+  --ds-inspector-chip-active-shadow:  var(--ds-shadow-chip);
+  --ds-inspector-chip-active-color:   var(--ds-text-primary);
+
+  /* Chip idle */
+  --ds-inspector-chip-idle-color:     var(--ds-text-muted);
+  --ds-inspector-chip-hover-color:    var(--ds-text-secondary);
+
+  /* Frame toggle — 2 больших кнопки Внешняя/Внутренняя рамка */
+  --ds-inspector-toggle-idle-bg:       var(--ds-bg-soft);
+  --ds-inspector-toggle-active-bg:     var(--ds-bg-surface);
+  --ds-inspector-toggle-active-shadow: var(--ds-shadow-chip);
+  --ds-inspector-toggle-idle-color:    var(--ds-text-muted);
+  --ds-inspector-toggle-active-color:  var(--ds-text-primary);
+  --ds-inspector-toggle-pad:           10px;
+  --ds-inspector-toggle-min-h:         40px;
+  --ds-inspector-toggle-gap:           8px;
+  --ds-inspector-toggle-radius:        var(--ds-r-small);
+
+  /* Deep-trigger button */
+  --ds-inspector-deep-trigger-bg:      var(--ds-bg-soft);
+  --ds-inspector-deep-trigger-border:  var(--ds-border-strong);
+  --ds-inspector-deep-trigger-color:   var(--ds-text-secondary);
+
+  /* Row layout — 60px label column + 1fr controls */
+  --ds-inspector-row-label-w:  60px;
+  --ds-inspector-row-gap:      10px;
+  --ds-inspector-row-mb:       10px;
+
+  /* Dot-grid overlay */
+  --ds-dot-color: rgba(0, 0, 0, 0.06);
+
+  /* ═══ Table family · цвета и фоны (light) ═══ */
+
+  /* Линии */
+  --ds-tbl-line:              rgba(15, 23, 42, 0.10);
+  --ds-tbl-line-soft:         rgba(15, 23, 42, 0.06);
+  --ds-tbl-line-strong:       rgba(15, 23, 42, 0.14);
+
+  /* Поверхность второго уровня (gutter, header) */
+  /* MSP-166.I · Унификация с sidebar — шапка/gutter одного цвета что sidebar (--ds-bg-page) */
+  --ds-tbl-surface-alt:       var(--ds-bg-page);
+  --ds-tbl-header-color:      #6E7480;
+
+  /* Состояния строк */
+  --ds-tbl-row-hover:         #EEF0F5;
+  --ds-tbl-row-selected:      #EEF0F5;
+  --ds-tbl-gutter-selected:   #E2E4EB;
+
+  /* Состояния ячеек */
+  --ds-tbl-cell-focus-ring:   rgba(15, 23, 42, 0.45);
+  --ds-tbl-col-hover:         rgba(0, 0, 0, 0.025);
+
+  /* Выделение колонок */
+  --ds-tbl-col-selected:      #EEF0F5;
+  --ds-tbl-col-selected-th:   #E2E4EB;
+  --ds-tbl-col-selected-line: rgb(51, 65, 85);
+
+  /* Активная ячейка */
+  --ds-tbl-selection-fill:        #EEF0F5;
+  --ds-tbl-selection-border:      rgba(15, 23, 42, 0.15);
+  --ds-tbl-editing-border:        rgba(15, 23, 42, 0.45);
+  --ds-tbl-selection-primary-bg:  var(--ds-bg-surface);
+
+  /* MSP-166.K · Drag preview/indicator токены — унифицированное значение для всех drag'ов таблицы */
+  --ds-tbl-drag-preview-bg:        rgba(255, 255, 255, 0.085);
+  --ds-tbl-drag-preview-blur:      10px;
+  --ds-tbl-drag-preview-shadow:    0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --ds-tbl-drag-preview-radius:    var(--ds-r-small);
+  --ds-tbl-drag-indicator-color:   rgba(15, 23, 42, 0.3);
+  --ds-tbl-drag-indicator-w:       1px;
+
+  /* D.5 · Единый цвет выделения: SelectionBar + чекбоксы checked/indeterminate */
+  --ds-selection-accent:           rgba(15, 23, 42, 0.95);
+
+  --ds-field-focus-ring:        rgba(15, 23, 42, 0.06);
+  --ds-field-focus-ring-strong: rgba(15, 23, 42, 0.12);
+
+  /* ═══ Formula tokens · light ═══ */
+  --ds-formula-chip-collection:    var(--ds-text-primary);
+  --ds-formula-chip-collection-bg: var(--ds-bg-surface);
+  --ds-formula-chip-collection-br: var(--ds-border);
+  --ds-formula-chip-field:         var(--ds-text-primary);
+  --ds-formula-chip-field-bg:      var(--ds-bg-surface);
+  --ds-formula-chip-field-br:      var(--ds-border);
+  --ds-formula-chip-period:        #0369A1;
+  --ds-formula-chip-period-bg:     rgba(14,165,233,0.09);
+  --ds-formula-chip-period-br:     rgba(14,165,233,0.28);
+  --ds-formula-function:           var(--fam-logic);
+  --ds-formula-keyword:            var(--fam-logic);
+  --ds-formula-operator:           #475569;
+  --ds-formula-paren:              var(--ds-text-muted);
+  --ds-formula-string:             #059669;
+  --ds-formula-number:             #0284C7;
+  --ds-formula-eq-prefix:          var(--ds-text-muted);
+  --ds-formula-dot:                var(--ds-border-strong);
+
+  color-scheme: light;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  THEME · DARK (синеватые оттенки Apple/Notion, мягко, не чёрно)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  --ds-bg-page:        #1B1D24;
+  --ds-bg-surface:     #262932;
+  /* MSP-166.W · Солидный цвет визуально имитирующий стекло sidebar в dark режиме */
+  --ds-bg-elevated:    #23262F;
+  --ds-bg-soft:        #2A2D37;
+  --ds-bg-tinted:      #323540;
+  --ds-bg-glass:       rgba(38, 41, 50, 0.75);
+  --ds-bg-glass-solid: rgba(38, 41, 50, 0.90);
+  --ds-bg-overlay:     rgba(10, 12, 20, 0.55);
+
+  --ds-text-primary:       #E8EAF0;
+  --ds-text-secondary:     #A9ADBB;
+  --ds-text-muted:         #6E7385;
+  --ds-text-placeholder:   #545866;   /* Placeholder-текст + out-of-month дни — светлее muted (MSP-259) */
+  --ds-text-inverse:       #18181B;
+
+  --ds-border:         rgba(255, 255, 255, 0.07);
+  --ds-border-strong:  rgba(255, 255, 255, 0.12);
+  --ds-border-glass:   rgba(255, 255, 255, 0.08);
+  --ds-border-focus:   rgba(255, 255, 255, 0.35);
+
+  --ds-positive: #4ADE80;
+  --ds-negative: #F87171;
+  --ds-info:     #93A3FF;
+  --ds-warning:  #FBBF24;
+
+  --ds-positive-bg: rgba(74, 222, 128, 0.14);
+  --ds-negative-bg: rgba(248, 113, 113, 0.14);
+  --ds-info-bg:     rgba(147, 163, 255, 0.14);
+  --ds-lookup:      #C4B5FD;
+  --ds-lookup-bg:   rgba(167, 139, 250, 0.14);
+  --ds-accent-bg:   rgba(248, 93, 55, 0.16);
+
+  /* ═══ Chip color families (CHIP_COLOR_BY_KIND · chip-colors.ts) ═══ */
+  --chip-indigo-bg: #2A2E5A;  --chip-indigo-fg: #A9AEE5;
+  --chip-purple-bg: #3E2F4E;  --chip-purple-fg: #C7B4DB;
+  --chip-blue-bg:   #1F3E4C;  --chip-blue-fg:   #A5C5D8;
+  --chip-green-bg:  #22352A;  --chip-green-fg:  #A6C8AA;
+  --chip-yellow-bg: #4A3A1F;  --chip-yellow-fg: #E2C79B;
+  --chip-orange-bg: #4B2E1E;  --chip-orange-fg: #E5B597;
+  --chip-red-bg:    #4A231F;  --chip-red-fg:    #E5AAA5;
+  --chip-pink-bg:   #40232F;  --chip-pink-fg:   #DDA9BE;
+  --chip-gray-bg:   #2A2A28;  --chip-gray-fg:   #A3A19E;
+  --chip-cyan-bg:   #1E3D4E;  --chip-cyan-fg:   #9CC5DD;
+  --chip-brown-bg:  #3A2A22;  --chip-brown-fg:  #C8A895;
+
+  --ds-shadow-1: 0 1px 3px rgba(0,0,0,0.25), 0 1px 2px rgba(0,0,0,0.18);
+  --ds-shadow-2: 0 4px 12px rgba(0,0,0,0.28), 0 2px 4px rgba(0,0,0,0.18);
+  --ds-shadow-3: 0 12px 32px rgba(0,0,0,0.42), 0 4px 8px rgba(0,0,0,0.25);
+  --ds-shadow-4: 0 24px 64px rgba(0,0,0,0.55), 0 8px 16px rgba(0,0,0,0.32);
+  --ds-shadow-accent: 0 4px 18px rgba(248, 93, 55, 0.36);
+  --ds-shadow-hover:  0 1px 3px rgba(0, 0, 0, 0.20);
+  --ds-shadow-hover-strong: var(--ds-shadow-2);
+
+  /* Inspector controls · dark overrides */
+  --ds-shadow-chip:                0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 1px rgba(0, 0, 0, 0.2);
+  --ds-inspector-chip-active-bg:   var(--ds-bg-elevated);
+
+  --ds-dot-color: rgba(255, 255, 255, 0.04);
+
+  /* ═══ Table family · цвета и фоны (dark) ═══ */
+
+  /* Линии */
+  --ds-tbl-line:              rgba(255, 255, 255, 0.12);
+  --ds-tbl-line-soft:         rgba(255, 255, 255, 0.06);
+  --ds-tbl-line-strong:       rgba(255, 255, 255, 0.14);
+
+  /* Поверхность второго уровня (gutter, header) */
+  /* MSP-166.I · Унификация с sidebar — шапка/gutter одного цвета что sidebar (--ds-bg-page) */
+  --ds-tbl-surface-alt:       var(--ds-bg-page);
+  --ds-tbl-header-color:      #A9ADBB;
+
+  /* Состояния строк */
+  --ds-tbl-row-hover:         #363945;
+  --ds-tbl-row-selected:      #363945;
+  --ds-tbl-gutter-selected:   #3D404C;
+
+  /* Состояния ячеек */
+  --ds-tbl-cell-focus-ring:   rgba(255, 255, 255, 0.55);
+  --ds-tbl-col-hover:         rgba(255, 255, 255, 0.04);
+
+  /* Выделение колонок */
+  --ds-tbl-col-selected:      #363945;
+  --ds-tbl-col-selected-th:   #3D404C;
+  --ds-tbl-col-selected-line: rgba(255, 255, 255, 0.7);
+
+  /* Активная ячейка */
+  --ds-tbl-selection-fill:        #363945;
+  --ds-tbl-selection-border:      rgba(255, 255, 255, 0.15);
+  --ds-tbl-editing-border:        rgba(255, 255, 255, 0.45);
+  --ds-tbl-selection-primary-bg:  var(--ds-bg-surface);
+
+  /* MSP-166.K · Drag preview/indicator — dark theme overrides */
+  --ds-tbl-drag-preview-bg:        rgba(38, 41, 50, 0.125);
+  --ds-tbl-drag-preview-shadow:    0 1px 3px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --ds-tbl-drag-indicator-color:   rgba(255, 255, 255, 0.3);
+
+  /* D.5 · selection accent — в тёмной теме чуть светлее slate для контраста */
+  --ds-selection-accent:           rgba(30, 41, 59, 0.97);
+
+  --ds-field-focus-ring:        rgba(255, 255, 255, 0.06);
+  --ds-field-focus-ring-strong: rgba(255, 255, 255, 0.14);
+
+  /* Scrollbar — dark theme (MSP-260) */
+  --ds-scrollbar-thumb:        rgba(255, 255, 255, 0.15);
+  --ds-scrollbar-thumb-hover:  rgba(255, 255, 255, 0.28);
+  --ds-scrollbar-thumb-active: rgba(255, 255, 255, 0.40);
+
+  /* ═══ Formula tokens · dark ═══ */
+  --ds-formula-chip-collection:    var(--ds-text-primary);
+  --ds-formula-chip-collection-bg: var(--ds-bg-surface);
+  --ds-formula-chip-collection-br: var(--ds-border);
+  --ds-formula-chip-field:         var(--ds-text-primary);
+  --ds-formula-chip-field-bg:      var(--ds-bg-surface);
+  --ds-formula-chip-field-br:      var(--ds-border);
+  --ds-formula-chip-period:        #7DD3FC;
+  --ds-formula-chip-period-bg:     rgba(14,165,233,0.14);
+  --ds-formula-chip-period-br:     rgba(125,211,252,0.32);
+  --ds-formula-function:           var(--fam-logic);
+  --ds-formula-keyword:            var(--fam-logic);
+  --ds-formula-operator:           #CBD5E1;
+  --ds-formula-paren:              var(--ds-text-muted);
+  --ds-formula-string:             #6EE7B7;
+  --ds-formula-number:             #7DD3FC;
+  --ds-formula-eq-prefix:          var(--ds-text-muted);
+  --ds-formula-dot:                var(--ds-border-strong);
+
+  color-scheme: dark;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  ACCESSIBILITY · reduced motion
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-motion-instant: 0ms;
+    --ds-motion-fast:    0ms;
+    --ds-motion-base:    0ms;
+    --ds-motion-slow:    0ms;
+    --ds-motion-spring:  0ms;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  ACCESSIBILITY · reduced transparency
+ *  Отключает blur и превращает glass в solid для юзеров с системной настройкой.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --ds-blur-1: 0px;
+    --ds-blur-2: 0px;
+    --ds-blur-3: 0px;
+  }
+  :root,
+  [data-theme="light"] {
+    --ds-bg-glass:       var(--ds-bg-surface);
+    --ds-bg-glass-solid: var(--ds-bg-surface);
+  }
+  [data-theme="dark"] {
+    --ds-bg-glass:       var(--ds-bg-surface);
+    --ds-bg-glass-solid: var(--ds-bg-surface);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  DESIGN SYSTEM · UTILITY CLASSES (A.4)
+ *  Готовые CSS-классы для motion, glass, elevation эффектов.
+ *  Импортируются как отдельные файлы из соседних папок.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+:root{
+  /* aliases: прежние имена → токены globals.css (SVG-контент использует их) */
+  --ds-bg-shell:#1B1D24;
+  --ds-ink-1:var(--ds-text-primary); --ds-ink-2:var(--ds-text-secondary);
+  --ds-ink-3:var(--ds-text-muted); --ds-ink-4:var(--ds-text-placeholder);
+  --ds-accent-soft:#FEF0ED; --ds-accent-dark:#C43D1C;
+  --ds-border-mid:var(--ds-border-strong);
+  --ds-s1:var(--ds-shadow-1); --ds-s2:var(--ds-shadow-2); --ds-s3:var(--ds-shadow-3); --ds-s4:var(--ds-shadow-4);
+  --r-chip:var(--ds-r-chip); --r-sm:var(--ds-r-small); --r-md:var(--ds-r-medium); --r-card:var(--ds-r-card); --r-panel:var(--ds-r-panel);
+  --font-content:var(--ds-font-content); --font-mono:var(--ds-font-label);
+  --bg:var(--ds-bg-surface); --bg-soft:var(--ds-bg-elevated); --bg-panel:var(--ds-bg-page);
+  --ink:var(--ds-text-primary); --ink-2:var(--ds-text-secondary); --ink-3:var(--ds-text-muted); --ink-4:var(--ds-text-placeholder);
+  --border:var(--ds-border); --border-dark:var(--ds-border-strong);
+  --accent:var(--ds-accent); --accent-soft:#F1EEFC; --accent-dark:#5B3FC4;
+  /* GMP zone colors — anatomy style: almost-white fills, precise color borders */
+  --cls-a-bg: #EBF3FD; --cls-a-stroke: #2E60A8; --cls-a-text: #1A4070;
+  --cls-b-bg: #F0F6FE; --cls-b-stroke: #5A8BC0; --cls-b-text: #25507E;
+  --cls-c-bg: #EBF7EB; --cls-c-stroke: #48894A; --cls-c-text: #244D26;
+  --cls-d-bg: #F9F5E8; --cls-d-stroke: #B8921F; --cls-d-text: #6A500C;
+  --cls-cnc-bg: #F5F4F1; --cls-cnc-stroke: #7A756A; --cls-cnc-text: #3E3A33;
+  --tech-bg: #F4EEE8; --tech-stroke: #9A7C58; --tech-text: #503C22;
+
+  --flow-material: #2B5C9E;
+  --flow-personnel: #C99E2E;
+  --flow-waste: #B04438;
+  --flow-utility: #559256;
+  --hvac-supply: #3F72B0;
+  --hvac-return: #B04438;
+  --wfi: #559256;
+  --steam: #D4A93C;
+  --power: #8B5A3C;
+  --sewer: #666666;
+}
+
+/* фиолетовый акцент · из дизайн-системы (--fam-logic) */
+:root { --ds-accent:#7F77DD; --ds-accent-2:#A39DE8; --ds-accent-hi:rgba(127,119,221,.35); --ds-accent-lo:rgba(127,119,221,.08); --ds-accent-bg:rgba(127,119,221,.10); --ds-shadow-accent:0 4px 14px rgba(127,119,221,.26); --ds-accent-soft:rgba(127,119,221,.10); --ds-accent-dark:#534AB7; }
+
+
+/* ── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-content);
+  background: var(--ds-bg-page);
+  color: var(--ds-ink-1);
+  min-height: 100vh;
+}
+
+/* ── Top bar (MS workspace — light) ─────────────────────────────────────── */
+.top-bar {
+  background: var(--ds-bg-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  height: 48px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--ds-border);
+  box-shadow: var(--ds-s1);
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-logo {
+  width: 28px; height: 28px;
+  background: var(--ds-accent);
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 700;
+  color: white;
+  letter-spacing: 0;
+}
+.brand-name {
+  font-family: var(--font-content);
+  font-size: 13px; font-weight: 600;
+  color: var(--ds-ink-1);
+  letter-spacing: 0;
+}
+.brand-sep {
+  color: var(--ds-ink-4);
+  font-size: 13px;
+  margin: 0 2px;
+}
+.brand-project {
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 500;
+  color: var(--ds-ink-3);
+  letter-spacing: 0;
+}
+.top-right {
+  display: flex; align-items: center; gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 500;
+  color: var(--ds-ink-4);
+  letter-spacing: 0.03em;
+}
+.top-right b { color: var(--ds-ink-2); font-weight: 600; }
+.top-right .dot { color: var(--ds-border-mid); }
+
+/* ── Hero (light) ────────────────────────────────────────────────────────── */
+.hero {
+  background: var(--ds-bg-surface);
+  padding: 28px 32px 24px;
+  border-bottom: 1px solid var(--ds-border);
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 500;
+  color: var(--ds-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: var(--font-content);
+  font-size: 22px; font-weight: 700;
+  color: var(--ds-ink-1);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.hero h1 em { color: var(--ds-accent); font-style: normal; }
+.hero .subtitle {
+  font-size: 12px; font-weight: 400;
+  color: var(--ds-ink-3);
+  line-height: 1.5;
+  max-width: 640px;
+  margin-bottom: 20px;
+}
+/* KPI tiles row */
+.hero-kpis {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.kpi-tile {
+  background: var(--ds-bg-elevated);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  min-width: 100px;
+}
+.kpi-tile .kpi-label {
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 500;
+  color: var(--ds-ink-4);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.kpi-tile .kpi-value {
+  font-family: var(--font-mono);
+  font-size: 17px; font-weight: 700;
+  color: var(--ds-ink-1);
+  line-height: 1;
+}
+.kpi-tile .kpi-value em {
+  font-style: normal;
+  color: var(--ds-accent);
+}
+.kpi-tile .kpi-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--ds-ink-4);
+  margin-top: 2px;
+}
+.kpi-tile.accent {
+  background: var(--ds-accent-soft);
+  border-color: rgba(248,93,55,0.25);
+}
+.kpi-tile.accent .kpi-value { color: var(--ds-accent-dark); }
+
+/* ── Tabs (light) ────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex; gap: 2px;
+  padding: 8px 24px;
+  background: var(--ds-bg-elevated);
+  border-bottom: 1px solid var(--ds-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--r-chip);
+  font-family: var(--font-content);
+  font-size: 12px; font-weight: 500;
+  color: var(--ds-ink-3);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  user-select: none;
+}
+.tab:hover { background: var(--ds-bg-surface); color: var(--ds-ink-1); border-color: var(--ds-border); }
+.tab.active {
+  background: var(--ds-accent-soft);
+  border-color: rgba(248,93,55,0.30);
+  color: var(--ds-accent-dark);
+}
+.tab-num {
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 600;
+  color: var(--ds-ink-4);
+  letter-spacing: 0.04em;
+}
+.tab.active .tab-num { color: var(--ds-accent); }
+
+/* ── Slides ──────────────────────────────────────────────────────────────── */
+.slide { display: none; }
+.slide.active { display: block; }
+
+/* Slide header */
+.slide-header {
+  padding: 20px 32px 16px;
+  background: var(--ds-bg-surface);
+  border-bottom: 1px solid var(--ds-border);
+  box-shadow: var(--ds-s1);
+}
+.slide-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 600;
+  color: var(--ds-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.slide-title {
+  font-family: var(--font-content);
+  font-size: 18px; font-weight: 700;
+  color: var(--ds-ink-1);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+.slide-title em { color: var(--ds-accent); font-style: normal; }
+.slide-desc {
+  font-size: 12px; color: var(--ds-ink-3);
+  line-height: 1.6; max-width: 680px;
+}
+
+/* Slide layout */
+.slide-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 0;
+  min-height: calc(100vh - 180px);
+}
+.slide-grid.full {
+  grid-template-columns: 1fr;
+}
+
+/* Canvas area — board with dot grid */
+.canvas {
+  background: var(--canvas-bg);
+  background-image: var(--canvas-dot);
+  background-size: var(--canvas-size);
+  padding: 20px;
+  overflow: auto;
+  position: relative;
+}
+.canvas-toolbar {
+  display: flex; gap: 12px; align-items: center;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 500;
+  color: var(--ds-ink-3);
+}
+.canvas-toolbar b { color: var(--ds-ink-2); }
+.canvas-toolbar span {
+  padding: 3px 8px;
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--r-chip);
+  box-shadow: var(--ds-s1);
+}
+
+/* SVG wrapper */
+.canvas > svg,
+.canvas > .canvas-toolbar + svg {
+  display: block;
+  background: var(--ds-bg-surface);
+  border-radius: var(--r-card);
+  box-shadow: var(--ds-s3);
+  border: 1px solid var(--ds-border);
+  overflow: hidden;
+}
+
+/* Side panel */
+.side-panel {
+  background: var(--ds-bg-surface);
+  border-left: 1px solid var(--ds-border);
+  padding: 16px;
+  overflow-y: auto;
+  box-shadow: inset 1px 0 0 var(--ds-border);
+}
+.side-panel h3 {
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 700;
+  color: var(--ds-ink-3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ds-border);
+}
+.sp-group { margin-bottom: 14px; }
+.sp-group-title {
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 600;
+  color: var(--ds-ink-4);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  padding: 2px 0;
+}
+.sp-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--ds-border);
+}
+.sp-item:last-child { border-bottom: none; }
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--ds-ink-4);
+  margin-top: 4px; flex-shrink: 0;
+}
+.sp-item .name {
+  font-size: 11px; font-weight: 600;
+  color: var(--ds-ink-1);
+  display: block;
+}
+.sp-item .meta {
+  font-family: var(--font-mono);
+  font-size: 9px; color: var(--ds-ink-3);
+  line-height: 1.4;
+  margin-top: 1px;
+}
+.dot-a { } .dot-a .dot { background: var(--cls-a-stroke); }
+.dot-b .dot { background: var(--cls-b-stroke); }
+.dot-c .dot { background: var(--cls-c-stroke); }
+.dot-d .dot { background: var(--cls-d-stroke); }
+
+/* Legend — zone chips */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ds-border);
+}
+.leg-chip {
+  display: flex; align-items: center; gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--r-chip);
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid;
+}
+
+/* ── SVG text classes (keep for all slides) ───────────────────────────── */
+.zone-label {
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.zone-area {
+  font-family: var(--font-mono);
+  font-size: 9px; fill: var(--ink-3);
+  letter-spacing: 0.03em;
+}
+.zone-class {
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 800;
+  text-anchor: middle; dominant-baseline: middle;
+}
+.zone-rect { rx: 6; }
+.equip-label {
+  font-family: var(--font-content);
+  font-size: 10px; font-weight: 600;
+  fill: var(--ink);
+}
+.equip-sublabel {
+  font-family: var(--font-mono);
+  font-size: 8px; fill: var(--ink-3);
+}
+.person-label {
+  font-family: var(--font-content);
+  font-size: 9px; font-weight: 600; fill: var(--ink);
+}
+.person-sublabel {
+  font-family: var(--font-mono);
+  font-size: 8px; fill: var(--ink-3);
+}
+.corridor-tag {
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 600;
+  fill: var(--ink-3); text-anchor: middle;
+  letter-spacing: 0.04em;
+}
+.flow-label {
+  font-family: var(--font-mono);
+  font-size: 8px; fill: var(--flow-material); font-weight: 600;
+}
+.airlock {
+  fill: var(--cls-b-bg); stroke: var(--cls-b-stroke); stroke-width: 1;
+}
+
+/* ── Staff tables (Slide 6) ──────────────────────────────────────────── */
+.section-header {
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: white;
+  background: var(--ds-ink-2);
+  padding: 7px 14px;
+  border-radius: var(--r-chip);
+  margin: 16px 0 6px;
+}
+.staff-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 11px;
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--ds-s1);
+}
+.staff-table th {
+  background: var(--ds-bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 600;
+  color: var(--ds-ink-3);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--ds-border-mid);
+}
+.staff-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ds-border);
+  vertical-align: top;
+  color: var(--ds-ink-1);
+}
+.staff-table tr:last-child td { border-bottom: none; }
+.staff-table tr:hover td { background: rgba(234,236,243,0.5); }
+.role-name { font-weight: 600; font-size: 11px; margin-bottom: 2px; }
+.role-why {
+  font-family: var(--font-mono);
+  font-size: 9px; color: var(--ds-ink-3);
+}
+.zone-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: var(--r-chip);
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+.gmp-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: var(--r-chip);
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.gmp-yes { background: #E3F0E2; color: #2D5E2F; border: 1px solid #559256; }
+.gmp-no  { background: var(--ds-bg-elevated); color: var(--ds-ink-3); border: 1px solid var(--ds-border-mid); }
+.gmp-out { background: var(--ds-accent-soft); color: var(--ds-accent-dark); border: 1px solid rgba(248,93,55,0.3); }
+
+/* Staff table salary — mono */
+.staff-table td[style*="text-align: right"] {
+  font-family: var(--font-mono) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  font-feature-settings: 'tnum';
+}
+/* Summary stat cells */
+.stat-cell {
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--r-card);
+  padding: 16px;
+  box-shadow: var(--ds-s1);
+}
+.stat-cell .stat-label {
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ds-ink-4);
+  margin-bottom: 4px;
+}
+.stat-cell .stat-value {
+  font-family: var(--font-mono);
+  font-size: 26px; font-weight: 800;
+  color: var(--ds-ink-1);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.stat-cell .stat-sub {
+  font-size: 11px; color: var(--ds-ink-3); margin-top: 2px;
+}
+
+/* ── SVG Technical Drawing Style (anatomy aesthetic) ────────────────── */
+
+/* All SVG text → JetBrains Mono (overrides attribute) */
+.canvas svg text,
+.canvas svg tspan {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Grid lines → very faint architectural guide */
+.canvas svg pattern path {
+  stroke: rgba(15,23,42,0.045) !important;
+}
+
+/* Zone rects — crisp precise borders, no visual softening */
+.canvas svg .zone-g > rect {
+  stroke-width: 1 !important;
+}
+
+/* Main building outline stays bold (outer wall) */
+.canvas > svg > rect:first-of-type {
+  stroke-width: 2 !important;
+}
+
+/* Corridor fills → lighter, more subtle */
+.canvas svg rect[fill="#F0ECE4"],
+.canvas svg rect[fill="#F8F3E6"] {
+  fill: rgba(15,23,42,0.025) !important;
+}
+
+/* Equipment/shelf rectangles (white fill) → slight warm-white tint + precision */
+.canvas svg .zone-g rect[fill="white"] {
+  fill: #FEFEFE !important;
+  rx: 2;
+}
+
+/* Person figures → slightly smaller dot */
+.canvas svg circle[r="6"] { fill: var(--ds-ink-2) !important; }
+.canvas svg circle[r="5"] { fill: var(--ds-ink-2) !important; }
+
+/* Zone class badges (the A/B/C/D filled squares) */
+.canvas svg rect.zone-class-bg {
+  rx: 3 !important;
+}
+
+/* Flow arrows → more refined */
+.canvas svg path[stroke="var(--flow-material)"] { stroke-width: 1.5 !important; }
+.canvas svg path[stroke="var(--flow-personnel)"] { stroke-width: 1.5 !important; }
+
+/* Door symbols → lighter */
+.canvas svg rect[fill="white"][stroke="var(--ink)"][stroke-width="0.8"] {
+  stroke: var(--ds-border-strong) !important;
+}
+
+/* Zone label typography */
+.canvas svg .zone-label {
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  font-size: 11px !important;
+}
+.canvas svg .zone-area {
+  font-size: 8px !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* GMP zone A/B/C/D class markers (the square badges) */
+.canvas svg .zone-class {
+  font-weight: 800 !important;
+  font-size: 10px !important;
+}
+
+/* ── GMP Checklist (Slide 1 side panel) ──────────────────────────────── */
+.checklist-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--ds-border);
+}
+.checklist-item:last-child { border-bottom: none; }
+.check {
+  flex-shrink: 0;
+  width: 16px; height: 16px;
+  margin-top: 2px;
+  background: #E3F0E2;
+  border: 1px solid #559256;
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+  color: #2D5E2F;
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+.checklist-item > div {
+  flex: 1;
+  font-size: 11px; font-weight: 600;
+  color: var(--ds-ink-1);
+  line-height: 1.4;
+}
+.ref {
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 500;
+  color: var(--ds-ink-3);
+  margin-top: 2px;
+  display: block;
+}
+
+/* ── Legend Panel (Slide 1 bottom) ───────────────────────────────────── */
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+@media (max-width: 1100px) { .legend-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px)  { .legend-grid { grid-template-columns: 1fr; } }
+
+.legend-card {
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--r-card);
+  padding: 14px;
+  box-shadow: var(--ds-s1);
+}
+.legend-card-title {
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ds-ink-3);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ds-border);
+}
+.legend-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 3px 0;
+  font-size: 11px; color: var(--ds-ink-1);
+  line-height: 1.4;
+}
+.leg-swatch {
+  flex-shrink: 0;
+  width: 20px; height: 13px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.leg-line {
+  flex-shrink: 0;
+  width: 26px; height: 2.5px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.leg-dashed {
+  flex-shrink: 0;
+  width: 20px; height: 13px;
+  border-radius: 3px;
+  display: inline-block;
+  background: transparent;
+}
+.leg-gmp-row {
+  display: flex; align-items: flex-start; gap: 7px;
+  padding: 3px 0;
+  font-size: 11px; color: var(--ds-ink-2);
+  line-height: 1.4;
+}
+.leg-gmp-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ds-accent); flex-shrink: 0; margin-top: 4px;
+}
+.leg-scenario-block {
+  margin-top: 8px; padding-top: 8px;
+  border-top: 1px solid var(--ds-border);
+  font-size: 10px; color: var(--ds-ink-2);
+  line-height: 1.6;
+}
+.leg-scenario-block b {
+  font-family: var(--font-mono);
+  font-weight: 700; color: var(--ds-ink-1);
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .slide-grid { grid-template-columns: 1fr; }
+  .side-panel { border-left: none; border-top: 1px solid var(--ds-border); max-height: 300px; }
+  .hero-kpis { gap: 6px; }
+  .kpi-tile { min-width: 80px; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 16px; }
+  .hero h1 { font-size: 17px; }
+  .slide-header { padding: 12px 16px; }
+  .canvas { padding: 12px; }
+  .tabs { padding: 6px 12px; }
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────── */
+.footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 24px;
+  background: var(--ds-bg-shell);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.04em;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer b { color: rgba(255,255,255,0.50); }
+
+/* Slide 6 — white canvas, no dot grid */
+.slide-grid.full .canvas {
+  background: var(--ds-bg-surface);
+  background-image: none;
+}
+/* Slide 6 inline summary block override */
+.slide-grid.full .canvas > div[style*="grid"] > div {
+  border-radius: var(--r-card) !important;
+  box-shadow: var(--ds-s2) !important;
+}
+
+/* ═══════ v5 · Level 1 — chrome, floating cards ═══════ */
+html{scroll-padding-top:112px}
+body{font-family:var(--ds-font-content);background-color:var(--ds-bg-page);
+  background-image:radial-gradient(circle,rgba(15,23,42,.10) 1px,transparent 1px);background-size:24px 24px;
+  color:var(--ds-text-primary)}
+.top-bar{position:sticky;top:0;z-index:100;height:var(--ds-shell-top-bar-height);padding:0 24px;
+  background:var(--ds-bg-surface);border-bottom:1px solid var(--ds-border);box-shadow:var(--ds-shadow-1);
+  display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:28px;height:28px;border-radius:var(--ds-r-medium);background:var(--ds-accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font:700 11px var(--ds-font-ui)}
+.brand-name{font:600 13px var(--ds-font-ui);color:var(--ds-text-primary)}
+.brand-sep{color:var(--ds-text-placeholder)}
+.brand-project{font:500 13px var(--ds-font-ui);color:var(--ds-text-muted)}
+.top-right{font:500 11px var(--ds-font-label);color:var(--ds-text-muted);font-feature-settings:'tnum'}
+
+.hero-wrap{padding:24px 24px 16px}
+.hero.hero-card{background:var(--ds-bg-surface);border:.5px solid var(--ds-border-strong);border-radius:var(--ds-r-panel);
+  box-shadow:var(--ds-shadow-1);padding:20px;transition:box-shadow var(--ds-motion-fast),transform var(--ds-motion-fast)}
+.hero-eyebrow{font:600 10px var(--ds-font-label);color:var(--ds-accent);letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font:700 22px var(--ds-font-ui);letter-spacing:-.02em;color:var(--ds-text-primary)}
+.hero .subtitle{font:400 12px var(--ds-font-content);color:var(--ds-text-muted);max-width:640px}
+.kpi-tile{padding:12px;border-radius:var(--ds-r-medium);box-shadow:var(--ds-shadow-1);border:.5px solid var(--ds-border-strong);
+  background:var(--ds-bg-surface);transition:all var(--ds-motion-fast)}
+.kpi-tile:hover{transform:translateY(-1px);box-shadow:var(--ds-shadow-2)}
+.kpi-tile.accent{background:#FEF0ED}
+.kpi-tile .kpi-label{font:600 10px var(--ds-font-label);letter-spacing:.06em;text-transform:uppercase;color:var(--ds-text-muted)}
+.kpi-tile .kpi-value{font:700 18px var(--ds-font-label);font-feature-settings:'tnum';color:var(--ds-text-primary)}
+.kpi-tile .kpi-sub{font:400 10px var(--ds-font-content);color:var(--ds-text-muted)}
+
+.tabs{position:sticky;top:var(--ds-shell-top-bar-height);z-index:99;height:48px;padding:0 24px;display:flex;align-items:stretch;gap:4px;
+  background:var(--ds-bg-surface);border-bottom:1px solid var(--ds-border);overflow-x:auto}
+.tab{font:500 13px var(--ds-font-ui);padding:6px 14px;background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--ds-text-muted);display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;border-radius:0;box-shadow:none}
+.tab:hover{color:var(--ds-text-primary);background:none}
+.tab.active{color:var(--ds-text-primary);background:none;border-bottom-color:var(--ds-accent);box-shadow:none}
+.tab-num{font:600 10px var(--ds-font-label);color:var(--ds-text-muted)}
+.tab.active .tab-num{color:var(--ds-accent)}
+
+/* board + floating cards */
+.slide-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;padding:24px;background:none;min-height:100vh;align-items:start}
+.slide-grid.full{grid-template-columns:minmax(0,1fr)}
+.canvas,.slide-grid.full .canvas{position:relative;background:var(--ds-bg-surface);background-image:none;
+  border:1px solid var(--ds-border);border-radius:var(--ds-r-panel);box-shadow:var(--ds-shadow-2);padding:24px;overflow:visible;
+  transition:box-shadow var(--ds-motion-fast),transform var(--ds-motion-fast)}
+.canvas:hover{transform:translateY(-1px);box-shadow:var(--ds-shadow-3)}
+.slide-header{padding:0 0 16px;background:none;border:none;box-shadow:none}
+.slide-eyebrow{font:600 10px var(--ds-font-label);letter-spacing:.08em}
+.slide-title{font:700 20px var(--ds-font-ui);letter-spacing:-.02em}
+.slide-desc{font:400 12px var(--ds-font-content);color:var(--ds-text-muted)}
+.canvas-toolbar{position:absolute;top:24px;right:24px;margin:0;display:flex;gap:6px}
+.canvas-toolbar span{font:500 10px var(--ds-font-label);background:var(--ds-bg-elevated);border:.5px solid var(--ds-border);
+  border-radius:var(--ds-r-chip);box-shadow:none;padding:3px 8px}
+.canvas > svg,.canvas > .canvas-toolbar + svg{box-shadow:none;border:.5px solid var(--ds-border);border-radius:var(--ds-r-card)}
+.canvas svg text,.canvas svg tspan{font-family:var(--ds-font-label);font-feature-settings:'tnum'}
+
+.side-panel{position:sticky;top:128px;max-height:calc(100vh - 160px);overflow-y:auto;width:280px;
+  background:var(--ds-bg-surface);border:.5px solid var(--ds-border-strong);border-left:.5px solid var(--ds-border-strong);
+  border-radius:var(--ds-r-panel);box-shadow:var(--ds-shadow-2);padding:20px;
+  transition:box-shadow var(--ds-motion-fast),transform var(--ds-motion-fast)}
+.side-panel:hover{box-shadow:var(--ds-shadow-3)}
+.side-panel::-webkit-scrollbar{width:var(--ds-scrollbar-width)}
+.side-panel::-webkit-scrollbar-thumb{background:var(--ds-scrollbar-thumb);border-radius:var(--ds-r-pill)}
+.side-panel h3{font:700 11px var(--ds-font-ui);text-transform:uppercase;letter-spacing:.08em;color:var(--ds-text-muted);
+  border-bottom:1px solid var(--ds-border);padding-bottom:10px;margin-bottom:14px}
+.sp-item{display:flex;gap:10px;padding:8px 10px;border-bottom:1px solid var(--ds-border);border-radius:var(--ds-r-tiny);align-items:flex-start}
+.sp-item:hover{background:var(--ds-bg-soft)}
+.sp-item .dot{width:8px;height:8px;min-width:8px;border-radius:50%;margin-top:5px}
+.sp-item .name{font:600 12px var(--ds-font-content);color:var(--ds-text-primary)}
+.sp-item .meta{font:400 10px var(--ds-font-label);color:var(--ds-text-muted);letter-spacing:.02em}
+
+.checklist-item{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--ds-border)}
+.status-dot{flex-shrink:0;width:8px;height:8px;border-radius:50%;background:var(--ds-positive);
+  box-shadow:0 0 0 2px var(--ds-positive-bg);margin-top:4px}
+.checklist-item > div{font:600 12px var(--ds-font-content);color:var(--ds-text-primary)}
+.ref{display:block;margin-top:2px;font:400 10px var(--ds-font-label);color:var(--ds-text-muted)}
+
+.section-header{display:inline-block;background:transparent!important;color:var(--ds-text-primary)!important;
+  border:1px solid var(--ds-border-strong);border-radius:var(--ds-r-chip);padding:8px 14px;
+  font:700 11px var(--ds-font-ui);text-transform:uppercase;letter-spacing:.08em;margin:20px 0 10px}
+.staff-table{width:100%;border-collapse:separate;border-spacing:0;border:.5px solid var(--ds-border-strong);
+  border-radius:var(--ds-r-card);overflow:hidden;box-shadow:var(--ds-shadow-1);background:var(--ds-bg-surface)}
+.staff-table th{height:var(--ds-tbl-m-header-h);padding:0 var(--ds-tbl-m-pad-x);background:var(--ds-bg-elevated);
+  font:600 10px var(--ds-font-label);text-transform:uppercase;color:var(--ds-text-muted);letter-spacing:.04em;
+  border-bottom:.5px solid var(--ds-tbl-line)}
+.staff-table td{min-height:var(--ds-tbl-m-row-h);padding:6px var(--ds-tbl-m-pad-x);font:400 13px var(--ds-font-content);
+  color:var(--ds-text-primary);border-bottom:.5px solid var(--ds-tbl-line)}
+.staff-table td[style*="text-align: right"],.stat-value,.stat-cell .stat-value{font-family:var(--ds-font-label);font-feature-settings:'tnum'}
+.staff-table tr:hover td{background:var(--ds-tbl-row-hover)}
+.staff-table tr:last-child td{border-bottom:none}
+
+.footer{background:transparent;border:none;color:var(--ds-text-muted);padding:20px 24px;font:400 10px var(--ds-font-label)}
+.footer b{color:var(--ds-text-secondary)}
+@media(max-width:1100px){.slide-grid{grid-template-columns:minmax(0,1fr)}.side-panel{position:static;width:auto;max-height:none}}
+
+/* v5.1 · tabs inside top-bar, pill-style active */
+.top-bar{gap:24px}
+.top-bar .tabs{position:static;height:auto;padding:0;border:none;background:none;flex:1;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.top-bar .tab{border:none;border-bottom:none;border-radius:var(--ds-r-medium);padding:7px 12px;height:auto;transition:background var(--ds-motion-fast),box-shadow var(--ds-motion-fast),color var(--ds-motion-fast)}
+.top-bar .tab:hover{background:var(--ds-bg-soft);color:var(--ds-text-primary)}
+.top-bar .tab.active{background:var(--ds-bg-tinted);color:var(--ds-text-primary);box-shadow:var(--ds-shadow-1),inset 0 0 0 .5px var(--ds-border-strong);border:none}
+html{scroll-padding-top:72px}
+.side-panel{top:80px;max-height:calc(100vh - 104px)}
+
+/* v5.2 · white hover/active pills on soft bar */
+.top-bar{background:var(--ds-bg-soft)}
+.top-bar .tab:hover,.top-bar .tab.active{background:#fff;color:var(--ds-text-primary)}
+.top-bar .tab:hover{box-shadow:var(--ds-shadow-1)}
+.top-bar .tab.active{box-shadow:var(--ds-shadow-2),inset 0 0 0 .5px var(--ds-border)}
+
+
+/* ═══════ Редактор раскладки (слайд 1) · минималистичный стиль ═══════ */
+.plan-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:12px; font-family:var(--ds-font-label); font-size:11px; color:var(--ds-ink-3); }
+.plan-toolbar .pe-btn { height:30px; padding:0 12px; border:0.5px solid var(--ds-border-strong); background:#fff; color:var(--ds-ink-1); border-radius:8px; font:500 12px var(--ds-font-content); cursor:pointer; transition:box-shadow 160ms, transform 160ms, border-color 160ms; }
+.plan-toolbar .pe-btn:hover:not(:disabled) { box-shadow:var(--ds-shadow-1); transform:translateY(-1px); }
+.plan-toolbar .pe-btn.on { border-color:var(--ds-accent); color:var(--ds-accent); box-shadow:var(--ds-shadow-1); }
+.plan-toolbar .pe-btn:disabled { opacity:.4; cursor:default; }
+.plan-toolbar .pe-sep { width:1px; height:20px; background:var(--ds-border-strong); }
+.plan-toolbar .pe-f { display:flex; align-items:center; gap:6px; }
+.plan-toolbar input[type=number], .plan-toolbar select { height:28px; width:64px; border:0.5px solid var(--ds-border-strong); border-radius:6px; padding:0 6px; font:500 11px var(--ds-font-label); background:#fff; color:var(--ds-ink-1); }
+.plan-toolbar select { width:72px; }
+.plan-toolbar .pe-saved { margin-left:auto; color:var(--ds-positive); letter-spacing:.04em; font-size:10px; }
+.plan-toolbar .pe-hint b { color:var(--ds-ink-1); }
+.plan-wrap { position:relative; border-radius:14px; }
+.plan-wrap .pz { cursor:default; }
+.plan-wrap.edit .pz { cursor:grab; }
+.plan-wrap.edit .pz.drag { cursor:grabbing; }
+.plan-wrap.edit svg, .plan-wrap.edit svg * { user-select:none; -webkit-user-select:none; }
+.plan-wrap .pz-bg { stroke-opacity:.55; transition:stroke 120ms; }
+.plan-wrap .pz.sel .pz-bg { stroke:var(--ds-accent); stroke-width:1; stroke-opacity:.9; stroke-dasharray:none; }
+.plan-wrap .pz.drag { filter:drop-shadow(0 6px 14px rgba(15,23,42,.14)); }
+.plan-wrap .ph { fill:#fff; stroke:var(--ds-accent); stroke-width:1; }
+.plan-wrap .ph-n, .plan-wrap .ph-s { cursor:ns-resize; } .plan-wrap .ph-e, .plan-wrap .ph-w { cursor:ew-resize; }
+.plan-wrap .ph-nw, .plan-wrap .ph-se { cursor:nwse-resize; } .plan-wrap .ph-ne, .plan-wrap .ph-sw { cursor:nesw-resize; }
+.plan-wrap .pl-corner { cursor:nwse-resize; }
+.plan-stats { margin-top:16px; }
+.ps-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+.ps-cell { background:#fff; border:0.5px solid var(--ds-border-strong); border-radius:10px; padding:10px 12px; box-shadow:var(--ds-shadow-1); }
+.ps-l { font:600 9px var(--ds-font-label); letter-spacing:.08em; text-transform:uppercase; color:var(--ds-ink-3); }
+.ps-v { white-space:nowrap; font:700 18px var(--ds-font-label); font-feature-settings:'tnum'; margin-top:4px; color:var(--ds-ink-1); }
+.ps-s { font:400 10px var(--ds-font-content); color:var(--ds-ink-3); margin-top:2px; min-height:12px; }
+.ps-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:10px; }
+.ps-row { display:flex; align-items:center; gap:8px; padding:7px 10px; border:0.5px solid var(--ds-border-strong); border-radius:8px; background:#fff; font:500 11px var(--ds-font-content); color:var(--ds-ink-1); cursor:pointer; text-align:left; transition:box-shadow 160ms, transform 160ms; }
+.ps-row span { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ps-row b { font:500 10px var(--ds-font-label); color:var(--ds-ink-3); } .ps-row i { font:700 11px var(--ds-font-label); font-style:normal; min-width:52px; text-align:right; }
+.ps-row:hover { box-shadow:var(--ds-shadow-1); transform:translateY(-1px); } .ps-row.on { border-color:var(--ds-accent); }
+.ps-warn { margin-top:10px; padding:8px 12px; background:var(--ds-bg-soft); border:0.5px solid var(--ds-border-strong); border-radius:8px; font:500 11px var(--ds-font-content); color:var(--ds-ink-2); }
+@media (max-width:1100px) { .ps-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .ps-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* ═══════ Просмотр блока (слайды 2, 3) ═══════ */
+.block-svg { width:100%; height:auto; display:block; }
+.bv-zbg { stroke-width:1; stroke-opacity:.6; }
+.bv-badge { font:700 10px var(--ds-font-ui); fill:#fff; }
+.bv-zn { font:600 12px var(--ds-font-ui); letter-spacing:.03em; }
+.bv-za, .bv-pr { font:500 9.5px var(--ds-font-label); fill:var(--ds-ink-3); }
+.bv-pr { fill:var(--ds-ink-2); font-size:9px; }
+.bv-tile-bg { fill:#fff; stroke:var(--ds-border-strong); stroke-width:.8; }
+.bv-tile:hover .bv-tile-bg { stroke:var(--ds-ink-3); }
+.bv-ic { fill:none; stroke:var(--ds-ink-2); stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; }
+.bv-tn { font-family:var(--ds-font-content); font-weight:600; fill:var(--ds-ink-1); }
+.bv-ts { font-family:var(--ds-font-label); fill:var(--ds-ink-3); }
+.bv-pc { fill:var(--ds-accent); }
+.bv-pi { font:700 9px var(--ds-font-ui); fill:#fff; }
+.bv-pn { font:600 9.5px var(--ds-font-content); fill:var(--ds-ink-1); }
+.bv-ps { font:500 8.5px var(--ds-font-label); fill:var(--ds-ink-3); }
+.bv-corr { fill:#fff; fill-opacity:.6; stroke:var(--ds-ink-4); stroke-dasharray:4 3; rx:6; }
+.bv-ct { font:500 10px var(--ds-font-label); fill:var(--ds-ink-3); letter-spacing:.06em; }
+.bv-flow { fill:none; stroke:var(--flow-material); stroke-width:2; opacity:.85; }
+.bv-warn { font:500 9px var(--ds-font-label); fill:var(--ds-ink-3); }
+
+.bv-num { font:600 8.5px var(--ds-font-label); fill:var(--ds-ink-3); }
+.bv-tile, .bv-abox { cursor:default; }
+.bv-in { transition:transform 160ms, filter 160ms; }
+.bv-hl .bv-in, .bv-abox.bv-hl { transform:translateY(-2px); filter:drop-shadow(0 6px 10px rgba(15,23,42,.16)); }
+.bv-abox { transition:transform 160ms, filter 160ms; }
+.bv-hl .bv-tile-bg, .bv-hl.bv-abox .bv-abg { stroke:var(--ds-ink-1); stroke-width:.8; stroke-opacity:1; }
+.bv-person { cursor:default; } .bv-hl .bv-pc { stroke:var(--ds-ink-1); stroke-width:1; }
+.bv-hl .bv-num { fill:var(--ds-ink-1); }
+.sp-item { transition:box-shadow 160ms, transform 160ms, background 160ms; border-radius:8px; }
+.sp-item.bv-hl { background:#fff; transform:translateY(-1px); box-shadow:var(--ds-shadow-1); }
+.bv-pn-n { display:inline-block; min-width:16px; margin-right:6px; font:600 9px var(--ds-font-label); color:var(--ds-ink-3); }
+.bv-abg { stroke-width:1.2; }
+.bv-hepa { fill:#fff; stroke:var(--cls-a-stroke); stroke-width:.8; }
+.bv-hl-t { font:500 6.5px var(--ds-font-label); fill:var(--ds-ink-3); }
+.bv-lam { stroke:var(--cls-a-stroke); stroke-width:.7; stroke-dasharray:2 3; opacity:.55; }
+.bv-head { fill:var(--ds-ink-3); } .bv-needle { stroke:var(--ds-ink-3); stroke-width:1.2; }
+.bv-belt { fill:#fff; stroke:var(--ds-ink-3); stroke-width:.9; }
+.bv-cart { fill:var(--cls-a-bg); stroke:var(--ds-ink-2); stroke-width:.8; }
+.bv-glass { fill:var(--cls-a-stroke); fill-opacity:.05; stroke:var(--cls-a-stroke); stroke-width:1; }
+
+.bv-secs { margin-top:14px; }
+.bv-secs .ps-grid { grid-template-columns:minmax(0,1fr); max-width:220px; margin-bottom:10px; }
+.bv-zone { transition:filter 160ms, transform 160ms; }
+.bv-zone.bv-zhl > .bv-zbg { stroke:var(--ds-ink-1); stroke-width:1; stroke-opacity:1; }
+
+.bv-bar { margin-bottom:10px; }
+.bv-secs { margin:0 0 14px; }
+.bv-secs .ps-grid.bv-g { grid-template-columns:repeat(2,max-content); margin-bottom:10px; }
+.bv-secs .ps-cell { min-width:190px; } .ps-s { white-space:nowrap; }
+.bv-secs .ps-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.block-svg.bv-edit .bv-zone, .block-svg.bv-edit .bv-cg { cursor:grab; }
+.bv-selrect { fill:none; stroke:var(--ds-accent); stroke-width:1; }
+.bv-dl { font:500 9.5px var(--ds-font-ui); stroke:none; letter-spacing:0; text-transform:none; paint-order:stroke; }
+.bv-dim { font:600 8.5px var(--ds-font-label); fill:var(--ds-accent); }
+.bv-h { fill:#fff; stroke:var(--ds-accent); stroke-width:1; }
+.bv-h-n, .bv-h-s { cursor:ns-resize; } .bv-h-e, .bv-h-w { cursor:ew-resize; } .bv-h-nw, .bv-h-se { cursor:nwse-resize; } .bv-h-ne, .bv-h-sw { cursor:nesw-resize; }
+.block-svg.bv-edit, .block-svg.bv-edit * { user-select:none; -webkit-user-select:none; }
+
+/* 9 вкладок в верхней панели */
+.top-bar .tabs { overflow-x:auto; scrollbar-width:none; min-width:0; flex:1 1 auto; }
+.top-bar .tabs .tab { padding:6px 8px; font-size:12px; gap:5px; white-space:nowrap; flex:0 0 auto; }
+.top-bar .top-right { flex:0 0 auto; }
+
+/* парящая шапка */
+.top-bar { position:sticky; top:12px; margin:12px 24px 0; border:0.5px solid var(--ds-border-strong); border-radius:14px; background:#fff; box-shadow:var(--ds-shadow-1); height:52px; padding:0 14px; }
+.top-bar .tabs { padding:0; }
+
+/* подписи без капса, чёрный обычный шрифт; иконки заголовков */
+.side-panel h3 { font:600 13px var(--ds-font-ui); text-transform:none; letter-spacing:0; color:var(--ds-ink-1); display:flex; align-items:center; gap:8px; }
+.h-ic { width:16px; height:16px; flex:0 0 16px; fill:none; stroke:var(--ds-ink-1); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.sp-group-title { text-transform:none !important; letter-spacing:0 !important; font:500 12px var(--ds-font-content) !important; color:var(--ds-ink-2) !important; }
+.kpi-tile .kpi-label, .ps-l, .hero-eyebrow, .slide-eyebrow, .section-header, .staff-table th { text-transform:none !important; letter-spacing:0 !important; }
+.kpi-tile .kpi-label, .ps-l { font:500 12px var(--ds-font-content); color:var(--ds-ink-2); }
+.hero-eyebrow, .slide-eyebrow { font:500 12px var(--ds-font-content); color:var(--ds-ink-3); }
+.section-header { font:600 13px var(--ds-font-ui); }
+.staff-table th { font:600 11px var(--ds-font-content); }
+/* закрытая полоса над парящей шапкой */
+.top-bar::before { content:''; position:fixed; left:0; right:0; top:0; height:12px; background:var(--ds-bg-page); z-index:-1; pointer-events:none; }
+.kpi-tile.accent { background:var(--ds-accent-lo); border-color:var(--ds-accent-hi); }
+
+.bv-fp { stroke:var(--flow-personnel); }
+.req-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 32px; margin-top:16px; padding:16px 18px; border:0.5px solid var(--ds-border-strong); border-radius:12px; background:#fff; font:400 12px var(--ds-font-content); color:var(--ds-ink-2); }
+.req-grid h4 { grid-column:1/-1; margin:0 0 4px; font:600 13px var(--ds-font-ui); color:var(--ds-ink-1); }
+.req-grid b { color:var(--ds-ink-1); }
+
+.eng-matrix { overflow-x:auto; border:0.5px solid var(--ds-border-strong); border-radius:12px; background:#fff; }
+.eng-matrix table { width:100%; border-collapse:collapse; font:400 12px var(--ds-font-content); }
+.eng-matrix th { text-align:left; font:500 12px var(--ds-font-ui); color:var(--ds-ink-3); padding:10px 12px; border-bottom:0.5px solid var(--ds-border-strong); background:var(--ds-bg-elevated); }
+.eng-matrix td { padding:10px 12px; border-bottom:0.5px solid var(--ds-border); vertical-align:top; color:var(--ds-ink-2); }
+.eng-matrix tr:last-child td { border-bottom:0; }
+.eng-dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:8px; }
+.eng-src { color:var(--ds-ink-3); }
+.eng-yes { background:var(--ds-accent-soft); }
+.eng-no { color:var(--ds-ink-3); text-align:center; }
+.eng-casc { margin-top:16px; padding:16px 18px; border:0.5px solid var(--ds-border-strong); border-radius:12px; background:#fff; }
+.eng-ct { font:600 13px var(--ds-font-ui); color:var(--ds-ink-1); margin-bottom:10px; }
+.eng-cr { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.eng-ch { padding:8px 14px; border:1px solid; border-radius:10px; font:400 12px var(--ds-font-content); }
+.eng-ar { color:var(--ds-ink-3); }
+.eng-note { margin-top:12px; font:400 12px var(--ds-font-content); color:var(--ds-ink-3); }
+
+.eng-legend { display:flex; flex-wrap:wrap; gap:6px 16px; margin:0 0 10px; font:400 12px var(--ds-font-content); color:var(--ds-ink-2); }
+.eng-lg i { display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:6px; vertical-align:middle; }
+
+#eq-view .eq-sum { padding:12px 16px; margin-bottom:16px; border:0.5px solid var(--ds-border-strong); border-radius:12px; background:#fff; font:400 12px var(--ds-font-content); color:var(--ds-ink-2); }
+
+.bv-dl { font:500 9.5px var(--ds-font-ui); stroke:none; letter-spacing:0; text-transform:none; paint-order:stroke; }
+.pe-warn { color:var(--ds-accent-dark); font-weight:500; }
+
+.eq-block { margin-bottom:20px; border:0.5px solid var(--ds-border-strong); border-radius:12px; background:#fff; overflow:hidden; }
+.eq-bh { padding:12px 16px; border-bottom:0.5px solid var(--ds-border-strong); }
+.eq-bh h4 { margin:0 0 4px; font:600 14px var(--ds-font-ui); color:var(--ds-ink-1); }
+.eq-mod { font:400 12px var(--ds-font-content); color:var(--ds-ink-2); }
+.eq-cards { display:flex; flex-direction:column; }
+.eq-card { display:flex; gap:20px; padding:14px 16px; border-bottom:0.5px solid var(--ds-border); align-items:flex-start; }
+.eq-card:last-child { border-bottom:0; }
+.eq-draw { flex:0 0 auto; max-width:46%; overflow:auto; }
+.eq-draw svg { display:block; max-width:100%; height:auto; }
+.eq-t { font:600 11px var(--ds-font-ui); fill:var(--ds-ink-1); } .eq-e { font:400 9px var(--ds-font-label); fill:var(--ds-ink-3); }
+.eq-info { flex:1; min-width:0; font:400 12px var(--ds-font-content); color:var(--ds-ink-2); }
+.eq-h { margin-bottom:8px; font-size:13px; color:var(--ds-ink-1); }
+.eq-kv { display:grid; grid-template-columns:150px 1fr; gap:3px 12px; margin-bottom:8px; }
+.eq-kv b { color:var(--ds-ink-1); font-weight:500; }
+.eq-info table { width:100%; border-collapse:collapse; }
+.eq-info td { padding:4px 0; border-top:0.5px solid var(--ds-border); }
+.eq-sub { display:block; font-size:11px; color:var(--ds-ink-3); }
+.eq-ok { color:#2F7D4F !important; } .eq-bad { color:#B3261E !important; font-weight:600; }
+.eq-c { display:inline-block; padding:0 6px; border-radius:6px; font-size:11px; background:#fff; border:0.5px solid var(--ds-border-strong); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- общие defs: маркер потока, тень, градиент жидкости (подключаются в спрайт) -->
+<marker id="ms-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--flow-material)"/></marker>
+<filter id="ms-soft-shadow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="2" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".08"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="ms-liquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4E8F2" stop-opacity=".9"/><stop offset="1" stop-color="#9EC9DE" stop-opacity=".85"/></linearGradient>
+
+<!-- Compounder Joston 100 L · line-art (образец зоны C) -->
+<symbol id="eq-compounder" viewBox="-80 -75 160 170">
+  <ellipse cx="0" cy="88" rx="68" ry="7" fill="var(--ds-bg-soft)" stroke="var(--ds-ink-4)" stroke-width=".8"/>
+  <path d="M-52 -50L-52 80Q-52 88 0 88Q52 88 52 80L52 -50Z" fill="#fff" stroke="var(--ds-ink-2)" stroke-width="1.2"/>
+  <ellipse cx="0" cy="-50" rx="52" ry="12" fill="var(--ds-bg-elevated)" stroke="var(--ds-ink-2)" stroke-width="1.2"/>
+  <path d="M-47 10Q-47 15 0 15Q47 15 47 10L47 75Q47 82 0 82Q-47 82 -47 75Z" fill="url(#ms-liquid)" opacity=".65"/>
+  <line x1="0" y1="-50" x2="0" y2="65" stroke="var(--ds-ink-2)" stroke-width="1.5"/>
+  <ellipse cx="0" cy="55" rx="20" ry="3" fill="var(--ds-ink-3)" fill-opacity=".3" stroke="var(--ds-ink-2)"/>
+  <rect x="-8" y="-72" width="16" height="22" rx="3" fill="#2E60A8" stroke="#1A4070" stroke-width=".8"/>
+  <circle cx="0" cy="-61" r="2.5" fill="var(--ds-accent)"/>
+  <path d="M-40 -50L-60 -65L-75 -65" fill="none" stroke="var(--ds-ink-2)" stroke-width="1.2"/>
+  <circle cx="-77" cy="-65" r="3" fill="var(--ds-positive)"/>
+  <path d="M45 50L70 50L70 20" fill="none" stroke="var(--ds-ink-2)" stroke-width="1.5"/>
+  <rect x="66" y="16" width="8" height="8" rx="1" fill="var(--ds-accent)"/>
+  <g transform="translate(-30 40)"><rect width="60" height="18" rx="4" fill="#fff" stroke="var(--ds-ink-4)" stroke-width=".6"/><text x="30" y="12" text-anchor="middle" style="font-family:var(--ds-font-label);font-size:10px;font-weight:700;fill:var(--ds-ink-1);">100 L</text></g>
+</symbol>
+
+<!-- Универсальный блок оборудования (упаковка, инспекция, сборка, конвейер, ЧЗ) -->
+<symbol id="eq-generic-unit" viewBox="0 0 90 60">
+  <rect x="2" y="6" width="86" height="48" rx="6" fill="#fff" stroke="var(--ds-ink-2)" stroke-width="1.2"/>
+  <rect x="2" y="6" width="86" height="12" rx="6" fill="var(--ds-bg-soft)" stroke="var(--ds-ink-4)" stroke-width=".6"/>
+  <circle cx="14" cy="12" r="2.5" fill="var(--ds-positive)"/>
+  <rect x="14" y="28" width="62" height="16" rx="3" fill="none" stroke="var(--ds-ink-4)" stroke-dasharray="3 2"/>
+</symbol>
+
+<!-- Ламинарный бокс + весы (класс D, п. 3.13) -->
+<symbol id="eq-laf-box" viewBox="0 0 120 80">
+  <rect x="2" y="14" width="116" height="62" rx="6" fill="#fff" stroke="var(--ds-ink-2)" stroke-width="1.2"/>
+  <rect x="2" y="2" width="116" height="12" rx="3" fill="var(--ds-bg-soft)" stroke="var(--ds-ink-4)" stroke-width=".6"/>
+  <g stroke="var(--ds-ink-4)" stroke-width=".5"><line x1="12" y1="8" x2="108" y2="8"/></g>
+  <rect x="42" y="50" width="36" height="14" rx="2" fill="var(--ds-bg-soft)" stroke="var(--ds-ink-2)"/>
+  <rect x="48" y="40" width="24" height="10" rx="2" fill="#18181B"/>
+  <text x="60" y="48" text-anchor="middle" style="font-family:var(--ds-font-label);font-size:6px;fill:var(--ds-positive);">0.1 мг</text>
+</symbol>
+
+<!-- Линия розлива O-RABS (A в B) -->
+<symbol id="eq-rabs-line" viewBox="0 0 220 90">
+  <rect x="2" y="10" width="216" height="76" rx="8" fill="var(--cls-a-bg)" fill-opacity=".5" stroke="var(--cls-a-stroke)" stroke-width="1.2"/>
+  <rect x="2" y="2" width="216" height="8" rx="3" fill="var(--ds-bg-soft)" stroke="var(--ds-ink-4)" stroke-width=".6"/>
+  <g fill="#fff" stroke="var(--ds-ink-2)"><rect x="20" y="34" width="36" height="36" rx="4"/><rect x="92" y="34" width="36" height="36" rx="4"/><rect x="164" y="34" width="36" height="36" rx="4"/></g>
+  <path d="M56 52H92M128 52H164" stroke="var(--flow-material)" stroke-width="1.5" marker-end="url(#ms-arrow)"/>
+  <text x="110" y="82" text-anchor="middle" style="font-family:var(--ds-font-label);font-size:8px;font-weight:600;fill:var(--cls-a-text);">O-RABS · 3 головки</text>
+</symbol>
+
+<!-- Стерильная фильтрация 0,22 мкм · Pall -->
+<symbol id="eq-sterile-filter" viewBox="-45 -55 150 180">
+  <rect x="-40" y="-50" width="80" height="140" rx="6" fill="#fff" stroke="var(--ds-ink-2)" stroke-width="1.2"/>
+  <rect x="-35" y="-45" width="70" height="25" rx="3" fill="var(--ds-bg-soft)" stroke="var(--ds-ink-4)" stroke-width=".6"/>
+  <text y="-28" text-anchor="middle" style="font-family:var(--ds-font-label);font-size:9px;font-weight:700;fill:var(--ds-ink-1);">0,22 мкм</text>
+  <g stroke="var(--ds-ink-4)" stroke-width=".4"><line x1="-30" y1="-5" x2="30" y2="-5"/><line x1="-30" y1="0" x2="30" y2="0"/><line x1="-30" y1="5" x2="30" y2="5"/><line x1="-30" y1="10" x2="30" y2="10"/><line x1="-30" y1="15" x2="30" y2="15"/><line x1="-30" y1="20" x2="30" y2="20"/><line x1="-30" y1="25" x2="30" y2="25"/></g>
+  <g transform="translate(0 60)" fill="var(--ds-positive)"><circle cx="-18" r="4"/><circle r="4"/><circle cx="18" r="4"/></g>
+  <path d="M0 90L0 115L60 115" fill="none" stroke="var(--ds-ink-2)" stroke-width="1.5"/>
+  <circle cx="60" cy="115" r="3" fill="var(--ds-accent)"/>
+</symbol>
+
+</defs></svg>
+<div class="top-bar">
+  <div class="brand"><div class="brand-logo">MS</div><span class="brand-name">My Strategy</span></div>
+  <div class="tabs">
+  <div class="tab active" onclick="showSlide(1, this)"><span class="tab-num">01</span>Коробка + GMP</div>
+  <div class="tab" onclick="showSlide(2, this)"><span class="tab-num">02</span>Розлив + упаковка</div>
+  <div class="tab" onclick="showSlide(3, this)"><span class="tab-num">03</span>Синтез АФС</div>
+  <div class="tab" onclick="showSlide(7, this)"><span class="tab-num">04</span>Лаборатория</div>
+  <div class="tab" onclick="showSlide(8, this)"><span class="tab-num">05</span>Офис</div>
+  <div class="tab" onclick="showSlide(9, this)"><span class="tab-num">06</span>Техзона</div>
+  <div class="tab" onclick="showSlide(10, this)"><span class="tab-num">07</span>Оборудование</div>
+  <div class="tab" onclick="showSlide(4, this)"><span class="tab-num">08</span>Поток персонала</div>
+  <div class="tab" onclick="showSlide(5, this)"><span class="tab-num">09</span>Инженерный слой</div>
+  <div class="tab" onclick="showSlide(6, this)"><span class="tab-num">10</span>Штат</div>
+</div>
+</div>
+
+<div class="hero-wrap"><div class="hero hero-card">
+  <div class="hero-eyebrow">Фармацевтический завод · Санкт-Петербург / Ленобласть</div>
+  <h1>Завод GLP-1 пептидов · <em>полная планировка</em></h1>
+  <div class="subtitle">Проект одноэтажного GMP-завода для производства тирзепатида в формате шприц-ручек.
+    Планировка зон A/B/C/D, поток персонала, инженерный слой HVAC/WFI.</div>
+  <div class="hero-kpis">
+    <div class="kpi-tile">
+      <div class="kpi-label">Площадь</div>
+      <div class="kpi-value"><em id="hero-area">826,8</em> м²</div>
+      <div class="kpi-sub" id="hero-area-sub">размер завода</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">Выпуск</div>
+      <div class="kpi-value"><em>20 100</em></div>
+      <div class="kpi-sub">пен-инжекторов/мес</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">АФС Сц.2</div>
+      <div class="kpi-value"><em>700</em> г/мес</div>
+      <div class="kpi-sub">SPPS Sonata+ · 4 серии</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">Зоны GMP</div>
+      <div class="kpi-value">A · B · C · D</div>
+      <div class="kpi-sub">ЕАЭС Решение №77</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">Штат</div>
+      <div class="kpi-value"><em>35</em> чел</div>
+      <div class="kpi-sub">26 штат + 9 аутсорс</div>
+    </div>
+    <div class="kpi-tile accent">
+      <div class="kpi-label">ФОТ полный</div>
+      <div class="kpi-value">8,21 млн</div>
+      <div class="kpi-sub">₽/мес · с взносами + аутсорс</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="slide active" id="slide-1"><div class="slide-grid full">
+  <div class="canvas">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Предпросмотр · библиотека компонентов</div>
+      <div class="slide-title">Приготовление р-ра · <em>зона C</em></div>
+      <div class="slide-desc">Зона, оборудование, люди, потоки и шлюзы собраны из <code>components/</code> и <code>data/*.json</code> по образцу «Зона C · Новый стиль».</div>
+    </div>
+    <svg viewBox="0 0 900 480" style="width:100%;height:auto;display:block;">
+      <!-- zone-card · карточка зоны в новом стиле (образец «Зона C»)
+     поля: x y w h name class(A|B|C|D|CNC) meta pressure -->
+<g class="zone-card zone-card--C" transform="translate(40, 40)">
+  <rect width="820" height="400" rx="12" ry="12" fill="var(--cls-c-bg)" stroke="var(--cls-c-stroke)" stroke-opacity="0.45" stroke-width="1"/>
+  <rect width="820" height="400" rx="12" ry="12" fill="none" stroke="var(--cls-c-stroke)" stroke-width="0.5" opacity="0.4"/>
+  <g transform="translate(16, 14)">
+    <rect width="22" height="22" rx="6" ry="6" fill="var(--cls-c-stroke)"/>
+    <text x="11" y="15" text-anchor="middle" fill="#fff" style="font-family:var(--ds-font-ui);font-size:12px;font-weight:700;">C</text>
+  </g>
+  <text x="50" y="20" style="font-family:var(--ds-font-ui);font-size:13px;font-weight:600;fill:var(--cls-c-text);letter-spacing:.02em;">ПРИГОТОВЛЕНИЕ Р-РА</text>
+  <text x="50" y="34" style="font-family:var(--ds-font-label);font-size:10px;font-weight:500;fill:var(--ds-ink-3);letter-spacing:.04em;">C · 25 м² · +10 Па</text>
+  <g transform="translate(744, 8)">
+    <rect width="64" height="20" rx="10" ry="10" fill="#fff" stroke="var(--cls-c-stroke)" stroke-opacity=".45"/>
+    <circle cx="10" cy="10" r="3" fill="var(--cls-c-stroke)"/>
+    <text x="20" y="14" style="font-family:var(--ds-font-label);font-size:10px;font-weight:600;fill:var(--cls-c-text);">+10 Па</text>
+  </g>
+</g>
+
+      <use href="#eq-compounder" x="130" y="170" width="180" height="190"/>
+      <use href="#eq-sterile-filter" x="470" y="200" width="140" height="170"/>
+      <!-- flow-arrow · Bézier 1.5px + pill-метка. поля: d lx ly label color -->
+<path d="M 295 260 Q 420 240 495 260" fill="none" stroke="var(--flow-material)" stroke-width="1.5" marker-end="url(#ms-arrow)"/>
+<g transform="translate(395, 240)">
+  <rect x="-32" y="-10" width="64" height="18" rx="9" ry="9" fill="#fff" stroke="var(--ds-border-strong)" stroke-width=".6"/>
+  <text x="0" y="4" text-anchor="middle" style="font-family:var(--ds-font-label);font-size:10px;font-weight:600;fill:var(--flow-material);">р-р тирз.</text>
+</g>
+
+      <!-- person-chip · чип-пилюля: инициал + имя + ЗП. поля: x y w name initial salary cls -->
+<g class="person-chip" transform="translate(120, 110)">
+  <rect width="150" height="28" rx="14" ry="14" fill="#fff" stroke="var(--ds-border-strong)" stroke-width="1" filter="url(#ms-soft-shadow)"/>
+  <circle cx="14" cy="14" r="10" fill="var(--cls-c-stroke)"/>
+  <text x="14" y="18" text-anchor="middle" fill="#fff" style="font-family:var(--ds-font-ui);font-size:11px;font-weight:700;">О</text>
+  <text x="30" y="13" style="font-family:var(--ds-font-content);font-size:11px;font-weight:600;fill:var(--ds-ink-1);">Оператор линии розл…</text>
+  <text x="30" y="24" style="font-family:var(--ds-font-label);font-size:9px;font-weight:500;fill:var(--ds-ink-3);">110к ₽</text>
+</g>
+
+      <!-- person-chip · чип-пилюля: инициал + имя + ЗП. поля: x y w name initial salary cls -->
+<g class="person-chip" transform="translate(470, 110)">
+  <rect width="150" height="28" rx="14" ry="14" fill="#fff" stroke="var(--ds-border-strong)" stroke-width="1" filter="url(#ms-soft-shadow)"/>
+  <circle cx="14" cy="14" r="10" fill="var(--cls-c-stroke)"/>
+  <text x="14" y="18" text-anchor="middle" fill="#fff" style="font-family:var(--ds-font-ui);font-size:11px;font-weight:700;">О</text>
+  <text x="30" y="13" style="font-family:var(--ds-font-content);font-size:11px;font-weight:600;fill:var(--ds-ink-1);">Оператор линии розл…</text>
+  <text x="30" y="24" style="font-family:var(--ds-font-label);font-size:9px;font-weight:500;fill:var(--ds-ink-3);">110к ₽</text>
+</g>
+
+      <use href="#eq-laf-box" x="680" y="150" width="120" height="80"/>
+      <use href="#eq-rabs-line" x="640" y="280" width="190" height="80"/>
+      <use href="#eq-generic-unit" x="700" y="380" width="90" height="50"/>
+      <!-- gate · шлюз-пилюля 12×32 с перепадом давления. поля: x y label dp -->
+<g class="gate" transform="translate(40, 220)">
+  <rect x="-6" y="-16" width="12" height="32" rx="2" ry="2" fill="#fff" stroke="var(--ds-ink-2)" stroke-width="1"/>
+  <line x1="-6" y1="0" x2="6" y2="0" stroke="var(--ds-ink-4)" stroke-width=".6" stroke-dasharray="2 2"/>
+  <text x="0" y="-22" text-anchor="middle" style="font-family:var(--ds-font-label);font-size:9px;font-weight:600;fill:var(--ds-ink-3);">шлюз D→C · +10 Па</text>
+</g>
+
+      <!-- gate · шлюз-пилюля 12×32 с перепадом давления. поля: x y label dp -->
+<g class="gate" transform="translate(860, 220)">
+  <rect x="-6" y="-16" width="12" height="32" rx="2" ry="2" fill="#fff" stroke="var(--ds-ink-2)" stroke-width="1"/>
+  <line x1="-6" y1="0" x2="6" y2="0" stroke="var(--ds-ink-4)" stroke-width=".6" stroke-dasharray="2 2"/>
+  <text x="0" y="-22" text-anchor="middle" style="font-family:var(--ds-font-label);font-size:9px;font-weight:600;fill:var(--ds-ink-3);">шлюз C→B · +20 Па</text>
+</g>
+
+    </svg>
+  </div>
+</div>
+</div>
+<div class="footer">
+  <span><b>My Strategy</b> · GLP-1 Factory · Схема v5 · проектная документация</span>
+  <span>Решение Совета ЕЭК № 77 от 03.11.2016 · Приложение 1 · стерильные ЛС</span>
+  <span>масштаб приблизительный · URS финализируется с проектным институтом</span>
+</div>
+
+<script>
+function showSlide(num, el) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById('slide-' + num).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.tabs').offsetTop, behavior: 'smooth' });
+}
+</script>
+<script type="application/json" id="blocks-data">{"fill":{"title":"Розлив + упаковка","w":1215,"h":775,"scale":55,"zones":[{"id":"weigh","name":"Взвешивание","class":"D","x":50,"y":50,"w":240,"h":300,"equipment":[{"id":"eq01","kind":"laf","name":"Ламинарный бокс + весы","sub":"Mettler XPR · LAF","full":"Mettler Toledo XPR · ±0.1мг · LAF HEPA","orig":"Ламинарный бокс + весы","size":[1.8,1]}],"people":[{"name":"Кладовщик","salary":"95к ₽","key":"Кладовщик"}]},{"id":"wash","name":"Мойка + стерилизация","class":"D","x":50,"y":420,"w":240,"h":320,"equipment":[{"id":"eq02","kind":"washer","name":"Мойка картриджей","sub":"WFI + окно","full":"WFI + передат. окно","orig":"Мойка картриджей","size":[2.5,1.2]},{"id":"eq03","kind":"tunnel","name":"Сухожаровой туннель","sub":"Tofflon · 350°C","full":"Tofflon · класс 100 · 350°C","orig":"Сухожаровой туннель","size":[3.2,1]}],"people":[{"name":"Оп. подготовки","salary":"100к ₽","key":"Оп. подготовки"}]},{"id":"prep","name":"Приготовление р-ра","class":"C","x":310,"y":50,"w":280,"h":300,"equipment":[{"id":"eq04","kind":"vessel","name":"Compounder 100 L","sub":"Joston · 316L","full":"Joston · 316L · магн. мешалка · pH/T°","orig":"Compounder 100 L","size":[1.2,1.2]},{"id":"eq05","kind":"filter","name":"Стерильная фильтрация","sub":"Pall · 0,22 мкм","full":"Pall · каскад 0,22 мкм в азоте","orig":"Стерильная фильтрация","size":[0.8,0.8]},{"id":"eq06","kind":"meter","name":"pH-метры, весы","sub":"Mettler · онлайн","full":"Mettler · онлайн контроль","orig":"pH-метры, весы 316L","size":[0.8,0.6]}],"people":[{"name":"Технолог","salary":"170к ₽","key":"Технолог"},{"name":"Оп. раствор.","salary":"120к ₽","key":"Оп. растворов"}]},{"id":"inspect","name":"Инспекция + сборка","class":"C","x":310,"y":420,"w":280,"h":320,"equipment":[{"id":"eq08","kind":"inspect","name":"Инспекционный пост","sub":"Shengde","full":"Shengde · полярис. свет","orig":"Инспекционный пост","size":[2,1.2]},{"id":"eq09","kind":"assembler","name":"Сборочный автомат","sub":"WEGO · 3 ст.","full":"WEGO · 3 станции · шприц-ручки","orig":"Сборочный автомат","size":[3,1.5]}],"people":[{"name":"Оп. инспекции","salary":"110к ₽","key":"Оп. инспекции"},{"name":"Сборщик","salary":"100к ₽","key":"Сборщик"}]},{"id":"ba","name":"Зона B · окружение","class":"B","x":610,"y":50,"w":330,"h":300,"equipment":[{"id":"eq07","kind":"rabs","name":"Линия розлива O-RABS","sub":"Marya · 25-40 карт/мин","full":"Marya · 25-40 карт/мин · 3 головки","orig":"Линия розлива O-RABS","size":[5,2.2]}],"people":[{"name":"Оп. розлива 1","salary":"110к ₽","key":"Оп. розлива × 2"},{"name":"Оп. розлива 2","salary":"110к ₽","key":"Оп. розлива × 2"}],"note":"","pressure":"+20 Па","inner":{"class":"A","name":"A в RABS · розлив","note":"+25 Па · ламинар 0,36–0,54 м/с","eq":"eq07","area":13.6}},{"id":"pack","name":"Вторичная упаковка + ЧЗ","class":"D","x":610,"y":420,"w":560,"h":320,"equipment":[{"id":"eq10","kind":"label","name":"Этикетировщик + ЧЗ","sub":"сериализация","full":"сериализация","orig":"Этикетировщик + ЧЗ","size":[2,1]},{"id":"eq11","kind":"carton","name":"Автомат пачки","sub":"cartoner","full":"cartoner","orig":"Автомат пачки","size":[3,1.2]},{"id":"eq12","kind":"shrink","name":"Групповая + термоусадка","sub":"групповая","full":"групповая упаковка","orig":"Автомат групповой + термоусадка","size":[3,1]},{"id":"eq13","kind":"conveyor","name":"Контр. конвейер","sub":"вес + сканер","full":"чеквейер весовой + сканер","orig":"Контрольный конвейер","size":[3,0.8]}],"people":[{"name":"Упаковщик 1","salary":"90к ₽","key":"Упаковщик × 2"},{"name":"Упаковщик 2","salary":"90к ₽","key":"Упаковщик × 2"},{"name":"Оператор ЧЗ","salary":"100к ₽","key":"Оператор ЧЗ"}],"pressure":"+5 Па"}],"flows":[["weigh","prep"],["prep","ba"],["wash","inspect"],["ba","inspect"],["inspect","pack"],["weigh","wash"]],"corridor":{"x":30,"y":360,"w":1140,"h":40,"label":"Главный коридор · CNC"},"doors":[{"side":"w","t":0.3,"type":"material","label":"из синтеза"},{"side":"e","t":0.3,"type":"material","label":"→ готовая прод."},{"side":"s","t":0.45,"type":"people","label":"персонал"},{"side":"e","t":0.85,"type":"waste","label":"отходы"}]},"synth":{"title":"Синтез АФС","w":1215,"h":775,"scale":55,"zones":[{"id":"spps","name":"SPPS синтез","class":"D","x":90,"y":50,"w":380,"h":340,"equipment":[{"id":"eq14","kind":"spps","name":"PurePep Sonata+","sub":"20 портов · 4,2 L","full":"20 портов · 21 CFR 11 · 4 цикла/мес","orig":"PurePep Sonata+ 4,2 L","size":[1.8,1.2]},{"id":"eq19","kind":"tank","name":"Танк ДМФА","sub":"ДМФА 200 L","full":"подача ДМФА","orig":"Танк DMF 200 L + обвязка","size":[1,1]}],"people":[{"name":"Пептидчик","salary":"220к ₽","key":"Пептидчик (ведущий)"},{"name":"Апп. SPPS","salary":"130к ₽","key":"Аппаратчик SPPS"}]},{"id":"cleave","name":"Отщепление ТФУ","class":"D","x":490,"y":50,"w":220,"h":340,"equipment":[{"id":"eq15","kind":"vessel","name":"Реактор отщепления","sub":"PTFE 15-20 L","full":"PTFE 15-20 L · ТФУ · скруббер","orig":"Реактор отщепления","size":[1,1]},{"id":"eq20","kind":"scrubber","name":"Скруббер ТФУ","sub":"нейтрализ. ТФУ","full":"безопасность","orig":"Скруббер нейтрализ. TFA","size":[1,1]}],"people":[]},{"id":"precip","name":"Осаждение","class":"D","x":730,"y":50,"w":220,"h":340,"equipment":[{"id":"eq16","kind":"vessel","name":"Реактор осаждения","sub":"MTBE · −10°C","full":"MTBE 40-60 L · -10°C","orig":"Реактор осаждения","size":[1.2,1.2]},{"id":"eq17","kind":"filter","name":"Нутч-фильтр","sub":"нерж/PTFE","full":"нерж/PTFE","orig":"Нутч-фильтр","size":[1,1]},{"id":"eq18","kind":"dryer","name":"Вакуумная сушилка","sub":"50-100 L","full":"50-100 L","orig":"Вакуумная сушилка","size":[1.5,1]}],"people":[]},{"id":"hplc","name":"Препаративная ВЭЖХ","class":"C","x":970,"y":50,"w":195,"h":340,"equipment":[{"id":"eq21","kind":"hplc","name":"Препаратив. ВЭЖХ","sub":"100-150 мм · C18+C8","full":"100-150 мм · C18 + C8 · 100 бар","orig":"Препаративная DAC-ВЭЖХ","size":[2,1.2]}],"people":[{"name":"Апп. ВЭЖХ","salary":"130к ₽","key":"Аппаратчик ВЭЖХ"}]},{"id":"lyo","name":"Испарение + лиофилизация","class":"C","x":300,"y":410,"w":500,"h":330,"equipment":[{"id":"eq22","kind":"evap","name":"Роторный испаритель","sub":"50 L · Ex-proof","full":"Ex-proof · отгонка ACN","orig":"Роторный испаритель 50 L","size":[1.2,1]},{"id":"eq23","kind":"lyo","name":"Лиофилизатор","sub":"1,2 м² · −80°C","full":"1,2 м² · конденсор -80°C · 5 полок","orig":"Пилотный лиофилизатор","size":[1.8,1.5]}],"people":[{"name":"Апп. лиофил.","salary":"120к ₽","key":"Аппаратчик лиофил."}]},{"id":"ipc","name":"ОКК · IPC синтеза","class":"D","x":820,"y":410,"w":340,"h":330,"equipment":[{"id":"eq24","kind":"hplc","name":"Аналитическая ВЭЖХ","sub":"IPC","full":"контроль промежуточных стадий","orig":"Аналитическая ВЭЖХ","size":[1.5,0.8]},{"id":"eq25","kind":"titrator","name":"Титратор Фишера","sub":"контроль воды","full":"контроль воды","orig":"Титратор Фишера","size":[0.7,0.6]}],"people":[{"name":"Химик IPC","salary":"130к ₽","key":"Химик IPC"}]}],"flows":[["spps","cleave"],["cleave","precip"],["precip","hplc"],["hplc","lyo"],["lyo","ipc"]],"corridor":null,"doors":[{"side":"w","t":0.3,"type":"material","label":"сырьё"},{"side":"e","t":0.3,"type":"material","label":"→ розлив"},{"side":"s","t":0.45,"type":"people","label":"персонал"},{"side":"s","t":0.85,"type":"waste","label":"отходы"}]},"lab":{"title":"Лаборатория ОКК","w":775,"h":582.5,"scale":55,"corridor":null,"flows":[["sampling","chem"],["sampling","micro"]],"zones":[{"id":"chem","name":"Физико-химия","class":"D","x":40,"y":40,"w":480,"h":231,"note":"изолирована от производства","equipment":[{"id":"lab1","kind":"hplc","name":"ВЭЖХ 1","orig":"ВЭЖХ 1","sub":"физ-хим","full":"физ-хим","size":[1.5,0.8]},{"id":"lab2","kind":"hplc","name":"ВЭЖХ 2","orig":"ВЭЖХ 2","sub":"физ-хим","full":"физ-хим","size":[1.5,0.8]},{"id":"lab3","kind":"titrator","name":"Титратор","orig":"Титратор","sub":"физ-хим","full":"физ-хим","size":[0.7,0.6]}],"people":[{"name":"Head QC","salary":"300к ₽","key":"Head QC"},{"name":"Химик ВЭЖХ","salary":"130к ₽","key":"Химик ВЭЖХ"}]},{"id":"micro","name":"Микробиология","class":"D","x":40,"y":293,"w":400,"h":231,"equipment":[{"id":"lab4","kind":"micro","name":"Микробокс","orig":"Микробокс","sub":"микро","full":"микро","size":[1.5,0.8]},{"id":"lab5","kind":"micro","name":"ЛАЛ-тест","orig":"ЛАЛ-тест","sub":"эндотоксины","full":"эндотоксины","size":[0.8,0.6]}],"people":[{"name":"Микробиолог","salary":"150к ₽","key":"Микробиолог"}]},{"id":"sampling","name":"Отбор проб","class":"D","x":542,"y":40,"w":195,"h":231,"equipment":[],"people":[{"name":"Пробоотб.","salary":"95к ₽","key":"Пробоотборщик"}]}],"doors":[{"side":"n","t":0.25,"type":"people","label":"вход"},{"side":"n","t":0.75,"type":"material","label":"пробы"}]},"office":{"title":"Офис","w":665,"h":417.5,"scale":55,"corridor":null,"flows":[],"zones":[{"id":"dir","name":"Дирекция","class":null,"x":40,"y":40,"w":320,"h":150,"equipment":[],"people":[{"name":"ГД","salary":"1,7 млн","key":"ГД"},{"name":"Дир. пр.","salary":"350к","key":"Дир. пр."}]},{"id":"qa","name":"QA / QP","class":null,"x":382,"y":40,"w":250,"h":150,"equipment":[],"people":[{"name":"QP","salary":"300к","key":"QP"}]},{"id":"fin","name":"Бухгалтерия + закупки","class":null,"x":40,"y":212,"w":280,"h":150,"equipment":[],"people":[{"name":"Гл. бух","salary":"215к","key":"Гл. бух"},{"name":"Закупки","salary":"","key":"Закупки"}]},{"id":"arch","name":"Архив","class":null,"x":342,"y":212,"w":205,"h":150,"equipment":[{"id":"off1","kind":"cabinet","name":"Шкаф документов","orig":"Шкаф документов","sub":"архив","full":"архив","size":[1.2,0.5]}],"people":[]}],"doors":[{"side":"n","t":0.5,"type":"people","label":"вход"}]},"tech":{"title":"Техзона","w":1022.5,"h":367.5,"scale":55,"corridor":null,"flows":[["wfi","hvac"]],"zones":[{"id":"wfi","name":"Водоподготовка · WFI + пар","class":null,"x":40,"y":40,"w":500,"h":280,"note":"250–300 л/ч","equipment":[{"id":"tech1","kind":"wfi","name":"WFI + пар","orig":"WFI + пар","sub":"250–300 л/ч","full":"250–300 л/ч","size":[2.5,1.5]}],"people":[{"name":"Инж. HVAC/WFI","salary":"175к ₽","key":"Инж. HVAC/WFI"}]},{"id":"hvac","name":"HVAC + HEPA","class":null,"x":562,"y":40,"w":420,"h":280,"note":"HEPA H13–H14","equipment":[{"id":"tech2","kind":"hvac","name":"HVAC + HEPA","orig":"HVAC + HEPA","sub":"H13–H14","full":"H13–H14","size":[3,1.6]}],"people":[]}],"doors":[{"side":"n","t":0.15,"type":"people","label":"вход"},{"side":"n","t":0.6,"type":"material","label":"коммуникации"}]},"gown":{"title":"Поток персонала","w":1215,"h":605,"scale":55,"schematic":true,"dots":true,"derive":"gowning","corridor":null,"flows":[["s1","s2","personnel"],["s2","s3","personnel"],["s3","s4","personnel"],["s4","s5","personnel"],["x1","x2","personnel","dash"],["x2","x3","personnel","dash"],["x3","x4","personnel","dash"],["x4","x5","personnel","dash"]],"zones":[{"id":"s1","name":"1 · Вход","class":null,"x":40,"y":40,"w":205,"h":300,"equipment":[{"id":"g1","kind":"garment","name":"Уличная одежда","orig":"Уличная одежда","sub":"обувь, пальто, сумка","full":"обувь, пальто, сумка"}],"people":[]},{"id":"s2","name":"2 · Гардероб","class":"D","x":270,"y":40,"w":205,"h":300,"equipment":[{"id":"g2","kind":"garment","name":"Халат + бахилы","orig":"Халат + бахилы","sub":"шапочка, одноразовые","full":"шапочка, одноразовые"},{"id":"g3","kind":"hands","name":"Мытьё рук","orig":"Мытьё рук","sub":"по процедуре","full":"по процедуре"}],"people":[],"pressure":"+5 Па"},{"id":"s3","name":"3 · Переод. C","class":"C","x":500,"y":40,"w":205,"h":300,"equipment":[{"id":"g4","kind":"garment","name":"Комбинезон C","orig":"Комбинезон C","sub":"маска, перчатки, очки","full":"маска, перчатки, очки"}],"people":[],"pressure":"+10 Па"},{"id":"s4","name":"4 · Стер. костюм","class":"B","x":730,"y":40,"w":205,"h":300,"equipment":[{"id":"g5","kind":"garment","name":"Стерильный костюм","orig":"Стерильный костюм","sub":"капюшон, 2 слоя перчаток","full":"капюшон, 2 слоя перчаток"}],"people":[],"pressure":"+20 Па"},{"id":"s5","name":"5 · Работа","class":"A","x":960,"y":40,"w":205,"h":300,"equipment":[{"id":"g6","kind":"rabs","name":"Работа через RABS","orig":"Работа через RABS","sub":"руки в перчатки барьера","full":"руки в перчатки барьера"}],"people":[],"pressure":"+25 Па"},{"id":"x1","name":"Выход из чистой зоны","class":"B","x":960,"y":372,"w":205,"h":190,"equipment":[{"id":"g7","kind":"door","name":"Отдельный шлюз","orig":"Отдельный шлюз","sub":"п. 2.22","full":"п. 2.22"}],"people":[]},{"id":"x2","name":"Снятие костюма","class":"C","x":730,"y":372,"w":205,"h":190,"equipment":[{"id":"g8","kind":"garment","name":"Стерильный костюм","orig":"Стерильный костюм","sub":"в стирку / утилизацию","full":"в стирку / утилизацию"}],"people":[]},{"id":"x3","name":"Снятие халата","class":"D","x":500,"y":372,"w":205,"h":190,"equipment":[{"id":"g9","kind":"garment","name":"Халат + бахилы","orig":"Халат + бахилы","sub":"бахилы в отходы","full":"бахилы в отходы"}],"people":[]},{"id":"x4","name":"Шлюз выхода","class":"D","x":270,"y":372,"w":205,"h":190,"equipment":[{"id":"g10","kind":"door","name":"Шлюз D → CNC","orig":"Шлюз D → CNC","sub":"мытьё рук","full":"мытьё рук"}],"people":[]},{"id":"x5","name":"Выход в коридор","class":null,"x":40,"y":372,"w":205,"h":190,"equipment":[],"people":[]}]}}</script>
+<script>
+/* Редактор раскладки завода · слайд 1
+   Источник правды — layout (data/layout.json → localStorage). Метры, 1 м = 30 px.
+   Паттерн по BoardCanvas / useDraggableResizable: drag за тело, 8 ручек resize,
+   живая правка DOM во время жеста, commit на отпускании, фокус = наверх по z. */
+(function () {
+  const svg = document.getElementById('plan-svg');
+  if (!svg) return;
+  const S = 30, X0 = 50, Y0 = 50, MIN = 1, KEY = 'glp1-plan-layout-v1';
+  const NS = 'http://www.w3.org/2000/svg';
+  const PRESS = { A: '+25 Па', B: '+20 Па', C: '+10 Па', D: '+5 Па' };
+  const GLP = (window.GLP = window.GLP || {}); GLP.blocks = GLP.blocks || JSON.parse(document.getElementById('blocks-data').textContent);
+  const HDR_M = 1.2, BSC = 55;
+  const base = JSON.parse(document.getElementById('plan-layout').textContent);
+  let layout = clone(base);
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.version === base.version) layout = s; } catch (e) {}
+  const wrap = document.getElementById('plan-wrap'), bar = document.getElementById('plan-toolbar'), stats = document.getElementById('plan-stats');
+  const state = { edit: false, sel: null, savedAt: null, hist: [], hi: -1 };
+  const nodes = {}; // id -> {g, art}
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  const f1 = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
+  GLP.getLayout = () => layout;
+  const byId = id => layout.items.find(i => i.id === id);
+  const snap = v => Math.round(v / layout.snap_m) * layout.snap_m;
+  const r2 = v => Math.round(v * 100) / 100;
+  const bounds = () => ({ w: Math.max(...layout.items.map(i => i.x + i.w)) + 0.3, h: Math.max(...layout.items.map(i => i.y + i.h)) + 0.3 });
+
+  /* ───── статический каркас (defs, фон, оси, слои) ───── */
+  const L = {};
+  function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function buildFrame() {
+    svg.innerHTML = '';
+    const defs = el('defs', {}, svg);
+    defs.innerHTML = `<pattern id="pl-dots" width="${S}" height="${S}" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="0.8" fill="#D0D4DD" opacity="0.7"/></pattern>
+      <marker id="pl-arr-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--flow-material)"/></marker>
+      <marker id="pl-arr-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8B5A3C"/></marker>
+      <marker id="pl-arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--flow-personnel)"/></marker>`;
+    L.plant = el('g', {}, svg); L.ticks = el('g', { fill: 'var(--ds-ink-3)', 'font-size': 10, 'font-weight': 600, style: 'font-family:var(--ds-font-label)' }, svg);
+    L.items = el('g', {}, svg); L.corner = el('g', {}, svg); L.flows = el('g', { 'pointer-events': 'none' }, svg); L.labels = el('g', { 'pointer-events': 'none' }, svg); svg.appendChild(L.corner);
+  }
+  function drawPlant() {
+    const W = layout.plant.w_m * S, H = layout.plant.h_m * S;
+    svg.setAttribute('viewBox', `0 0 ${W + 100} ${H + 140}`);
+    L.plant.innerHTML = `<rect x="${X0}" y="${Y0}" width="${W}" height="${H}" rx="16" fill="#fff"/><rect x="${X0}" y="${Y0}" width="${W}" height="${H}" rx="16" fill="url(#pl-dots)" stroke="var(--ds-border-strong)" stroke-width="1.2"/>`;
+    let t = ''; for (let m = 0; m <= layout.plant.w_m; m += 5) t += `<text x="${X0 + m * S}" y="40" text-anchor="middle">${m}м</text>`;
+    for (let m = 5; m <= layout.plant.h_m; m += 5) t += `<text x="40" y="${Y0 + m * S + 3}" text-anchor="end">${m}м</text>`;
+    L.ticks.innerHTML = t;
+    L.corner.innerHTML = state.edit ? `<circle class="ph pl-corner" cx="${X0 + W}" cy="${Y0 + H}" r="5"><title>Потяните, чтобы изменить размер завода</title></circle>` : '';
+    L.labels.innerHTML = (layout.labels || []).map(l => { const col = l.kind === 'personnel' ? 'var(--flow-personnel)' : l.kind === 'waste' ? '#8B5A3C' : 'var(--flow-material)'; return `<text x="${X0 + l.x * S}" y="${Y0 + l.y * S}" text-anchor="${l.anchor || 'start'}" style="font-size:10px;font-weight:700;fill:${col};">${l.text}</text>`; }).join('');
+  }
+
+  /* ───── связь с блоками (синтез, розлив, лаборатория, офис, техзона) ───── */
+  const linked = i => i.block && GLP.blocks[i.block];
+  function modSize(i) { const B = GLP.blocks[i.block]; return { w: r2((B.w - 60) / B.scale), h: r2((B.h - 60) / B.scale + HDR_M) }; }
+  function syncLinked() { let ch = false; layout.items.forEach(i => { if (!linked(i)) return; const m = modSize(i); if (Math.abs(m.w - i.w) > 0.001 || Math.abs(m.h - i.h) > 0.001) { i.w = m.w; i.h = m.h; ch = true; if (nodes[i.id]) paint(i); } }); return ch; }
+  function pushLinked() { layout.items.forEach(i => { if (!linked(i)) return; const m = modSize(i); if ((Math.abs(m.w - i.w) > 0.001 || Math.abs(m.h - i.h) > 0.001) && GLP.api && GLP.api[i.block]) GLP.api[i.block].setModule(i.w, i.h - HDR_M); }); const bad = layout.items.filter(i => linked(i) && (modSize(i).w > i.w + 0.001 || modSize(i).h > i.h + 0.001)); syncLinked(); if (bad.length) state.hint = `«${bad[0].name}» нельзя сжать меньше габарита его секций (${f1(bad[0].w)} × ${f1(bad[0].h)} м). Уменьшите секции на вкладке блока или нажмите «Уплотнить завод».`; }
+  window.addEventListener('glp:blocks', () => { if (!svg.__ready) return; syncLinked(); layout.items.forEach(i => { if (linked(i) && nodes[i.id]) paint(i); }); refresh(); });
+  const CLSC = { A: 'a', B: 'b', C: 'c', D: 'd' };
+  function groupHTML(i) {
+    const B = GLP.blocks[i.block], k = S / B.scale, oy = HDR_M * S; let h = '';
+    if (B.corridor) { const c = B.corridor; h += `<rect x="${(c.x - 30) * k}" y="${oy + (c.y - 30) * k}" width="${c.w * k}" height="${c.h * k}" rx="4" fill="#fff" fill-opacity=".7" stroke="var(--ds-ink-4)" stroke-dasharray="3 3"/>`; }
+    B.zones.forEach(z => {
+      const x = (z.x - 30) * k, y = oy + (z.y - 30) * k, w = z.w * k, hh = z.h * k, c = CLSC[z.class] || null;
+      const fill = c ? `var(--cls-${c}-bg)` : '#fff', stk = c ? `var(--cls-${c}-stroke)` : 'var(--ds-ink-4)', tx = c ? `var(--cls-${c}-text)` : 'var(--ds-ink-1)';
+      h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" fill="${fill}" stroke="${stk}" stroke-width=".9" stroke-opacity=".7"/>`;
+      const words = z.name.split(' '), lines = []; let cur = '';
+      words.forEach(wd => { if ((cur + ' ' + wd).trim().length * 5.6 > w - 12 && cur) { lines.push(cur); cur = wd; } else cur = (cur + ' ' + wd).trim(); }); lines.push(cur);
+      lines.slice(0, 3).forEach((l, n) => { h += `<text x="${x + 6}" y="${y + 13 + n * 10}" style="font-family:var(--ds-font-ui);font-weight:600;font-size:8.5px;fill:${tx};">${l}</text>`; });
+      const ly = y + 13 + Math.min(3, lines.length) * 10 + 2;
+      if (hh > ly - y + 12) h += `<text x="${x + 6}" y="${ly + 4}" style="font-family:var(--ds-font-label);font-size:8px;fill:var(--ds-ink-3);">${f1(z.w * z.h / (B.scale * B.scale))} м² · ${f1(z.w / B.scale)}×${f1(z.h / B.scale)}</text>`;
+      if (z.inner && hh > 90) h += `<rect x="${x + 6}" y="${y + hh * 0.42}" width="${w - 12}" height="${hh * 0.26}" rx="4" fill="var(--cls-a-bg)" stroke="var(--cls-a-stroke)" stroke-width=".9"/><text x="${x + 11}" y="${y + hh * 0.42 + 11}" style="font-family:var(--ds-font-ui);font-weight:700;font-size:8px;fill:var(--cls-a-text);">A · RABS</text>`;
+    });
+    const DC = { people: 'var(--ds-accent)', material: 'var(--flow-material)', waste: '#8B5A3C' }, fw = (B.w - 60) * k, fh = (B.h - 60) * k;
+    (B.doors || []).forEach(d => { const c = DC[d.type] || '#888', hz = d.side === 'n' || d.side === 's', L = 18, cx = hz ? d.t * fw : (d.side === 'w' ? 0 : fw), cy = oy + (hz ? (d.side === 'n' ? 0 : fh) : d.t * fh);
+      const x1 = hz ? cx - L / 2 : cx, y1 = hz ? cy : cy - L / 2, x2 = hz ? cx + L / 2 : cx, y2 = hz ? cy : cy + L / 2;
+      h += `<g><title>${d.label}</title><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="5"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3" stroke-linecap="round"/></g>`; });
+    return { html: h, fits: true };
+  }
+  function blockSections() { const out = []; layout.items.forEach(i => { if (!linked(i)) return; const B = GLP.blocks[i.block], s2 = B.scale * B.scale; B.zones.forEach(z => { let a = z.w * z.h / s2; if (z.inner) { const pc = z.people.length ? 56 : 0, ia = (z.w - 28) * (z.h - 60 - pc - 8 + 6) / s2; out.push({ cls: 'A', a: ia }); a -= ia; } out.push({ cls: z.class || null, a }); }); }); return out; }
+
+  /* ───── зоны ───── */
+  const area = i => i.w * i.h;
+  function headHTML(i) {
+    if (i.block) { const W = i.w * S; return `<text x="12" y="23" style="font-family:var(--ds-font-ui);font-weight:600;font-size:11px;letter-spacing:.02em;fill:var(--ds-ink-1);">${i.name}</text><text x="${W - 12}" y="23" text-anchor="end" style="font-family:var(--ds-font-label);font-size:9.5px;fill:var(--ds-ink-3);">${f1(area(i))} м² · ${f1(i.w)}×${f1(i.h - HDR_M)} м</text>`; }
+    const W = i.w * S, H = i.h * S, st = i.style, a = f1(area(i)) + ' м²';
+    const ff = 'font-family:var(--ds-font-ui);font-weight:600;', fm = 'font-family:var(--ds-font-label);';
+    const icon = i.icon ? i.icon + ' ' : '';
+    if (i.type === 'corridor') {
+      const vert = H > W;
+      return vert ? `<text transform="translate(${W / 2},${H / 2}) rotate(-90)" text-anchor="middle" style="${fm}font-size:9px;letter-spacing:.08em;fill:var(--ds-ink-3);">${i.name}</text>`
+        : `<text x="${W / 2}" y="${H / 2 + 3}" text-anchor="middle" style="${fm}font-size:10px;letter-spacing:.08em;fill:var(--ds-ink-3);">${i.name} · ${a}</text>`;
+    }
+    if (H <= 45) return `<text x="${W / 2}" y="${H / 2 + 3}" text-anchor="middle" style="${ff}font-size:9px;fill:${st.text};">${icon}${i.name} · ${a}${i.note && W > 240 ? ' · ' + i.note : ''}</text>`;
+    const badge = ['A', 'B', 'C', 'D'].includes(i.class);
+    if (H <= 75) return `<text x="${W / 2}" y="19" text-anchor="middle" style="${ff}font-size:9px;fill:${st.text};">${icon}${i.name}</text>`
+      + `<text x="${W / 2}" y="32" text-anchor="middle" style="${fm}font-size:8px;fill:var(--ds-ink-3);">${i.class ? i.class + ' · ' : ''}${a}${i.note && W > 90 ? ' · ' + i.note : ''}</text>`;
+    if (W < 130) {
+      const bc = ['A', 'B', 'C', 'D'].includes(i.class) ? i.class.toLowerCase() : null;
+      const words = i.name.split(' '), lines = []; let cur = '';
+      words.forEach(w => { if ((cur + ' ' + w).trim().length * 6.2 > W - 16 && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); lines.push(cur);
+      let hn = bc ? `<g transform="translate(8,8)"><rect width="16" height="16" rx="5" fill="var(--cls-${bc}-stroke)"/><text x="8" y="11.5" text-anchor="middle" fill="#fff" style="font-family:var(--ds-font-ui);font-size:9px;font-weight:700;">${i.class}</text></g>` : '';
+      hn += `<text x="${bc ? 30 : 8}" y="20" style="${fm}font-size:8.5px;fill:var(--ds-ink-3);">${a}</text>`;
+      lines.forEach((l, k) => { hn += `<text x="8" y="${38 + k * 11}" style="${ff}font-size:9px;fill:${st.text};">${l}</text>`; });
+      return hn;
+    }
+    let h = '';
+    const meta = `${i.class ? i.class + ' · ' : ''}${a}${i.note ? ' · ' + i.note : ''}`;
+    if (badge) {
+      h += `<g transform="translate(10,10)"><rect width="18" height="18" rx="5" fill="var(--cls-${i.class.toLowerCase()}-stroke)"/><text x="9" y="13" text-anchor="middle" fill="#fff" style="font-family:var(--ds-font-ui);font-size:10px;font-weight:700;">${i.class}</text></g>`;
+      h += `<text x="38" y="23" style="${ff}font-size:11px;letter-spacing:.02em;fill:${st.text};">${i.name}</text><text x="38" y="36" style="${fm}font-size:9px;fill:var(--ds-ink-3);">${meta}</text>`;
+      if (W >= 240) h += `<g transform="translate(${W - 66},11)"><rect width="56" height="16" rx="8" fill="#fff" stroke="var(--cls-${i.class.toLowerCase()}-stroke)" stroke-opacity=".5"/><circle cx="9" cy="8" r="2.5" fill="var(--cls-${i.class.toLowerCase()}-stroke)"/><text x="16" y="11.5" style="${fm}font-size:8.5px;font-weight:600;fill:var(--cls-${i.class.toLowerCase()}-text);">${PRESS[i.class]}</text></g>`;
+    } else {
+      h += `<text x="${W / 2}" y="25" text-anchor="middle" style="${ff}font-size:11px;letter-spacing:.02em;fill:${st.text};">${icon}${i.name}</text><text x="${W / 2}" y="40" text-anchor="middle" style="${fm}font-size:9px;fill:var(--ds-ink-3);">${meta}</text>`;
+    }
+    return h;
+  }
+
+  /* ───── содержимое зоны: авто-раскладка по размеру ───── */
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  function chipHTML(p, x, y, w, cls) {
+    const c = cls && cls !== 'CNC' ? cls.toLowerCase() : 'cnc';
+    return `<g transform="translate(${x},${y})"><rect width="${w}" height="28" rx="14" fill="#fff" stroke="var(--ds-border-strong)" filter="url(#ms-soft-shadow)"/><circle cx="14" cy="14" r="10" fill="var(--cls-${c}-stroke)"/><text x="14" y="18" text-anchor="middle" fill="#fff" style="font-family:var(--ds-font-ui);font-size:11px;font-weight:700;">${esc(p.name[0].toUpperCase())}</text><text x="30" y="${p.salary ? 13 : 18}" style="font-family:var(--ds-font-content);font-size:11px;font-weight:600;fill:var(--ds-ink-1);">${esc(p.name)}</text>${p.salary ? `<text x="30" y="24" style="font-family:var(--ds-font-label);font-size:9px;fill:var(--ds-ink-3);">${esc(p.salary)}</text>` : ''}</g>`;
+  }
+  const TILE_H = 34, GAP = 6, PAD = 8;
+  // возвращает {html, need, have, fits}
+  function contentHTML(i) {
+    if (i.block) return groupHTML(i);
+    const c = i.contents; if (!c || i.type !== 'zone') return { html: '', fits: true };
+    const W = i.w * S, H = i.h * S, hh = H <= 45 ? 0 : H <= 75 ? 38 : W < 130 ? 38 + 11 * Math.ceil(i.name.length * 6.2 / (W - 16)) : ['A', 'B', 'C', 'D'].includes(i.class) ? 40 : 46;
+    const aw = W - PAD * 2, top = hh + 2, have = H - top - PAD;
+    let y = top, h = '';
+    const eq = c.equipment || [];
+    if (eq.length) {
+      const wide = eq.some(e => e.wide);
+      const cols = Math.max(1, Math.min(eq.length, Math.floor((aw + GAP) / (wide ? 150 : 64 + GAP))));
+      const tw = (aw - GAP * (cols - 1)) / cols;
+      eq.forEach((e, k) => {
+        const cx = PAD + (k % cols) * (tw + GAP), cy = top + Math.floor(k / cols) * (TILE_H + GAP);
+        const fit = (t, f) => Math.max(6, Math.min(f, (tw - 10) / (Math.max(1, t.length) * 0.6)));
+        const fn = fit(e.name, tw < 80 ? 8.5 : 9), fsb = fit(e.sub || '', 8);
+        h += `<g transform="translate(${cx},${cy})"><rect width="${tw}" height="${TILE_H}" rx="6" fill="#fff" stroke="var(--ds-ink-4)" stroke-width="0.8" ${e.dashed ? 'stroke-dasharray="3 2"' : ''}/><circle cx="7" cy="7" r="2" fill="var(--ds-positive)"/><text x="${tw / 2}" y="${e.sub ? 15 : 21}" text-anchor="middle" style="font-family:var(--ds-font-content);font-size:${fn}px;font-weight:600;fill:var(--ds-ink-1);">${esc(e.name)}</text>${e.sub ? `<text x="${tw / 2}" y="27" text-anchor="middle" style="font-family:var(--ds-font-label);font-size:${fsb}px;fill:var(--ds-ink-3);">${esc(e.sub)}</text>` : ''}</g>`;
+      });
+      y = top + Math.ceil(eq.length / cols) * (TILE_H + GAP);
+    }
+    const pp = layout.show_people ? (c.people || []) : [];
+    if (pp.length) {
+      let x = PAD, cy = y + 2;
+      pp.forEach(p => {
+        const w = Math.min(aw, Math.max(78, Math.round(38 + p.name.length * 6)));
+        if (x > PAD && x + w > PAD + aw) { x = PAD; cy += 28 + GAP; }
+        h += chipHTML(p, x, cy, w, i.class); x += w + GAP;
+      });
+      y = cy + 28 + GAP;
+    }
+    const need = y - top - GAP;
+    return { html: h, need, have, fits: need <= have + 0.5 };
+  }
+  const DIRS = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
+  function handlesHTML(i) {
+    const W = i.w * S, H = i.h * S, pos = { nw: [0, 0], n: [W / 2, 0], ne: [W, 0], e: [W, H / 2], se: [W, H], s: [W / 2, H], sw: [0, H], w: [0, H / 2] };
+    return DIRS.map(d => `<circle class="ph ph-${d}" data-dir="${d}" cx="${pos[d][0]}" cy="${pos[d][1]}" r="3.5"/>`).join('');
+  }
+  function paint(i) {
+    const n = nodes[i.id], W = i.w * S, H = i.h * S, st = i.style;
+    n.g.setAttribute('transform', `translate(${X0 + i.x * S},${Y0 + i.y * S})`);
+    n.bg.setAttribute('width', W); n.bg.setAttribute('height', H);
+    n.clip.setAttribute('width', W); n.clip.setAttribute('height', H);
+    n.head.innerHTML = headHTML(i); n.content.innerHTML = contentHTML(i).html;
+    n.handles.innerHTML = state.edit && state.sel === i.id ? handlesHTML(i) : '';
+    n.g.classList.toggle('sel', state.sel === i.id);
+  }
+  function build() {
+    buildFrame(); drawPlant();
+    layout.items.forEach(i => {
+      const g = el('g', { class: 'pz pz-' + i.type, 'data-id': i.id }, L.items);
+      const cp = el('clipPath', { id: 'pc-' + i.id }, g); const clip = el('rect', { rx: 12 }, cp);
+      const bg = el('rect', { class: 'pz-bg', rx: i.type === 'corridor' ? 6 : 12, fill: i.style.fill, stroke: i.style.stroke, 'stroke-width': i.style.sw, 'stroke-dasharray': i.style.dash || null }, g);
+      const clipG = el('g', { 'clip-path': `url(#pc-${i.id})`, 'pointer-events': 'none' }, g);
+      const head = el('g', { 'pointer-events': 'none' }, g), handles = el('g', { class: 'pz-handles' }, g);
+      nodes[i.id] = { g, bg, clip, head, handles, content: clipG }; paint(i);
+    });
+    refresh();
+  }
+
+  /* ───── потоки: связи между зонами ───── */
+  const rectPx = i => ({ x: X0 + i.x * S, y: Y0 + i.y * S, w: i.w * S, h: i.h * S });
+  function edge(a, b) { // точка на границе a в сторону центра b
+    const ca = { x: a.x + a.w / 2, y: a.y + a.h / 2 }, cb = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+    const dx = cb.x - ca.x, dy = cb.y - ca.y; if (!dx && !dy) return ca;
+    const s = Math.min(dx ? a.w / 2 / Math.abs(dx) : 1e9, dy ? a.h / 2 / Math.abs(dy) : 1e9);
+    return { x: ca.x + dx * s, y: ca.y + dy * s };
+  }
+  function drawFlows() {
+    let h = '';
+    layout.flows.forEach(f => {
+      const a = byId(f.from), b = byId(f.to); if (!a || !b) return;
+      const ra = rectPx(a), rb = rectPx(b); let p, q;
+      const ox0 = Math.max(ra.x, rb.x), ox1 = Math.min(ra.x + ra.w, rb.x + rb.w), oy0 = Math.max(ra.y, rb.y), oy1 = Math.min(ra.y + ra.h, rb.y + rb.h);
+      if (ox1 > ox0 && (ra.y + ra.h <= rb.y + 0.5 || rb.y + rb.h <= ra.y + 0.5)) { const x = (ox0 + ox1) / 2; if (ra.y < rb.y) { p = { x, y: ra.y + ra.h }; q = { x, y: rb.y }; } else { p = { x, y: ra.y }; q = { x, y: rb.y + rb.h }; } }
+      else if (oy1 > oy0 && (ra.x + ra.w <= rb.x + 0.5 || rb.x + rb.w <= ra.x + 0.5)) { const y = (oy0 + oy1) / 2; if (ra.x < rb.x) { p = { x: ra.x + ra.w, y }; q = { x: rb.x, y }; } else { p = { x: ra.x, y }; q = { x: rb.x + rb.w, y }; } }
+      else { p = edge(ra, rb); q = edge(rb, ra); }
+      if (Math.hypot(q.x - p.x, q.y - p.y) < 6) return;
+      const pers = f.kind === 'personnel', waste = f.kind === 'waste', col = pers ? 'var(--flow-personnel)' : waste ? '#8B5A3C' : 'var(--flow-material)';
+      h += `<path d="M ${p.x} ${p.y} L ${q.x} ${q.y}" stroke="${col}" stroke-width="2" fill="none" ${f.dash ? 'stroke-dasharray="4 3"' : ''} opacity="${f.kind === 'material' ? 1 : .75}" marker-end="url(#${pers ? 'pl-arr-p' : waste ? 'pl-arr-w' : 'pl-arr-m'})"/>`;
+    });
+    L.flows.innerHTML = h;
+  }
+
+  /* ───── проверки и площади ───── */
+  const zones = () => layout.items.filter(i => i.type === 'zone');
+  function overlaps() {
+    const bad = new Set(), z = layout.items.filter(i => i.type === 'zone'), e = 0.001;
+    const W = layout.plant.w_m, H = layout.plant.h_m;
+    z.forEach(i => { if (i.x < -e || i.y < -e || i.x + i.w > W + e || i.y + i.h > H + e) bad.add(i.id); });
+    for (let a = 0; a < z.length; a++) for (let b = a + 1; b < z.length; b++) {
+      const p = z[a], q = z[b];
+      if (p.parent === q.id || q.parent === p.id) continue;
+      if (p.x + p.w - e > q.x && q.x + q.w - e > p.x && p.y + p.h - e > q.y && q.y + q.h - e > p.y) { bad.add(p.id); bad.add(q.id); }
+    }
+    return bad;
+  }
+  function refresh() {
+    drawFlows();
+    const bad = overlaps();
+    const tight = new Set(zones().filter(i => !contentHTML(i).fits).map(i => i.id));
+    Object.keys(nodes).forEach(id => { nodes[id].g.classList.toggle('bad', bad.has(id)); nodes[id].g.classList.toggle('tight', tight.has(id)); });
+    drawStats(bad, tight); drawBar();
+  }
+  function drawStats(bad, tight) {
+    const net = i => area(i) - zones().filter(k => k.parent === i.id).reduce((s, k) => s + area(k), 0);
+    const bs = blockSections();
+    const sum = c => zones().filter(i => !i.block && (i.class || null) === c).reduce((s, i) => s + net(i), 0) + bs.filter(x => x.cls === c).reduce((s, x) => s + x.a, 0);
+    const setT = (id, t) => { const n = document.getElementById(id); if (n) n.textContent = t; };
+    setT('hero-area', f1(layout.plant.w_m * layout.plant.h_m)); setT('hero-area-sub', f1(layout.plant.w_m) + ' × ' + f1(layout.plant.h_m) + ' м · зоны ' + f1(zones().reduce((s, i) => s + net(i), 0)) + ' м²'); setT('s1-dims', f1(layout.plant.w_m) + ' × ' + f1(layout.plant.h_m) + ' м');
+    const zt = zones().reduce((s, i) => s + net(i), 0), ct = layout.items.filter(i => i.type === 'corridor').reduce((s, i) => s + area(i), 0);
+    const pa = layout.plant.w_m * layout.plant.h_m, free = pa - zt - ct;
+    const cell = (l, v, s, cls) => `<div class="ps-cell ${cls || ''}"><div class="ps-l">${l}</div><div class="ps-v">${v}</div><div class="ps-s">${s || ''}</div></div>`;
+    let h = '<div class="ps-grid">'
+      + cell('Завод', f1(pa) + ' м²', f1(layout.plant.w_m) + ' × ' + f1(layout.plant.h_m) + ' м')
+      + cell('Зоны Σ', f1(zt) + ' м²', Math.round(zt / pa * 100) + '% площади')
+      + cell('Коридоры', f1(ct) + ' м²', '')
+      + cell('Свободно', f1(free) + ' м²', free < 0 ? 'не хватает места' : 'резерв', free < 0 ? 'neg' : '')
+      + ['A', 'B', 'C', 'D', 'CNC'].map(c => cell(c === 'CNC' ? 'CNC' : 'Класс ' + c, f1(sum(c)) + ' м²', '', 'k-' + c.toLowerCase())).join('')
+      + cell('Прочее', f1(zt - ['A', 'B', 'C', 'D', 'CNC'].reduce((s, c) => s + sum(c), 0)) + ' м²', 'без класса и проходы') + '</div>';
+    h += '<div class="ps-list">' + zones().map(i => `<button class="ps-row ${state.sel === i.id ? 'on' : ''} ${bad.has(i.id) ? 'bad' : ''} ${tight && tight.has(i.id) ? 'tight' : ''}" data-id="${i.id}"><span>${i.icon ? i.icon + ' ' : ''}${i.name}</span><b>${f1(i.w)}×${f1(i.h)}</b><i>${f1(area(i))} м²</i></button>`).join('') + '</div>';
+    if (bad.size) h += `<div class="ps-warn">Пересечения или выход за контур завода: ${[...bad].map(id => byId(id).name).join(', ')}</div>`;
+    if (tight && tight.size) h += `<div class="ps-warn ps-tight">Содержимое не помещается, увеличьте зону: ${[...tight].map(id => byId(id).name).join(', ')}</div>`;
+    stats.innerHTML = h;
+  }
+
+  /* ───── панель управления ───── */
+  function drawBar() {
+    const t = state.savedAt ? `СОХРАНЕНО ${String(state.savedAt.getHours()).padStart(2, '0')}:${String(state.savedAt.getMinutes()).padStart(2, '0')}` : '';
+    const sel = byId(state.sel);
+    bar.innerHTML = `<button class="pe-btn ${state.edit ? 'on' : ''}" data-act="edit">${state.edit ? 'Режим правки' : 'Править раскладку'}</button>`
+      + (state.edit ? `<span class="pe-sep"></span><label class="pe-f">Сетка<select data-act="snap">${[0.25, 0.5, 1].map(v => `<option value="${v}" ${v === layout.snap_m ? 'selected' : ''}>${v} м</option>`).join('')}</select></label>`
+        + `<label class="pe-f">Завод<input type="number" step="0.5" min="10" data-act="pw" value="${layout.plant.w_m}"> × <input type="number" step="0.5" min="8" data-act="ph" value="${layout.plant.h_m}"> м</label><button class="pe-btn" data-act="fit" title="Ужать контур завода до габарита зон">Ужать завод</button><button class="pe-btn" data-act="packall" title="Уплотнить секции в блоках, сдвинуть зоны вплотную и ужать контур">Уплотнить завод</button>`
+        + (sel ? `<label class="pe-f">${sel.name}<input type="number" step="${layout.snap_m}" min="1" data-act="sw" value="${sel.w}"> × <input type="number" step="${layout.snap_m}" min="1" data-act="sh" value="${sel.h}"> м</label>` : '')
+        + `<span class="pe-sep"></span><button class="pe-btn" data-act="undo" ${state.hi <= 0 ? 'disabled' : ''}>↶</button><button class="pe-btn" data-act="redo" ${state.hi >= state.hist.length - 1 ? 'disabled' : ''}>↷</button>`
+        + `<button class="pe-btn" data-act="reset">Сбросить</button><button class="pe-btn" data-act="export">Экспорт JSON</button><button class="pe-btn" data-act="import">Импорт</button><input type="file" accept=".json" hidden data-act="file">` : `<span class="pe-hint">Масштаб · <b>1 м = 30 px</b> · переключите режим, чтобы двигать и менять размер зон</span>`)
+      + (state.hint ? `<span class="pe-hint pe-warn">${state.hint}</span>` : '')
+      + `<span class="pe-saved">${t}</span>`;
+    wrap.classList.toggle('edit', state.edit);
+  }
+  /* ───── история и сохранение ───── */
+  function commit() {
+    pushLinked();
+    state.hist = state.hist.slice(0, state.hi + 1); state.hist.push(JSON.stringify(layout)); state.hi = state.hist.length - 1;
+    try { localStorage.setItem(KEY, JSON.stringify(layout)); } catch (e) {}
+    state.savedAt = new Date(); refresh(); window.dispatchEvent(new Event('glp:layout'));
+  }
+  function restore(i) { layout = JSON.parse(state.hist[i]); state.hi = i; build(); try { localStorage.setItem(KEY, JSON.stringify(layout)); } catch (e) {} state.savedAt = new Date(); drawBar(); }
+  function select(id) { const prev = state.sel; state.sel = id; if (prev && nodes[prev]) paint(byId(prev)); if (id) { paint(byId(id)); L.items.appendChild(nodes[id].g); } refresh(); }
+
+  /* ───── жесты ───── */
+  function pt(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const m = p.matrixTransform(svg.getScreenCTM().inverse()); return { x: (m.x - X0) / S, y: (m.y - Y0) / S }; }
+  let drag = null;
+  svg.addEventListener('pointerdown', e => {
+    state.hint = null;
+    if (!state.edit) return;
+    if (e.target.classList && e.target.classList.contains('pl-corner')) { e.preventDefault(); drag = { plant: true, moved: false }; document.body.style.userSelect = 'none'; return; }
+    const g = e.target.closest('.pz'); if (!g) { select(null); return; }
+    const id = g.dataset.id, i = byId(id), dir = e.target.dataset && e.target.dataset.dir;
+    e.preventDefault(); select(id);
+    drag = { id, dir: dir || null, p0: pt(e), b: { x: i.x, y: i.y, w: i.w, h: i.h }, moved: false };
+    document.body.style.userSelect = 'none'; g.classList.add('drag');
+  });
+  window.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (drag.plant) { const q = pt(e); const bd = bounds(); layout.plant.w_m = Math.max(10, bd.w, r2(snap(q.x))); layout.plant.h_m = Math.max(8, bd.h, r2(snap(q.y))); drag.moved = true; drawPlant(); refresh(); return; }
+    const i = byId(drag.id), p = pt(e), dx = p.x - drag.p0.x, dy = p.y - drag.p0.y, b = drag.b, d = drag.dir;
+    if (Math.abs(dx) + Math.abs(dy) > 0.02) drag.moved = true;
+    if (!d) { i.x = r2(snap(b.x + dx)); i.y = r2(snap(b.y + dy)); }
+    else {
+      let x = b.x, y = b.y, w = b.w, h = b.h;
+      if (d.includes('e')) w = Math.max(MIN, snap(b.x + b.w + dx) - b.x);
+      if (d.includes('s')) h = Math.max(MIN, snap(b.y + b.h + dy) - b.y);
+      if (d.includes('w')) { const l = Math.min(snap(b.x + dx), b.x + b.w - MIN); x = l; w = b.x + b.w - l; }
+      if (d.includes('n')) { const t = Math.min(snap(b.y + dy), b.y + b.h - MIN); y = t; h = b.y + b.h - t; }
+      Object.assign(i, { x: r2(x), y: r2(y), w: r2(w), h: r2(h) });
+    }
+    paint(i); refresh();
+  });
+  window.addEventListener('pointerup', () => {
+    if (!drag) return; if (drag.plant) { drag = null; document.body.style.userSelect = ''; commit(); return; } const g = nodes[drag.id].g; g.classList.remove('drag'); document.body.style.userSelect = '';
+    const moved = drag.moved; drag = null; if (moved) commit(); else drawBar();
+  });
+  window.addEventListener('keydown', e => {
+    if (!state.edit || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    const meta = e.metaKey || e.ctrlKey;
+    if (meta && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) { if (state.hi < state.hist.length - 1) restore(state.hi + 1); } else if (state.hi > 0) restore(state.hi - 1); return; }
+    if (e.key === 'Escape') { select(null); return; }
+    const i = byId(state.sel), st = layout.snap_m; if (!i) return;
+    const mv = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[e.key]; if (!mv) return;
+    e.preventDefault(); i.x = r2(i.x + mv[0]); i.y = r2(i.y + mv[1]); paint(i); commit();
+  });
+  stats.addEventListener('click', e => { const r = e.target.closest('.ps-row'); if (r) select(r.dataset.id); });
+  bar.addEventListener('click', e => {
+    const a = e.target.closest('[data-act]'); if (!a) return; const act = a.dataset.act;
+    if (act === 'edit') { state.edit = !state.edit; if (!state.edit) state.sel = null; Object.keys(nodes).forEach(id => paint(byId(id))); drawPlant(); refresh(); }
+    else if (act === 'undo' && state.hi > 0) restore(state.hi - 1);
+    else if (act === 'redo' && state.hi < state.hist.length - 1) restore(state.hi + 1);
+    else if (act === 'reset') { if (confirm('Вернуть базовую раскладку? Текущие правки будут потеряны.')) { layout = clone(base); try { localStorage.removeItem(KEY); } catch (er) {} build(); commit(); } }
+    else if (act === 'export') { const url = URL.createObjectURL(new Blob([JSON.stringify(layout, null, 1)], { type: 'application/json' })); const l = document.createElement('a'); l.href = url; l.download = 'layout.json'; l.click(); setTimeout(() => URL.revokeObjectURL(url), 500); }
+    else if (act === 'packall') { packPlant(); }
+    else if (act === 'fit') { const bd = bounds(); layout.plant.w_m = r2(bd.w); layout.plant.h_m = r2(bd.h); drawPlant(); commit(); }
+    else if (act === 'import') bar.querySelector('[data-act=file]').click();
+  });
+  function packPlant() {
+    layout.items.forEach(i => { if (linked(i) && GLP.api && GLP.api[i.block] && GLP.api[i.block].pack) GLP.api[i.block].pack(); });
+    syncLinked();
+    const G = 0.4, M = 0.3, cor = byId('corridor-main'), its = layout.items.filter(i => i !== cor), ov = (a1, a2, b1, b2) => a1 < b2 - 1e-6 && b1 < a2 - 1e-6;
+    const pl = []; its.slice().sort((a, b) => a.x - b.x || a.y - b.y).forEach(z => { let nx = M; pl.forEach(p => { if (ov(z.y, z.y + z.h, p.y, p.y + p.h) && p.x + p.w <= z.x + 0.01) nx = Math.max(nx, p.x + p.w + G); }); z.x = r2(Math.min(z.x, nx)); pl.push(z); });
+    const right = Math.max(...its.map(i => i.x + i.w)); if (cor) { cor.x = M; cor.w = r2(right - M); }
+    const p2 = []; layout.items.slice().sort((a, b) => a.y - b.y || a.x - b.x).forEach(z => { let ny = M; p2.forEach(p => { if (ov(z.x, z.x + z.w, p.x, p.x + p.w) && p.y + p.h <= z.y + 0.01) ny = Math.max(ny, p.y + p.h + G); }); z.y = r2(Math.min(z.y, ny)); p2.push(z); });
+    const bd = bounds(); layout.plant.w_m = r2(bd.w); layout.plant.h_m = r2(bd.h);
+    const fin = byId('finished'), was = byId('waste');
+    (layout.labels || []).forEach(l => { if (l.kind === 'personnel') l.y = r2(layout.plant.h_m + 0.4); else if (l.anchor === 'end') { l.x = r2(layout.plant.w_m - 0.7); const t = l.kind === 'waste' ? was : fin; if (t) l.y = r2(t.y + (l.kind === 'waste' ? 1.3 : 2.3)); } });
+    build(); state.hint = null; commit();
+  }
+  bar.addEventListener('change', e => {
+    const a = e.target.dataset.act, v = parseFloat(e.target.value);
+    if (a === 'snap') { layout.snap_m = v; commit(); }
+    else if (a === 'pw' && v >= 10) { if (v < bounds().w) state.hint = `Ширина завода не меньше ${f1(bounds().w)} м: правее стоят зоны. Сдвиньте их или нажмите «Уплотнить завод».`; layout.plant.w_m = Math.max(v, bounds().w); drawPlant(); commit(); }
+    else if (a === 'ph' && v >= 8) { if (v < bounds().h) state.hint = `Высота завода не меньше ${f1(bounds().h)} м: ниже стоят зоны. Сдвиньте их или нажмите «Уплотнить завод».`; layout.plant.h_m = Math.max(v, bounds().h); drawPlant(); commit(); }
+    else if ((a === 'sw' || a === 'sh') && v >= MIN && state.sel) { const i = byId(state.sel); i[a === 'sw' ? 'w' : 'h'] = v; paint(i); commit(); }
+    else if (a === 'file' && e.target.files[0]) { const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result); if (!j.items || !j.plant) throw 0; layout = j; build(); commit(); } catch (er) { alert('Файл не похож на layout.json'); } }; r.readAsText(e.target.files[0]); }
+  });
+  svg.__ready = true; syncLinked(); build(); state.hist = [JSON.stringify(layout)]; state.hi = 0; drawBar();
+})();
+</script>
+<script>
+/* Просмотр технологического блока (слайды 2, 3) · данные из data/blocks.json.
+   Один рендерер: зона-карточка → плитки оборудования с пиктограммой → люди (оранжевые кружки). */
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const DATA = (window.GLP && window.GLP.blocks) || (window.GLP = { blocks: JSON.parse(document.getElementById('blocks-data').textContent) }).blocks;
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const CLS = { A: 'a', B: 'b', C: 'c', D: 'd' };
+  const EXTRA = { wfi: '<path d="M16 4c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z"/><path d="M4 27h24"/>', hvac: '<circle cx="16" cy="16" r="10"/><path d="M16 16c0-5 4-7 6-5M16 16c5 0 7 4 5 6M16 16c0 5-4 7-6 5M16 16c-5 0-7-4-5-6"/>', micro: '<rect x="5" y="7" width="22" height="18" rx="3"/><circle cx="12" cy="16" r="3"/><circle cx="20" cy="13" r="2"/><circle cx="20" cy="20" r="1.5"/>', cabinet: '<rect x="6" y="4" width="20" height="24" rx="2"/><path d="M6 12h20M6 20h20M14 8h4M14 16h4M14 24h4"/>' };
+  let NUM = {}, SC = 55, DOTS = false, SCHEM = false;
+  const IC_TOOL = '<svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true"><path d=\"M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z\"/></svg>', IC_USERS = '<svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5\"/><circle cx=\"17\" cy=\"9\" r=\"2.3\"/><path d=\"M16.5 14c2.8 0 4.5 1.4 4.5 4\"/></svg>';
+  const TW = 118, TH = 82, CH = 46, CG = 8, GAP = 10, PAD = 14;
+
+  /* пиктограммы 32×32, единый штрих */
+  const ICON = {
+    laf: '<rect x="4" y="6" width="24" height="9" rx="1.5"/><path d="M8 10h16M8 12.5h16"/><path d="M6 15v10h20V15"/><rect x="12" y="19" width="8" height="4" rx="1"/>',
+    washer: '<rect x="5" y="8" width="22" height="18" rx="3"/><path d="M10 16q3-3 6 0t6 0M10 21q3-3 6 0t6 0"/>',
+    tunnel: '<rect x="3" y="10" width="26" height="12" rx="6"/><path d="M8 16h16M20 13l4 3-4 3"/>',
+    vessel: '<path d="M8 6h16v14l-5 6h-6l-5-6z"/><path d="M16 6v12M12 18h8"/>',
+    filter: '<path d="M6 7h20l-7 9v9l-6-3v-6z"/>',
+    meter: '<circle cx="16" cy="16" r="10"/><path d="M16 16l5-5M9 20h14"/>',
+    rabs: '<rect x="3" y="8" width="26" height="16" rx="2"/><path d="M3 16h26M9 8v16M23 8v16"/><circle cx="16" cy="12" r="1.6"/>',
+    inspect: '<rect x="5" y="8" width="22" height="16" rx="2"/><circle cx="16" cy="16" r="4.5"/><path d="M19.5 19.5L24 24"/>',
+    assembler: '<rect x="4" y="19" width="24" height="6" rx="1.5"/><path d="M9 19v-9h6v9M19 19v-6h5v6"/>',
+    label: '<rect x="6" y="9" width="20" height="14" rx="2"/><path d="M10 14h12M10 18h7"/><path d="M21 17h3v3h-3z"/>',
+    carton: '<path d="M5 11l11-5 11 5v12l-11 5-11-5z"/><path d="M5 11l11 5 11-5M16 16v12"/>',
+    shrink: '<rect x="4" y="12" width="24" height="12" rx="2"/><path d="M8 12V8h16v4M9 18h14"/>',
+    conveyor: '<rect x="3" y="16" width="26" height="6" rx="3"/><circle cx="8" cy="19" r="1.5"/><circle cx="24" cy="19" r="1.5"/><rect x="10" y="9" width="5" height="7"/><rect x="18" y="11" width="5" height="5"/>',
+    spps: '<rect x="5" y="6" width="22" height="20" rx="2"/><path d="M10 11h12M10 16h12M10 21h12"/><circle cx="8" cy="11" r=".8"/><circle cx="8" cy="16" r=".8"/><circle cx="8" cy="21" r=".8"/>',
+    tank: '<path d="M7 9a9 3 0 0 1 18 0v14a9 3 0 0 1-18 0z"/><path d="M7 9a9 3 0 0 0 18 0"/>',
+    scrubber: '<rect x="10" y="4" width="12" height="24" rx="3"/><path d="M10 11h12M10 17h12M10 23h12"/>',
+    dryer: '<rect x="5" y="8" width="22" height="16" rx="3"/><path d="M11 15c0-3 5-3 5 0s5 3 5 0"/>',
+    hplc: '<rect x="12" y="3" width="8" height="26" rx="2"/><path d="M12 9h8M12 23h8"/><path d="M5 12h7M20 20h7"/>',
+    evap: '<circle cx="14" cy="19" r="8"/><path d="M14 11V5h9l3 4"/><path d="M10 19h8"/>',
+    lyo: '<rect x="5" y="5" width="22" height="22" rx="2"/><path d="M9 11h14M9 16h14M9 21h14"/>',
+    titrator: '<path d="M16 4c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z"/><path d="M13 18a3 3 0 0 0 3 3"/>'
+  };
+  EXTRA.garment = '<path d="M11 5l-7 4 3 5 3-1.5V27h12V12.5l3 1.5 3-5-7-4c-1 2-2.5 3-5 3s-4-1-5-3z"/>'; EXTRA.hands = '<path d="M9 16V8a1.5 1.5 0 0 1 3 0v6M12 14V6a1.5 1.5 0 0 1 3 0v8M15 14V7a1.5 1.5 0 0 1 3 0v8M18 15v-5a1.5 1.5 0 0 1 3 0v8c0 5-3 8-7 8s-6-2-8-6l-1-2a1.5 1.5 0 0 1 3-1l2 3"/>'; EXTRA.door = '<rect x="8" y="4" width="16" height="24" rx="1.5"/><circle cx="20" cy="16" r="1.2"/><path d="M4 28h24"/>';
+  Object.assign(ICON, EXTRA);
+  const icon = k => `<g class="bv-ic" transform="scale(1)">${ICON[k] || '<rect x="6" y="6" width="20" height="20" rx="3"/>'}</g>`;
+  const initials = n => n.replace(/[^А-Яа-яA-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  const f1 = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
+
+  function tile(e, x, y, w, compact) {
+    const fit = (t, f, ww) => Math.max(6.5, Math.min(f, (ww - 12) / (Math.max(1, t.length) * 0.58)));
+    const n = NUM[e.id];
+    if (compact) {
+      const tw = w - 52;
+      return `<g transform="translate(${x},${y})" class="bv-tile" data-eq="${e.id}"><title>${esc(e.name)} · ${esc(e.full || e.sub)}</title><g class="bv-in">
+      <rect width="${w}" height="${CH}" rx="9" class="bv-tile-bg"/><g transform="translate(8,${(CH - 32) / 2})">${icon(e.kind)}</g>
+      <text x="48" y="19" class="bv-tn" style="font-size:${fit(e.name, 10.5, tw + 20)}px">${esc(e.name)}</text>
+      <text x="48" y="33" class="bv-ts" style="font-size:${fit(e.sub, 8.5, tw + 20)}px">${esc(e.sub)}</text>
+      <text x="${w - 8}" y="12" text-anchor="end" class="bv-num">${n}</text></g></g>`;
+    }
+    return `<g transform="translate(${x},${y})" class="bv-tile" data-eq="${e.id}"><title>${esc(e.name)} · ${esc(e.full || e.sub)}</title><g class="bv-in">
+      <rect width="${w}" height="${TH}" rx="9" class="bv-tile-bg"/>
+      <text x="${w - 8}" y="14" text-anchor="end" class="bv-num">${n}</text>
+      <g transform="translate(${w / 2 - 16},10)">${icon(e.kind)}</g>
+      <text x="${w / 2}" y="54" text-anchor="middle" class="bv-tn" style="font-size:${fit(e.name, 10.5, w)}px">${esc(e.name)}</text>
+      <text x="${w / 2}" y="69" text-anchor="middle" class="bv-ts" style="font-size:${fit(e.sub, 8.5, w)}px">${esc(e.sub)}</text></g></g>`;
+  }
+  /* линия розлива в RABS: зона A внутри зоны B */
+  function rabsA(z, x, y, w, h, e) {
+    const n = NUM[e.id], cx = x + w / 2;
+    let s = `<g data-eq="${e.id}" class="bv-abox"><title>${esc(e.orig || e.name)} · ${esc(e.full || e.sub)}</title>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" class="bv-abg" fill="var(--cls-a-bg)" stroke="var(--cls-a-stroke)"/>
+      <g transform="translate(${x + 10},${y + 10})"><rect width="18" height="18" rx="5" fill="var(--cls-a-stroke)"/><text x="9" y="12.8" text-anchor="middle" class="bv-badge">A</text></g>
+      <text x="${x + 34}" y="${y + 23}" class="bv-zn" fill="var(--cls-a-text)" style="font-size:10.5px">${esc(z.inner.name.toUpperCase())}</text>
+      <text x="${x + 10}" y="${y + 42}" class="bv-za">A · ${f1(w * h / (SC * SC))} м² · ${esc(z.inner.note)}</text>
+      <text x="${x + w - 8}" y="${y + 14}" text-anchor="end" class="bv-num">${n}</text>`;
+    const hx = x + 14, hw = w - 28, hy = y + 52;
+    s += `<rect x="${hx}" y="${hy}" width="${hw}" height="9" rx="2" class="bv-hepa"/><text x="${cx}" y="${hy + 7}" text-anchor="middle" class="bv-hl-t">HEPA H14 · потолочный массив</text>`;
+    for (let k = 0; k < 3; k++) { const px = x + w * (0.22 + 0.28 * k); s += `<path d="M${px - 14},${hy + 14} v${h * 0.12}" class="bv-lam"/><path d="M${px},${hy + 14} v${h * 0.12}" class="bv-lam"/><path d="M${px + 14},${hy + 14} v${h * 0.12}" class="bv-lam"/>`; }
+    const by = y + h - 56;
+    for (let k = 0; k < 3; k++) { const px = x + w * (0.22 + 0.28 * k); s += `<rect x="${px - 9}" y="${by - 30}" width="18" height="12" rx="2" class="bv-head"/><path d="M${px},${by - 18} v10" class="bv-needle"/>`; }
+    s += `<rect x="${hx}" y="${by}" width="${hw}" height="22" rx="4" class="bv-belt"/>`;
+    const cnt = Math.floor((hw - 12) / 15);
+    for (let k = 0; k < cnt; k++) s += `<rect x="${hx + 8 + k * 15}" y="${by + 4}" width="6" height="14" rx="1.5" class="bv-cart"/>`;
+    s += `<rect x="${hx - 4}" y="${hy - 4}" width="${hw + 8}" height="${by + 30 - hy}" rx="6" class="bv-glass"/>`;
+    s += `<text x="${cx}" y="${y + h - 8}" text-anchor="middle" class="bv-tn" style="font-size:9.5px">Линия розлива O-RABS · Marya</text></g>`;
+    return s;
+  }
+  function person(p, x, y) {
+    return `<g transform="translate(${x},${y})" class="bv-person" data-person="${esc(p.key || p.name)}"><title>${esc(p.name)} · ${esc(p.salary)}</title><g class="bv-in"><circle r="26" fill="transparent" cy="10"/>
+      <circle r="11" class="bv-pc"/><text y="3.6" text-anchor="middle" class="bv-pi">${esc(initials(p.name))}</text>
+      <text y="25" text-anchor="middle" class="bv-pn">${esc(p.name)}</text><text y="36" text-anchor="middle" class="bv-ps">${esc(p.salary)}</text></g></g>`;
+  }
+  function zone(z, scale) {
+    const c = CLS[z.class] || 'd', area = z.w * z.h / (scale * scale);
+    let h = `<g class="bv-zone" data-zid="${z.id}"><rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="14" class="bv-zbg" fill="var(--cls-${c}-bg)" stroke="var(--cls-${c}-stroke)"/>`;
+    if (z.class) h += `<g transform="translate(${z.x + 14},${z.y + 14})"><rect width="18" height="18" rx="5" fill="var(--cls-${c}-stroke)"/><text x="9" y="12.8" text-anchor="middle" class="bv-badge">${z.class}</text></g>`;
+    h += `<text x="${z.x + (z.class ? 40 : 14)}" y="${z.y + 27}" class="bv-zn" fill="var(--cls-${c}-text)">${esc(z.name.toUpperCase())}</text>`;
+    h += `<text x="${z.x + 14}" y="${z.y + 48}" class="bv-za">${SCHEM ? (z.class ? 'класс ' + z.class : 'CNC · коридор') : (z.class ? z.class + ' · ' : '') + f1(area) + ' м² · ' + f1(z.w / scale) + '×' + f1(z.h / scale) + ' м' + (z.note ? ' · ' + esc(z.note) : '')}</text>`;
+    if (z.pressure) h += `<g transform="translate(${z.x + z.w - 66},${z.y + (SCHEM ? 36 : 12)})"><rect width="54" height="18" rx="9" fill="#fff" stroke="var(--cls-${c}-stroke)" stroke-width=".8"/><text x="27" y="12.4" text-anchor="middle" class="bv-pr">${z.pressure}</text></g>`;
+    // оборудование: плитки сеткой; если не влезает — компактный список; зона A внутри B — отдельная рамка
+    const pc = z.people.length, dcols = Math.max(1, Math.floor((z.w - 2 * PAD) / 28)), drows = Math.ceil(pc / dcols), peopleH = pc ? (DOTS ? drows * 28 + 12 : 56) : 0, topY = z.y + 60, availH = z.h - 60 - peopleH - 8;
+    const aw = z.w - 2 * PAD;
+    let list = z.equipment, y = topY;
+    if (z.inner) {
+      const e = z.equipment.find(q => q.id === z.inner.eq);
+      list = z.equipment.filter(q => q !== e);
+      h += rabsA(z, z.x + 14, topY - 6, z.w - 28, availH + 6, e); y = z.y + z.h - peopleH;
+    }
+    if (list.length) {
+      const n = list.length;
+      let cols = Math.max(1, Math.floor((aw + GAP) / (TW + GAP))); cols = Math.min(cols, n);
+      let rows = Math.ceil(n / cols), compact = false;
+      if (rows * (TH + GAP) - GAP > availH) { compact = true; cols = 1; rows = n; if (rows * (CH + 6) - 6 > availH) cols = 2, rows = Math.ceil(n / 2); }
+      const th = compact ? CH : TH, gp = compact ? 6 : GAP;
+      const tw = compact ? (aw - GAP * (cols - 1)) / cols : (n === 1 ? Math.min(aw, 200) : Math.max(TW, Math.min(TW + 30, (aw - GAP * (cols - 1)) / cols)));
+      list.forEach((e, i) => {
+        const r = Math.floor(i / cols), k = i % cols, inRow = Math.min(cols, n - r * cols);
+        const rowW = inRow * tw + (inRow - 1) * GAP, x0 = z.x + (z.w - rowW) / 2;
+        h += tile(e, x0 + k * (tw + GAP), topY + r * (th + gp), tw, compact);
+      });
+      y = topY + rows * (th + gp) - gp + 8;
+    }
+    // люди — оранжевые кружки внизу зоны
+    if (pc && DOTS) { z.people.forEach((p, i) => { const r = Math.floor(i / dcols), k = i % dcols, inRow = Math.min(dcols, pc - r * dcols), x0 = z.x + z.w / 2 - (inRow * 28) / 2; h += `<g transform="translate(${x0 + k * 28 + 14},${z.y + z.h - 14 - (drows - 1 - r) * 28 - 4})" class="bv-person"><title>${esc(p.name)} · ${esc(p.zone || '')}</title><circle r="10" class="bv-pc"/><text y="3" text-anchor="middle" class="bv-pi" style="font-size:7.5px">${esc(initials(p.name))}</text></g>`; }); }
+    else if (pc) {
+      const step = Math.min(120, (z.w - 2 * PAD) / pc), py = z.y + z.h - 52, tot = step * (pc - 1), px0 = z.x + z.w / 2 - tot / 2;
+      z.people.forEach((p, i) => { h += person(p, px0 + i * step, py); });
+    }
+    const need = y + peopleH, have = z.y + z.h;
+    if (need > have + 4) h += `<text x="${z.x + z.w - 14}" y="${z.y + z.h - 8}" text-anchor="end" class="bv-warn">не помещается</text>`;
+    return h + '</g>';
+  }
+  function edge(a, b) {
+    if (a.x + a.w < b.x || b.x + b.w < a.x) if (a.y + a.h < b.y) { const x1 = a.x + a.w / 2, x2 = b.x + b.w / 2, my = (a.y + a.h + b.y) / 2; return `M${x1},${a.y + a.h} L${x1},${my} L${x2},${my} L${x2},${b.y}`; }
+    const ac = [a.x + a.w / 2, a.y + a.h / 2], bc = [b.x + b.w / 2, b.y + b.h / 2];
+    const dx = bc[0] - ac[0], dy = bc[1] - ac[1];
+    if (Math.abs(dx) / (a.w + b.w) >= Math.abs(dy) / (a.h + b.h)) {
+      const s = dx > 0 ? 1 : -1, y = Math.max(a.y + 20, b.y + 20, Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y) ? (Math.max(a.y, b.y) + Math.min(a.y + a.h, b.y + b.h)) / 2 : ac[1]);
+      return `M${s > 0 ? a.x + a.w : a.x},${y} L${s > 0 ? b.x : b.x + b.w},${y}`;
+    }
+    const s = dy > 0 ? 1 : -1, x = (Math.max(a.x, b.x) + Math.min(a.x + a.w, b.x + b.w)) / 2;
+    const xx = Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) ? x : ac[0];
+    return `M${xx},${s > 0 ? a.y + a.h : a.y} L${xx},${s > 0 ? b.y : b.y + b.h}`;
+  }
+  const DCOL = { people: 'var(--ds-accent)', material: 'var(--flow-material)', waste: '#8B5A3C' };
+  function doorsSVG(B) {
+    const x0 = 30, y0 = 30, w = B.w - 60, h = B.h - 60; let o = '';
+    (B.doors || []).forEach(d => { const c = DCOL[d.type] || '#888', hz = d.side === 'n' || d.side === 's', L = 44;
+      const cx = hz ? x0 + d.t * w : (d.side === 'w' ? x0 : x0 + w), cy = hz ? (d.side === 'n' ? y0 : y0 + h) : y0 + d.t * h;
+      const sx = hz ? cx - L / 2 : cx, sy = hz ? cy : cy - L / 2, ex = hz ? cx + L / 2 : cx, ey = hz ? cy : cy + L / 2;
+      const lx = hz ? cx : (d.side === 'w' ? cx - 9 : cx + 9), ly = hz ? (d.side === 'n' ? cy - 10 : cy + 19) : cy;
+      o += `<g class="bv-door"><title>${esc(d.label)}</title><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#fff" stroke-width="7"/><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`
+        + `<text x="${lx}" y="${ly}" text-anchor="middle" class="bv-dl" fill="${c}" ${hz ? '' : `transform="rotate(-90 ${lx} ${ly})"`}>${esc(d.label)}</text></g>`; });
+    return o;
+  }
+  function render(svg, B, st) {
+    SC = B.scale;
+    DOTS = !!B.dots; SCHEM = !!B.schematic; NUM = {}; let c = 0; B.zones.forEach(z => z.equipment.forEach(e => { NUM[e.id] = ++c; }));
+    if (B.corridor) B.corridor.w = Math.max(S_MIN, B.w - 45 - B.corridor.x);
+    svg.setAttribute('viewBox', `0 0 ${B.w} ${B.h}`);
+    let h = `<defs><marker id="bv-arrp-${svg.dataset.block}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--flow-personnel)"/></marker><marker id="bv-arr-${svg.dataset.block}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--flow-material)"/></marker>
+      <pattern id="bv-dots-${svg.dataset.block}" width="55" height="55" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="1" fill="#D0D4DD"/></pattern></defs>
+      <rect x="30" y="30" width="${B.w - 60}" height="${B.h - 60}" rx="14" fill="url(#bv-dots-${svg.dataset.block})" stroke="var(--ds-ink-4)" stroke-width="1"/>`;
+    if (B.corridor) { const c = B.corridor; h += `<g data-zid="corridor" class="bv-cg"><rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" class="bv-corr"/><text x="${c.x + c.w / 2}" y="${c.y + 24}" text-anchor="middle" class="bv-ct">↔ ${esc(c.label)}</text></g>`; }
+    const Z = {}; B.zones.forEach(z => Z[z.id] = z);
+    B.zones.forEach(z => { h += zone(z, B.scale); });
+    h += doorsSVG(B);
+    B.flows.forEach(f => { const pers = f[2] === 'personnel'; h += `<path d="${edge(Z[f[0]], Z[f[1]])}" class="bv-flow ${pers ? 'bv-fp' : ''}" ${f[3] ? 'stroke-dasharray="5 4"' : ''} marker-end="url(#bv-arr${pers ? 'p' : ''}-${svg.dataset.block})"/>`; });
+    if (st && st.sel) h += overlay(B, st);
+    svg.innerHTML = h;
+  }
+  const ALL = B => B.zones.concat(B.corridor ? [Object.assign(B.corridor, { id: 'corridor', name: 'Коридор' })] : []);
+  const rectOf = (B, id) => ALL(B).find(z => z.id === id);
+  /* размеры выбранной секции + расстояние до коридора + ручки */
+  function overlay(B, st) {
+    const r = rectOf(B, st.sel); if (!r) return ''; const S = B.scale, m = v => f1(v / S);
+    let o = `<g class="bv-ov" pointer-events="none"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="14" class="bv-selrect"/>`;
+    const lbl = (x, y, t) => `<g transform="translate(${x},${y})"><rect x="-26" y="-8" width="52" height="15" rx="7" fill="#fff" stroke="var(--ds-accent)" stroke-width=".8"/><text y="3" text-anchor="middle" class="bv-dim">${t}</text></g>`;
+    o += `<path d="M${r.x},${r.y - 12} H${r.x + r.w} M${r.x},${r.y - 16} v8 M${r.x + r.w},${r.y - 16} v8" class="bv-dl"/>${lbl(r.x + r.w / 2, r.y - 12, m(r.w) + ' м')}`;
+    o += `<path d="M${r.x + r.w + 12},${r.y} V${r.y + r.h} M${r.x + r.w + 8},${r.y} h8 M${r.x + r.w + 8},${r.y + r.h} h8" class="bv-dl"/>${lbl(r.x + r.w + 12, r.y + r.h / 2, m(r.h) + ' м')}`;
+    const c = B.corridor;
+    if (c && r.id !== 'corridor' && r.x < c.x + c.w && c.x < r.x + r.w) {
+      const cx = Math.max(r.x, c.x) + Math.min(r.w, c.w) / 2 * 0 + (Math.min(r.x + r.w, c.x + c.w) - Math.max(r.x, c.x)) / 2;
+      if (r.y + r.h <= c.y) o += `<path d="M${cx},${r.y + r.h} V${c.y}" class="bv-dl dash"/>${lbl(cx, (r.y + r.h + c.y) / 2, m(c.y - r.y - r.h) + ' м')}`;
+      else if (c.y + c.h <= r.y) o += `<path d="M${cx},${c.y + c.h} V${r.y}" class="bv-dl dash"/>${lbl(cx, (c.y + c.h + r.y) / 2, m(r.y - c.y - c.h) + ' м')}`;
+    }
+    o += '</g>';
+    if (st.edit) {
+      const xs = [r.x, r.x + r.w / 2, r.x + r.w], ys = [r.y, r.y + r.h / 2, r.y + r.h], D = { nw: [0, 0], n: [1, 0], ne: [2, 0], e: [2, 1], se: [2, 2], s: [1, 2], sw: [0, 2], w: [0, 1] };
+      o += Object.keys(D).map(d => `<circle class="bv-h bv-h-${d}" data-h="${d}" cx="${xs[D[d][0]]}" cy="${ys[D[d][1]]}" r="4"/>`).join('');
+    }
+    return o;
+  }
+  const HDRM = 1.1, S_MIN = 100;
+  function zoneOK(z, w, h) {
+    const hh = h - HDRM - (z.people.length ? 1 : 0), es = z.equipment || [];
+    if (w < 2 || hh < 1) return false;
+    for (const e of es) { const a = e.size[0], b = e.size[1]; if (!((w >= a + 1 && hh >= b + 1) || (w >= b + 1 && hh >= a + 1))) return false; }
+    return w * h >= es.reduce((s, e) => s + e.size[0] * e.size[1], 0) * 2 + HDRM * 3;
+  }
+  function why(z, w, h) {
+    const hh = h - HDRM - (z.people.length ? 1 : 0), es = z.equipment || [], m = zoneMin(z), f = q => (Math.round(q * 10) / 10).toString().replace('.', ',');
+    for (const e of es) { const a = e.size[0], b = e.size[1]; if (!((w >= a + 1 && hh >= b + 1) || (w >= b + 1 && hh >= a + 1))) return `«${e.name}» ${f(a)}×${f(b)} м с проходами по 0,5 м не помещается · минимум ${f(m.w)} × ${f(m.h)} м`; }
+    if (w < m.w || h < m.h) return `меньше минимума ${f(m.w)} × ${f(m.h)} м (заголовок, проходы${z.people.length ? ', люди' : ''})`;
+    return `площадь меньше минимума ${f(m.a)} м² (2× оборудование + заголовок) · сейчас ${f(w * h)} м²`;
+  }
+  function zoneMin(z) {
+    const es = z.equipment || [], side = es.reduce((m, e) => Math.max(m, Math.min(e.size[0], e.size[1])), 0.5);
+    return { w: Math.max(2, side + 1), h: side + 1 + HDRM + (z.people.length ? 1 : 0), a: es.reduce((s, e) => s + e.size[0] * e.size[1], 0) * 2 + HDRM * 3 };
+  }
+  (window.GLP = window.GLP || {}).zoneOK = zoneOK; window.GLP.zoneMin = zoneMin; window.GLP.zoneWhy = why;
+  const overlaps = B => { const z = B.zones, bad = new Set(), e = 0.5; for (let a = 0; a < z.length; a++) for (let b = a + 1; b < z.length; b++) { const p = z[a], q = z[b]; if (p.x + p.w - e > q.x && q.x + q.w - e > p.x && p.y + p.h - e > q.y && q.y + q.h - e > p.y) { bad.add(p.id); bad.add(q.id); } } return bad; };
+
+  /* правая панель, если её нет в разметке слайда */
+  function autoPanel(svg, B) {
+    const pan = svg.closest('.slide').querySelector('.side-panel'); if (!pan || pan.children.length) return;
+    let h = '', ne = 0, np = 0;
+    B.zones.forEach(z => { if (z.equipment.length) { ne += z.equipment.length; h += `<div class="sp-group"><div class="sp-group-title">${esc(z.name)}</div>${z.equipment.map(e => `<div class="sp-item dot-${CLS[z.class] || 'd'}"><span class="dot"></span><div><span class="name">${esc(e.orig || e.name)}</span><div class="meta">${esc(e.full || e.sub)}</div></div></div>`).join('')}</div>`; } });
+    let ph = ''; B.zones.forEach(z => z.people.forEach(p => { np++; ph += `<div class="sp-item"><span class="dot" style="background:var(--accent);"></span><div><span class="name">${esc(p.key || p.name)}</span><div class="meta">${esc(z.name)}${p.salary ? ' · ' + esc(p.salary) : ''}</div></div></div>`; }));
+    pan.innerHTML = (ne ? `<h3>${IC_TOOL}Оборудование · ${ne} ед.</h3>${h}` : '') + `<h3 style="margin-top:${ne ? 20 : 0}px;">${IC_USERS}Люди · ${np} чел</h3>${ph}`;
+  }
+  /* связка схема ⇄ список справа (делегирование: схема перерисовывается) */
+  function link(svg, B) {
+    const slide = svg.closest('.slide'), items = [...slide.querySelectorAll('.side-panel .sp-item')];
+    const byName = {}; B.zones.forEach(z => z.equipment.forEach(e => { byName[(e.orig || e.name).trim()] = e; }));
+    const emap = {}, pmap = {}; let matched = 0, pm = 0, ptot = 0, total = 0;
+    B.zones.forEach(z => { total += z.equipment.length; ptot += z.people.length; });
+    items.forEach(it => {
+      const nm = it.querySelector('.name'); if (!nm) return; const k = nm.textContent.trim(), e = byName[k];
+      if (e) { matched++; it.dataset.eq = e.id; emap[e.id] = it; nm.insertAdjacentHTML('afterbegin', `<span class="bv-pn-n">${NUM[e.id]}</span>`); }
+      else if (B.zones.some(z => z.people.some(p => (p.key || p.name) === k))) { it.dataset.person = k; pmap[k] = it; pm += B.zones.reduce((s, z) => s + z.people.filter(p => (p.key || p.name) === k).length, 0); }
+    });
+    const hl = (kind, id, on) => { svg.querySelectorAll(`[data-${kind}="${CSS.escape(id)}"]`).forEach(g => g.classList.toggle('bv-hl', on)); const m = (kind === 'eq' ? emap : pmap)[id]; if (m) m.classList.toggle('bv-hl', on); };
+    const over = (e, on) => { const t = e.target.closest ? e.target.closest('[data-eq],[data-person]') : null; if (t) hl(t.dataset.eq ? 'eq' : 'person', t.dataset.eq || t.dataset.person, on); };
+    svg.addEventListener('mouseover', e => over(e, true)); svg.addEventListener('mouseout', e => over(e, false));
+    items.forEach(it => { const kind = it.dataset.eq ? 'eq' : it.dataset.person ? 'person' : null; if (!kind) return; const id = it.dataset.eq || it.dataset.person; it.addEventListener('mouseenter', () => hl(kind, id, true)); it.addEventListener('mouseleave', () => hl(kind, id, false)); });
+    const tb = slide.querySelector('.canvas-toolbar');
+    if (tb) tb.insertAdjacentHTML('beforeend', `<span>Люди · <b>${ptot}</b>${pm !== ptot ? ` · в списке <b>${pm}</b>` : ''}</span><span>Оборудование · <b>${total}</b>${matched !== total ? ` · в списке <b>${matched}</b>` : ''}</span>`);
+  }
+
+  /* редактор блока: перетаскивание, 8 ручек, размеры в метрах, коридор */
+  function editor(svg, B) {
+    const id = svg.dataset.block, KEY = 'glp1-block-' + id, S = B.scale, MINP = 2 * S; let STEP = (window.GLP.step || 0.5) * S;
+    const base = JSON.parse(JSON.stringify({ w: B.w, h: B.h, z: B.zones.map(z => [z.id, z.x, z.y, z.w, z.h]), c: B.corridor ? [B.corridor.x, B.corridor.y, B.corridor.w, B.corridor.h] : null }));
+    const snapshot = () => ({ w: B.w, h: B.h, z: B.zones.map(z => [z.id, z.x, z.y, z.w, z.h]), c: B.corridor ? [B.corridor.x, B.corridor.y, B.corridor.w, B.corridor.h] : null });
+    const apply = s => { B.w = s.w; B.h = s.h; s.z.forEach(a => { const z = B.zones.find(q => q.id === a[0]); if (z) { z.x = a[1]; z.y = a[2]; z.w = a[3]; z.h = a[4]; } }); if (s.c && B.corridor) { [B.corridor.x, B.corridor.y, B.corridor.w, B.corridor.h] = s.c; } };
+    const st = { edit: false, sel: null, hist: [], hi: -1, saved: null, drag: null };
+    try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.z && s.z.length === base.z.length) apply(s); } catch (e) {}
+    st.hist = [snapshot()]; st.hi = 0;
+    const host = svg.parentNode;
+    const bar = document.createElement('div'); bar.className = 'plan-toolbar bv-bar';
+    const secs = document.createElement('div'); secs.className = 'plan-stats bv-secs';
+    host.insertBefore(bar, svg); host.insertBefore(secs, svg);
+    const snapG = v => 30 + Math.round((v - 30) / STEP) * STEP;
+    const save = () => { st.saved = new Date(); try { localStorage.setItem(KEY, JSON.stringify(snapshot())); } catch (e) {} };
+    const commit = () => { st.hist = st.hist.slice(0, st.hi + 1); st.hist.push(snapshot()); st.hi = st.hist.length - 1; save(); };
+    const go = d => { const i = st.hi + d; if (i < 0 || i >= st.hist.length) return; st.hi = i; apply(JSON.parse(JSON.stringify(st.hist[i]))); save(); draw(); };
+    function select(sid) { st.sel = sid; draw(); }
+    function drawBar() {
+      const r = st.sel && rectOf(B, st.sel), mm = v => Math.round(v / S * 100) / 100;
+      bar.innerHTML = `<button class="pe-btn ${st.edit ? 'on' : ''}" data-a="edit">${st.edit ? 'Режим правки' : 'Править раскладку'}</button>`
+        + (st.edit ? `<span class="pe-sep"></span><label class="pe-f">Сетка<select data-a="step">${[0.25, 0.5, 1].map(q => `<option value="${q}" ${q === STEP / S ? 'selected' : ''}>${q} м</option>`).join('')}</select></label><span class="pe-f">Модуль <input type="number" step="0.5" min="10" data-a="mw" value="${mm(B.w - 60)}"> × <input type="number" step="0.5" min="6" data-a="mh" value="${mm(B.h - 60)}"> м</span><button class="pe-btn" data-a="pack" title="Сдвинуть секции вплотную к левому верхнему углу и сжать модуль">Уплотнить</button><button class="pe-btn" data-a="fit" title="Сжать модуль до габарита секций">Ужать модуль</button>`
+        + (r ? `<span class="pe-sep"></span><span class="pe-f">${esc(r.name)} <input type="number" step="0.5" min="2" data-a="sw" value="${mm(r.w)}"> × <input type="number" step="0.5" min="2" data-a="sh" value="${mm(r.h)}"> м</span>` : '<span class="pe-hint">выберите секцию на схеме</span>')
+        + `<span class="pe-sep"></span><button class="pe-btn" data-a="undo" ${st.hi > 0 ? '' : 'disabled'}>↶</button><button class="pe-btn" data-a="redo" ${st.hi < st.hist.length - 1 ? '' : 'disabled'}>↷</button><button class="pe-btn" data-a="reset">Сбросить</button>` : '<span class="pe-hint">Двигайте секции и меняйте размеры, площади пересчитываются</span>')
+        + (st.hint ? `<span class="pe-hint pe-warn">${esc(st.hint)}</span>` : '')
+        + (st.saved ? `<span class="pe-saved">СОХРАНЕНО ${String(st.saved.getHours()).padStart(2, '0')}:${String(st.saved.getMinutes()).padStart(2, '0')}</span>` : '');
+    }
+    function drawSecs() {
+      const tot = B.zones.reduce((s, z) => s + z.w * z.h / (S * S), 0), bad = overlaps(B);
+      secs.innerHTML = `<div class="ps-grid bv-g"><div class="ps-cell"><div class="ps-l">Модуль</div><div class="ps-v">${f1((B.w - 60) * (B.h - 60) / (S * S))} м²</div><div class="ps-s">${f1((B.w - 60) / S)} × ${f1((B.h - 60) / S)} м</div></div><div class="ps-cell"><div class="ps-l">Секции Σ</div><div class="ps-v">${f1(tot)} м²</div><div class="ps-s">${B.zones.length} секций · ${Math.round(tot / ((B.w - 60) * (B.h - 60) / (S * S)) * 100)}% модуля</div></div></div>`
+        + `<div class="ps-list">${B.zones.map(z => `<button class="ps-row bv-sec ${st.sel === z.id ? 'on' : ''}" data-zone="${z.id}"><span>${esc(z.name)}</span><b>${f1(z.w / S)}×${f1(z.h / S)}</b><i>${f1(z.w * z.h / (S * S))} м²</i></button>`).join('')}</div>`
+        + (bad.size ? `<div class="ps-warn">Секции пересекаются: ${[...bad].map(i => esc(rectOf(B, i).name)).join(', ')}</div>` : '');
+      const sl = svg.closest('.slide'), tb = sl.querySelector('.canvas-toolbar');
+      if (tb) [...tb.querySelectorAll('span')].forEach(sp => { if (/^Площадь/.test(sp.textContent.trim())) sp.innerHTML = `Площадь · <b>${f1(tot)} м²</b>`; });
+    }
+    function draw() { render(svg, B, st); drawBar(); drawSecs(); svg.classList.toggle('bv-edit', st.edit); window.dispatchEvent(new Event('glp:blocks')); }
+    (window.GLP.api = window.GLP.api || {})[id] = { pack() { return fitPack(true); }, setModule(wm, hm) { const mr = Math.max(...B.zones.map(z => z.x + z.w)), mb = Math.max(...B.zones.map(z => z.y + z.h), B.corridor ? B.corridor.y + B.corridor.h : 0); B.w = Math.max(Math.round(wm * S) + 60, mr + 30); B.h = Math.max(Math.round(hm * S) + 60, mb + 30); commit(); draw(); } };
+    const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+    svg.addEventListener('pointerdown', e => {
+      if (!st.edit) return; const h = e.target.closest('[data-h]'), g = e.target.closest('[data-zid]');
+      if (!h && !g) { select(null); return; }
+      const sid = h ? st.sel : g.dataset.zid; if (!h && st.sel !== sid) { st.sel = sid; draw(); }
+      const r = rectOf(B, sid); st.drag = { id: sid, mode: h ? h.dataset.h : 'move', p0: pt(e), r0: { x: r.x, y: r.y, w: r.w, h: r.h }, moved: false };
+      try { svg.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault();
+    });
+    svg.addEventListener('pointermove', e => {
+      const d = st.drag; if (!d) return; const p = pt(e), dx = p.x - d.p0.x, dy = p.y - d.p0.y, r = rectOf(B, d.id), o = d.r0, fx = 30, fy = 30, fw = B.w - 30, fh = B.h - 30;
+      let L = o.x, T = o.y, R = o.x + o.w, Bt = o.y + o.h;
+      if (d.mode === 'move') { const nx = Math.max(snapG(o.x + dx), fx), ny = Math.max(snapG(o.y + dy), fy); L = nx; T = ny; R = nx + o.w; Bt = ny + o.h; }
+      else { if (d.mode.includes('w')) L = Math.min(snapG(o.x + dx), R - MINP); if (d.mode.includes('e')) R = Math.max(snapG(o.x + o.w + dx), L + MINP); if (d.mode.includes('n')) T = Math.min(snapG(o.y + dy), Bt - MINP); if (d.mode.includes('s')) Bt = Math.max(snapG(o.y + o.h + dy), T + MINP); L = Math.max(L, fx); T = Math.max(T, fy); if (!zoneOK(r, (R - L) / S, (Bt - T) / S)) { const hn = window.GLP.zoneWhy(r, (R - L) / S, (Bt - T) / S); if (st.hint !== hn) { st.hint = hn; drawBar(); } return; } }
+      if (st.hint) { st.hint = null; drawBar(); }
+      if (R + 30 > B.w) B.w = R + 30; if (Bt + 30 > B.h) B.h = Bt + 30;
+      if (L !== r.x || T !== r.y || R - L !== r.w || Bt - T !== r.h) { r.x = L; r.y = T; r.w = R - L; r.h = Bt - T; d.moved = true; draw(); }
+    });
+    const end = () => { const d = st.drag; st.drag = null; if (d && d.moved) { commit(); draw(); } };
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+    function fitPack(pk) {
+        if (pk && overlaps(B).size) { st.hint = 'сначала уберите наложение секций, затем «Уплотнить»'; draw(); return false; }
+        if (pk) { const G = Math.round(0.4 * S), M = 40, fixed = B.corridor ? [B.corridor] : [], placed = fixed.slice(), ov = (a1, a2, b1, b2) => a1 < b2 && b1 < a2;
+          [...B.zones].sort((a, b) => a.x - b.x || a.y - b.y).forEach(z => { let nx = M; placed.forEach(p => { if (ov(z.y, z.y + z.h, p.y, p.y + p.h) && p.x + p.w <= z.x + 1) nx = Math.max(nx, p.x + p.w + G); }); z.x = Math.min(z.x, nx); placed.push(z); });
+          const pl2 = fixed.slice(); [...B.zones].sort((a, b) => a.y - b.y || a.x - b.x).forEach(z => { let ny = M; pl2.forEach(p => { if (ov(z.x, z.x + z.w, p.x, p.x + p.w) && p.y + p.h <= z.y + 1) ny = Math.max(ny, p.y + p.h + G); }); z.y = Math.min(z.y, ny); pl2.push(z); }); }
+        B.w = Math.max(...B.zones.map(z => z.x + z.w)) + 40; B.h = Math.max(...B.zones.map(z => z.y + z.h), B.corridor ? B.corridor.y + B.corridor.h : 0) + 40; commit(); draw();
+      return true; }
+    bar.addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (!a) return; const k = a.dataset.a;
+      if (k === 'edit') { st.edit = !st.edit; if (!st.edit) st.sel = null; draw(); }
+      else if (k === 'fit' || k === 'pack') fitPack(k === 'pack');
+      else if (k === 'undo') go(-1); else if (k === 'redo') go(1);
+      else if (k === 'reset') { apply(JSON.parse(JSON.stringify(base))); st.sel = null; commit(); draw(); } });
+    bar.addEventListener('change', e => { const a = e.target.dataset.a, v = parseFloat(e.target.value); if (!(v > 0)) return;
+      if (a === 'step') { STEP = v * S; window.GLP.step = v; try { localStorage.setItem('glp1-step', v); } catch (x) {} drawBar(); return; }
+      const mr = Math.max(...B.zones.map(z => z.x + z.w)) + 30, mb = Math.max(...B.zones.map(z => z.y + z.h), B.corridor ? B.corridor.y + B.corridor.h : 0) + 30;
+      if (a === 'mw') B.w = Math.max(Math.round(v * S) + 60, mr); else if (a === 'mh') B.h = Math.max(Math.round(v * S) + 60, mb);
+      else if (a === 'sw' || a === 'sh') { const r = rectOf(B, st.sel); if (!r) return; const nw = a === 'sw' ? Math.round(v * S) : r.w, nh = a === 'sh' ? Math.round(v * S) : r.h; if (!zoneOK(r, nw / S, nh / S)) { st.hint = window.GLP.zoneWhy(r, nw / S, nh / S); draw(); return; } st.hint = null; if (r.x + nw + 30 > B.w) B.w = r.x + nw + 30; if (r.y + nh + 30 > B.h) B.h = r.y + nh + 30; r.w = nw; r.h = nh; }
+      commit(); draw(); });
+    secs.addEventListener('click', e => { const b = e.target.closest('.bv-sec'); if (b) { st.sel = b.dataset.zone; draw(); } });
+    secs.addEventListener('mouseover', e => { const b = e.target.closest('.bv-sec'); if (b) svg.querySelectorAll(`.bv-zone[data-zid="${b.dataset.zone}"]`).forEach(n => n.classList.add('bv-zhl')); });
+    secs.addEventListener('mouseout', e => { const b = e.target.closest('.bv-sec'); if (b) svg.querySelectorAll('.bv-zhl').forEach(n => n.classList.remove('bv-zhl')); });
+    draw();
+  }
+  function derive(B) {
+    const map = { null: 's1', D: 's2', C: 's3', B: 's4', A: 's5' }, Z = {}; B.zones.forEach(z => { Z[z.id] = z; z.people = []; });
+    ['fill', 'synth', 'lab', 'office', 'tech'].forEach(b => DATA[b].zones.forEach(z => z.people.forEach(p => { const t = Z[map[z.class || null]]; if (t) t.people.push({ name: p.name, salary: p.salary, zone: DATA[b].title + ' · ' + z.name }); })));
+  }
+  document.querySelectorAll('svg[data-block]').forEach(s => { const B = DATA[s.dataset.block]; if (B.derive) derive(B); if (B.schematic) { render(s, B, null); return; } let c = 0; B.zones.forEach(z => z.equipment.forEach(e => { NUM[e.id] = ++c; })); autoPanel(s, B); link(s, B); editor(s, B); });
+})();
+</script>
+<script>
+/* Вкладка «Оборудование»: каждая секция нарисована в масштабе с оборудованием внутри,
+   рядом — размеры секции, минимум и запас; сверху по блоку — размер модуля («комнаты») и запас. */
+(function () {
+  const root = document.getElementById('eq-view'); if (!root) return;
+  const f = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const ORDER = ['synth', 'fill', 'lab', 'office', 'tech'], K = 26; // px на метр
+  function pack(z, w) { // раскладка оборудования рядами внутри секции
+    const es = (z.equipment || []).slice().sort((a, b) => b.size[1] - a.size[1]); let x = 0.5, y = 1.3, rowH = 0; const out = [];
+    es.forEach(e => { if (x + e.size[0] + 0.5 > w && x > 0.5) { x = 0.5; y += rowH + 0.5; rowH = 0; } out.push({ e, x, y }); x += e.size[0] + 0.5; rowH = Math.max(rowH, e.size[1]); });
+    return { out, need: y + rowH + 0.5 };
+  }
+  function secSVG(z, w, h) {
+    const p = pack(z, w), cl = z.class ? z.class.toLowerCase() : null;
+    let s = `<svg viewBox="0 0 ${w * K} ${h * K}" width="${w * K}" height="${h * K}"><rect width="${w * K}" height="${h * K}" rx="6" fill="${cl ? `var(--cls-${cl}-bg)` : '#fff'}" stroke="${cl ? `var(--cls-${cl}-stroke)` : 'var(--ds-ink-4)'}"/>`
+      + `<text x="8" y="16" class="eq-t">${esc(z.name)}</text>`;
+    p.out.forEach(({ e, x, y }) => { s += `<rect x="${x * K}" y="${y * K}" width="${e.size[0] * K}" height="${e.size[1] * K}" rx="3" fill="#fff" stroke="var(--ds-accent)" stroke-width="1.2"/><text x="${(x + e.size[0] / 2) * K}" y="${(y + e.size[1] / 2) * K + 3}" text-anchor="middle" class="eq-e">${f(e.size[0])}×${f(e.size[1])}</text>`; });
+    return s + '</svg>';
+  }
+  function draw() {
+    const G = window.GLP; if (!G || !G.blocks) return; let tot = 0, totA = 0, h = '';
+    ORDER.forEach(b => { const B = G.blocks[b]; if (!B) return; const S = B.scale, mw = (B.w - 60) / S, mh = (B.h - 60) / S, ma = mw * mh;
+      const secA = B.zones.reduce((s, z) => s + z.w * z.h / (S * S), 0), eqA = B.zones.reduce((s, z) => s + (z.equipment || []).reduce((q, e) => q + e.size[0] * e.size[1], 0), 0);
+      const minA = B.zones.reduce((s, z) => s + G.zoneMin(z).a, 0);
+      let cards = '';
+      B.zones.forEach(z => { const w = z.w / S, hh = z.h / S, a = w * hh, m = G.zoneMin(z), ok = G.zoneOK(z, w, hh), es = z.equipment || [], fa = es.reduce((s, e) => s + e.size[0] * e.size[1], 0); tot += es.length; totA += fa;
+        const rows = es.map(e => `<tr><td>${esc(e.name)}<span class="eq-sub">${esc(e.sub || '')}</span></td><td>${f(e.size[0])} × ${f(e.size[1])} м</td><td>${f(e.size[0] * e.size[1])} м²</td></tr>`).join('') || '<tr><td colspan="3" class="eq-sub">нет оборудования</td></tr>';
+        cards += `<div class="eq-card"><div class="eq-draw">${secSVG(z, w, hh)}</div><div class="eq-info"><div class="eq-h"><b>${esc(z.name)}</b>${z.class ? ` <span class="eq-c">${z.class}</span>` : ''}</div>`
+          + `<div class="eq-kv"><span>Секция сейчас</span><b>${f(w)} × ${f(hh)} м · ${f(a)} м²</b><span>Минимум секции</span><b>${f(m.w)} × ${f(m.h)} м · ${f(m.a)} м²</b><span>Оборудование</span><b>${f(fa)} м² · ${Math.round(fa / a * 100)}% секции</b><span>Запас до минимума</span><b class="${ok ? 'eq-ok' : 'eq-bad'}">${ok ? f(Math.max(0, a - m.a)) + ' м² · ' + Math.max(0, Math.round((1 - m.a / a) * 100)) + '%' : 'ниже минимума'}</b></div>`
+          + `<table>${rows}</table></div></div>`; });
+      h += `<div class="eq-block"><div class="eq-bh"><h4>${esc(B.title)}</h4><div class="eq-mod">Модуль (комната) <b>${f(mw)} × ${f(mh)} м · ${f(ma)} м²</b> · секции Σ <b>${f(secA)} м²</b> · минимум секций Σ <b>${f(minA)} м²</b> · свободно в модуле <b>${f(ma - secA)} м² (${Math.round((1 - secA / ma) * 100)}%)</b></div></div><div class="eq-cards">${cards}</div></div>`; });
+    root.innerHTML = `<div class="eq-sum">Единиц оборудования: <b>${tot}</b> · площадь под оборудованием: <b>${f(totA)} м²</b>. Минимум секции: габарит оборудования + проход 0,5 м с каждой стороны, площадь ≥ 2× оборудования + заголовок, +1 м если в секции работают люди. Габариты оборудования — <b>ориентировочные</b>, замените по паспортам: расчёт запасов обновится.</div>` + h;
+  }
+  const safe = () => { try { draw(); } catch (err) { root.innerHTML = '<div class="eq-sum">Не удалось построить список оборудования: ' + esc(err.message) + '. Нажмите «Сбросить» на вкладках блоков или очистите сохранённые правки браузера для этой страницы.</div>'; } };
+  safe(); window.addEventListener('glp:blocks', safe);
+})();
+</script>
+<script>
+/* Инженерный слой: план коробки с трассами + матрица «система × потребитель».
+   Геометрия берётся из живого layout (GLP.getLayout), поэтому правки коробки видны здесь сразу. */
+(function () {
+  const svg = document.getElementById('eng-plan'), mx = document.getElementById('eng-matrix');
+  if (!svg || !mx) return;
+  const S = 30, P = 24, NS = 'http://www.w3.org/2000/svg';
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const UT = [
+    { id: 'hvac', n: 'HVAC приток · HEPA', c: 'var(--hvac-supply)', src: 'приточные установки F9 + H13/H14' },
+    { id: 'exh', n: 'HVAC вытяжка', c: 'var(--hvac-return)', src: 'вытяжка + скрубберы', dash: 1 },
+    { id: 'wfi', n: 'WFI', c: 'var(--wfi)', src: 'установка WFI 250–300 л/ч' },
+    { id: 'steam', n: 'Чистый пар', c: 'var(--steam)', src: 'парогенератор' },
+    { id: 'n2', n: 'Азот N₂', c: '#8B5A3C', src: 'газификатор' },
+    { id: 'pwr', n: 'Электричество + УПС', c: 'var(--ds-accent)', src: 'ЩЩ + УПС 2 ч' }
+  ];
+  const SEW = { n: 'Канализация', c: 'var(--ds-ink-3)', src: 'вывод · нейтрализация стоков' };
+  const COLS = [
+    { k: 'synth', n: 'Синтез АФС', v: { hvac: 'H14 · A/B', exh: 'локальная ДМФА/TFA + скруббер', wfi: 'синтез, ВЭЖХ', steam: 'SIP реактора', n2: 'Sonata+', pwr: 'критичное', sew: 'технолог. стоки' } },
+    { k: 'fill', n: 'Розлив + упаковка', v: { hvac: 'H14 · A/B, H13 · C', exh: 'общая', wfi: 'компаундер, мойка', steam: 'автоклав, туннель', n2: 'компаундер', pwr: 'RABS, HVAC', sew: 'технолог. стоки' } },
+    { k: 'lab', n: 'Лаборатория', v: { hvac: 'H13 · лаб. D', exh: 'вытяжные шкафы', wfi: 'пробоподготовка', steam: 'автоклав', pwr: 'холод-камеры', sew: 'технолог. стоки' } },
+    { k: 'office', n: 'Офис', v: { hvac: 'D · общий', exh: 'общая', pwr: 'общее', sew: 'бытовая' } },
+    { k: 'lvzh', n: 'Склады', v: { hvac: 'D · общий', exh: 'общая', pwr: 'общее' } },
+    { k: 'wc', n: 'Санузлы', v: { exh: 'общая', pwr: 'общее', sew: 'бытовая' } }
+  ];
+  const North = { synth: 1, fill: 1, lvzh: 1 };
+  const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a || {}) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  function draw() {
+    const L = window.GLP && GLP.getLayout && GLP.getLayout(); if (!L) return;
+    const it = id => L.items.find(i => i.id === id), W = L.plant.w_m * S, H = L.plant.h_m * S;
+    svg.setAttribute('viewBox', `0 0 ${W + 2 * P} ${H + 2 * P}`); svg.innerHTML = '';
+    el('defs', {}, svg).innerHTML = UT.map(u => `<marker id="ep-${u.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${u.c}"/></marker>`).join('');
+    const g = el('g', { transform: `translate(${P},${P})` }, svg);
+    el('rect', { width: W, height: H, rx: 10, fill: '#fff', stroke: 'var(--ds-border-strong)', 'stroke-width': 1.5 }, g);
+    const R = i => ({ x: i.x * S, y: i.y * S, w: i.w * S, h: i.h * S });
+    L.items.forEach(i => {
+      const r = R(i), isG = !!i.block, isT = i.id === 'tech', cor = i.id === 'corridor-main';
+      el('rect', { x: r.x, y: r.y, width: r.w, height: r.h, rx: 8, fill: cor ? 'var(--ds-bg-elevated)' : isT ? 'var(--ds-accent-soft)' : isG ? '#FAFAFC' : '#fff', stroke: isT ? 'var(--ds-accent)' : 'var(--ds-border-strong)', 'stroke-width': isT ? 1.4 : 1, 'stroke-dasharray': cor ? '4 3' : '' }, g);
+      const t = el('text', { x: r.x + 12, y: r.y + (cor ? r.h / 2 + 5 : 26), style: `font:600 ${r.w < 150 ? 14 : 17}px var(--ds-font-ui)`, fill: 'var(--ds-ink-1)' }, g); t.textContent = cor ? 'Главный коридор · инженерные трассы' : i.name;
+      if (r.w < 150 || cor) return;
+    });
+    // перечни на потребителях
+    COLS.forEach(c => { const i = it(c.k); if (!i) return; const r = R(i), us = UT.filter(u => c.v[u.id]); const big = r.w >= 200 && r.h >= 180;
+      us.forEach((u, k) => {
+        if (big) { el('circle', { cx: r.x + 20, cy: r.y + 60 + k * 22, r: 5, fill: u.c }, g); const t = el('text', { x: r.x + 30, y: r.y + 65 + k * 22, style: 'font:400 14px var(--ds-font-content)', fill: 'var(--ds-ink-2)' }, g); t.textContent = u.n.split(' · ')[0] + ' · ' + c.v[u.id]; }
+        else el('circle', { cx: r.x + 16 + k * 14, cy: r.y + r.h - 14, r: 4.5, fill: u.c }, g); });
+    });
+    const T = it('tech'); if (T) { const r = R(T); UT.forEach((u, k) => { el('circle', { cx: r.x + 20, cy: r.y + 60 + k * 22, r: 5, fill: u.c }, g); const t = el('text', { x: r.x + 30, y: r.y + 65 + k * 22, style: 'font:400 14px var(--ds-font-content)', fill: 'var(--ds-ink-2)' }, g); t.textContent = u.n.split(' · ')[0] + ' · ' + u.src; }); }
+    // шины в коридоре
+    const C = it('corridor-main'), T2 = it('tech'); if (!C || !T2) return;
+    const cr = R(C), tr = R(T2), n = UT.length, gap = Math.min(7, (cr.h - 10) / (n - 1)), y0 = cr.y + cr.h / 2 - gap * (n - 1) / 2;
+    UT.forEach((u, k) => {
+      const by = y0 + k * gap, stroke = { stroke: u.c, 'stroke-width': 2.2, fill: 'none', 'stroke-dasharray': u.dash ? '5 3' : '' };
+      const sx = tr.x + tr.w * 0.5 + (k - n / 2) * 16, xs = [sx], drops = [];
+      COLS.forEach(c => { if (!c.v[u.id]) return; const i = it(c.k); if (!i) return; const r = R(i), x = r.x + r.w / 2 + (k - n / 2) * 16; xs.push(x); drops.push([x, North[c.k] ? r.y + r.h : r.y, North[c.k]]); });
+      const x0 = Math.min(...xs), x1 = Math.max(...xs);
+      el('path', { ...stroke, d: `M${sx} ${tr.y}V${by}` }, g);
+      el('path', { ...stroke, d: `M${x0} ${by}H${x1}` }, g);
+      drops.forEach(([x, y]) => el('path', { ...stroke, d: `M${x} ${by}V${y}`, 'marker-end': `url(#ep-${u.id})` }, g));
+      el('circle', { cx: sx, cy: by, r: 2.6, fill: u.c }, g);
+    });
+  }
+  function matrix() {
+    const rows = UT.concat([SEW]).map(u => ({ u, vals: COLS.map(c => c.v[u.id] || '—') }));
+    mx.innerHTML = '<table><thead><tr><th>Система</th><th>Источник</th>' + COLS.map(c => `<th>${esc(c.n)}</th>`).join('') + '</tr></thead><tbody>'
+      + rows.map(r => `<tr><td><span class="eng-dot" style="background:${r.u.c}"></span><b>${esc(r.u.n)}</b></td><td class="eng-src">${esc('Техзона · ' + r.u.src)}</td>` + r.vals.map(v => `<td class="${v === '—' ? 'eng-no' : 'eng-yes'}">${esc(v)}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+  }
+  const lg = document.getElementById('eng-legend'); if (lg) lg.innerHTML = UT.map(u => `<span class="eng-lg"><i style="background:${u.c}"></i>${esc(u.n)}</span>`).join('');
+  matrix(); draw();
+  window.addEventListener('glp:layout', draw); window.addEventListener('glp:blocks', draw);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<!-- общие defs: маркер потока, тень, градиент жидкости (подключаются в спрайт) -->
+<marker id="ms-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--flow-material)"/></marker>
+<filter id="ms-soft-shadow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="2" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".08"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="ms-liquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4E8F2" stop-opacity=".9"/><stop offset="1" stop-color="#9EC9DE" stop-opacity=".85"/></linearGradient>

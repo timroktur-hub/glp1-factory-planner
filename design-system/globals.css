@@ -1,0 +1,1008 @@
+/* ── DS tokens (globals.css) ── */
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  DESIGN SYSTEM · GLOBALS
+ *  Единая точка правды для всех CSS переменных дизайн-системы.
+ *  Компоненты читают отсюда через var(--ds-*).
+ *
+ *  Синхронизировано с:
+ *    src/design-system/tokens/*.ts (TypeScript-значения)
+ *    docs/PROTOTYPES/proto_7_v2_master_ds.html (визуальный референс)
+ *
+ *  При любом изменении значений — обновлять и TypeScript токен, и здесь.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ══════ FONTS ══════ */
+  --ds-font-content: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-ui:      'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-label:   'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+  --ds-font-numeric: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+
+  /* ══════ FONT WEIGHTS — единый источник для всех CellValue* и Frame-компонентов ══════ */
+  --ds-fw-regular:  400;
+  --ds-fw-medium:   500;
+  --ds-fw-semibold: 600;
+  --ds-fw-bold:     700;
+
+  /* ══════ WORKSPACE SIZE (глобальный множитель) ══════ */
+  --ds-ws-scale: 1.0;
+
+  /* ══════ TYPOGRAPHY · BASE (контент) ══════ */
+  --ds-fs-caption:       calc(10.5px * var(--ds-ws-scale));
+  --ds-fs-label:         calc(11px   * var(--ds-ws-scale));
+  --ds-fs-body-sm:       calc(12px   * var(--ds-ws-scale));
+  --ds-fs-body:          calc(13px   * var(--ds-ws-scale));
+  --ds-fs-body-lg:       calc(14px   * var(--ds-ws-scale));
+  --ds-fs-h4:            calc(16px   * var(--ds-ws-scale));
+  --ds-fs-h3:            calc(18px   * var(--ds-ws-scale));
+  --ds-fs-h2:            calc(22px   * var(--ds-ws-scale));
+  --ds-fs-h1:            calc(28px   * var(--ds-ws-scale));
+
+  /* ══════ TYPOGRAPHY · CHROME (UI обвязка) ══════ */
+  --ds-fs-chrome-caption:  calc(9px  * var(--ds-ws-scale));
+  --ds-fs-chrome-label:    calc(10px * var(--ds-ws-scale));
+  --ds-fs-chrome-body-sm:  calc(11px * var(--ds-ws-scale));
+  --ds-fs-chrome-body:     calc(12px * var(--ds-ws-scale));
+  --ds-fs-chrome-body-lg:  calc(13px * var(--ds-ws-scale));
+  --ds-fs-chrome-h4:       calc(14px * var(--ds-ws-scale));
+
+  /* ══════ SPACING (структурные константы, БЕЗ ws-scale) ══════ */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-7: 32px;
+  --ds-space-8: 40px;
+  --ds-space-9: 48px;
+
+  /* ══════ RADII ══════ */
+  --ds-r-tiny:   4px;
+  --ds-r-chip:   5px;
+  --ds-r-small:  6px;
+  --ds-r-medium: 8px;
+  --ds-r-card:   10px;
+  --ds-r-panel:  14px;
+  --ds-r-modal:  18px;
+  --ds-modal-z-index: 1050;        /* ниже popover (1100), выше обычного контента */
+  --ds-r-pill:   999px;
+
+  /* ══════ MOTION ══════ */
+  --ds-motion-instant: 100ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ds-motion-fast:    160ms cubic-bezier(0, 0, 0.2, 1);
+  --ds-motion-base:    240ms cubic-bezier(0, 0, 0.2, 1);
+  --ds-motion-slow:    360ms cubic-bezier(0, 0, 0.2, 1);
+  --ds-motion-spring:  400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ══════ BLURS ══════ */
+  --ds-blur-1: 4px;
+  --ds-blur-2: 10px;
+  --ds-blur-3: 20px;
+
+  /* ══════ ACCENT (одинаковый на всех темах — signature бренда) ══════ */
+  --ds-accent:    #F85D37;
+  --ds-accent-2:  #F28705;
+  --ds-accent-hi: rgba(248, 93, 55, 0.35);
+  --ds-accent-lo: rgba(248, 93, 55, 0.08);
+
+  /* ══════ LAYOUT · SHELL ══════ */
+  --ds-shell-sidebar-width-expanded:  220px;
+  --ds-shell-sidebar-width-collapsed: 64px;
+  --ds-shell-right-panel-width:       360px;
+  --ds-shell-top-bar-height:          56px;
+  --ds-shell-breakpoint-desktop:      1280px;  /* было 1024px */
+  --ds-shell-breakpoint-compact:      768px;
+
+  /* ══════ LAYOUT · FORM ══════ */
+  --ds-form-content-max-width: 720px;
+
+  /* ══════ FAMILY COLORS ══════ */
+  /* Не темочувствительны. INSPECTOR_MASTER_SPEC · Часть 3. */
+  --fam-fieldtype: #64748B;
+  --fam-fieldtype-rgb: 100, 116, 139;
+  --fam-layout: #8B5CF6;
+  --fam-layout-rgb: 139, 92, 246;
+  --fam-visual: #4F46E5;
+  --fam-visual-rgb: 79, 70, 229;
+  --fam-data: #14B8A6;
+  --fam-data-rgb: 20, 184, 166;
+  --fam-filters: #F59E0B;
+  --fam-filters-rgb: 245, 158, 11;
+  --fam-logic: #7F77DD;
+  --fam-logic-rgb: 127, 119, 221;
+  --fam-logic-bg: rgba(127, 119, 221, 0.08);
+  --fam-logic-bg-mid: rgba(127, 119, 221, 0.14);
+  --fam-logic-bg-hi: rgba(127, 119, 221, 0.25);
+  --fam-logic-border: rgba(127, 119, 221, 0.22);
+  /* AI-акцент — тёмный вариант для текста (PR-L4g) */
+  --fam-logic-text: #534AB7;
+
+  /* AI accent aliases (используются в AiIcon, AiCorner, AiSettingsSection) */
+  --ds-ai-color:  var(--fam-logic);
+  --ds-ai-bg:     var(--fam-logic-bg);
+  --ds-ai-border: var(--fam-logic-border);
+  --ds-ai-text:   var(--fam-logic-text);
+  --fam-rule: #14B8A6;
+  --fam-rule-rgb: 20, 184, 166;
+  --fam-rule-bg: rgba(20, 184, 166, 0.08);
+  --fam-auto: #3B82F6;
+  --fam-auto-rgb: 59, 130, 246;
+  --fam-auto-bg: rgba(59, 130, 246, 0.08);
+  --fam-automation: #3B82F6;
+  --fam-automation-rgb: 59, 130, 246;
+  --fam-automation-bg: rgba(59, 130, 246, 0.08);
+  --fam-skill: #EC4899;
+  --fam-skill-rgb: 236, 72, 153;
+  --fam-skill-bg: rgba(236, 72, 153, 0.08);
+  --fam-agent: #7F77DD;
+  --fam-agent-rgb: 127, 119, 221;
+  --fam-agent-bg: rgba(127, 119, 221, 0.08);
+  --fam-mcp: #0891B2;
+  --fam-mcp-rgb: 8, 145, 178;
+  --fam-mcp-bg: rgba(8, 145, 178, 0.08);
+
+  /* Formula DSL syntax tokens — алиасы на --ds-formula-* (single source of truth) */
+  --syn-function:     var(--ds-formula-function);
+  --syn-field-ref:    var(--ds-text-primary);
+  --syn-callable-ref: var(--fam-logic);
+  --syn-keyword:      var(--ds-formula-keyword);
+  --syn-string:       var(--ds-formula-string);
+  --syn-number:       var(--ds-formula-number);
+  --syn-operator:     var(--ds-formula-operator);
+  --fam-format: #EC4899;
+  --fam-format-rgb: 236, 72, 153;
+  --fam-schema: #6E7480;
+  --fam-schema-rgb: 110, 116, 128;
+  --fam-record: #3B82F6;
+  --fam-record-rgb: 59, 130, 246;
+  --fam-record-bg: rgba(59, 130, 246, 0.08);
+  --fam-record-border: rgba(59, 130, 246, 0.35);
+  --fam-metric: #7F77DD;
+  --fam-metric-rgb: 127, 119, 221;
+  --fam-metric-bg: rgba(127, 119, 221, 0.08);
+  --fam-metric-border: rgba(127, 119, 221, 0.35);
+  --fam-embedded: #14B8A6;
+  --fam-embedded-rgb: 20, 184, 166;
+  --fam-embedded-bg: rgba(20, 184, 166, 0.08);
+  --fam-embedded-border: rgba(20, 184, 166, 0.35);
+  --fam-filter: #F59E0B;
+  --fam-filter-rgb: 245, 158, 11;
+  --fam-filter-bg: rgba(245, 158, 11, 0.08);
+  --fam-filter-border: rgba(245, 158, 11, 0.35);
+  --fam-spatial: #10B981;
+  --fam-spatial-rgb: 16, 185, 129;
+  --fam-spatial-bg: rgba(16, 185, 129, 0.08);
+  --fam-spatial-border: rgba(16, 185, 129, 0.35);
+  --fam-action: #F85D37;
+  --fam-action-rgb: 248, 93, 55;
+  --fam-action-bg: rgba(248, 93, 55, 0.08);
+  --fam-action-border: rgba(248, 93, 55, 0.35);
+  --fam-document: #92400E;
+  --fam-document-rgb: 146, 64, 14;
+  --fam-document-bg: rgba(146, 64, 14, 0.08);
+  --fam-document-border: rgba(146, 64, 14, 0.35);
+  --fam-external: #6E7480;
+  --fam-external-rgb: 110, 116, 128;
+  --fam-external-bg: rgba(110, 116, 128, 0.08);
+  --fam-external-border: rgba(110, 116, 128, 0.35);
+  --fam-layout-bg: rgba(139, 92, 246, 0.08);
+  --fam-layout-border: rgba(139, 92, 246, 0.35);
+
+  /* ══════════════════════════════════════════════════════
+     Node family colors — для FlowCanvas nodes и Palette items.
+     Единый source of truth для семантики визуального языка нод:
+     синий = trigger (событие), оранжевый = condition (ветвление),
+     фиолетовый = action (универсальное действие, R1a), фиолетовый = ai,
+     серый = control, бирюзовый = data.
+     Используется в BaseNode + AutomationsPaletteContent + ActionNode.
+     ══════════════════════════════════════════════════════ */
+  --fam-node-trigger:       #3B82F6;
+  --fam-node-trigger-bg:    rgba(59, 130, 246, 0.10);
+  --fam-node-condition:     #F59E0B;
+  --fam-node-condition-bg:  rgba(245, 158, 11, 0.10);
+  --fam-node-action:        #7F77DD;
+  --fam-node-action-bg:     rgba(127, 119, 221, 0.10);
+  --fam-node-action-border: rgba(127, 119, 221, 0.35);
+  --fam-node-ai:            #9333EA;
+  --fam-node-ai-bg:         rgba(147, 51, 234, 0.10);
+  --fam-node-control:       #6B7280;
+  --fam-node-control-bg:    rgba(107, 114, 128, 0.10);
+  --fam-node-data:          #14B8A6;
+  --fam-node-data-bg:       rgba(20, 184, 166, 0.10);
+
+  /* ── Translation Layer (T.3) ─────────────────────────────────────────────── */
+  --fam-translation:        #0891B2;
+  --fam-translation-rgb:    8, 145, 178;
+  --fam-translation-bg:     rgba(8, 145, 178, 0.08);
+  --fam-translation-bg-mid: rgba(8, 145, 178, 0.14);
+  --fam-translation-bg-hi:  rgba(8, 145, 178, 0.25);
+  --fam-translation-border: rgba(8, 145, 178, 0.30);
+  --fam-translation-text:   #0C7A97;
+
+  /* ── DataType Registry — 12 канонических токенов цвета (unified, R-DataType) ── */
+  /* Используются: ActionNode порты, FieldTypePopover, colorForType helper.        */
+  --type-text:           #64748B;  --type-text-bg:           rgba(100, 116, 139, 0.08);
+  --type-number:         #0891B2;  --type-number-bg:         rgba(8,   145, 178, 0.08);
+  --type-money:          #059669;  --type-money-bg:          rgba(5,   150, 105, 0.08);
+  --type-date:           #DC2626;  --type-date-bg:           rgba(220,  38,  38, 0.08);
+  --type-boolean:        #7C3AED;  --type-boolean-bg:        rgba(124,  58, 237, 0.08);
+  --type-select:         #D97706;  --type-select-bg:         rgba(217, 119,   6, 0.08);
+  --type-file:           #475569;  --type-file-bg:           rgba(71,   85, 105, 0.08);
+  --type-audio:          #8B5CF6;  --type-audio-bg:          rgba(139,  92, 246, 0.08);
+  --type-record:         #0EA5E9;  --type-record-bg:         rgba(14,  165, 233, 0.08);
+  --type-collection:     #8B5CF6;  --type-collection-bg:     rgba(139,  92, 246, 0.08);
+  --type-search-results: #EC4899;  --type-search-results-bg: rgba(236,  72, 153, 0.08);
+  --type-object:         #78716C;  --type-object-bg:         rgba(120, 113, 108, 0.08);
+
+  /* Сохранены для обратной совместимости (colorForType / legacy code) */
+  --type-link:           #3B82F6;  --type-link-bg:    rgba(59, 130, 246, 0.08);
+  --type-formula:        #14B8A6;  --type-formula-bg: rgba(20, 184, 166, 0.08);
+
+  /* ══════ TABLE FAMILY · размерная матрица S/M/L (семейство TableBlock) ══════ */
+  /* Умножаются на --ds-ws-scale (глобальный размер интерфейса)                 */
+
+  /* S · компактный */
+  --ds-tbl-s-row-h:       calc(28px   * var(--ds-ws-scale));
+  --ds-tbl-s-header-h:    calc(32px   * var(--ds-ws-scale));
+  --ds-tbl-s-pad-x:       var(--ds-cell-s-pad-x);
+  --ds-tbl-s-gutter-w:    calc(36px   * var(--ds-ws-scale));
+  --ds-tbl-s-content:     var(--ds-cell-s-content);
+  --ds-tbl-s-label:       calc(10px   * var(--ds-ws-scale));
+  --ds-tbl-s-num:         var(--ds-cell-s-num);
+
+  /* M · стандартный (по умолчанию) */
+  --ds-tbl-m-row-h:       calc(34px   * var(--ds-ws-scale));
+  --ds-tbl-m-header-h:    calc(36px   * var(--ds-ws-scale));
+  --ds-tbl-m-pad-x:       var(--ds-cell-m-pad-x);
+  --ds-tbl-m-gutter-w:    calc(44px   * var(--ds-ws-scale));
+  --ds-tbl-m-content:     var(--ds-cell-m-content);
+  --ds-tbl-m-label:       calc(11px   * var(--ds-ws-scale));
+  --ds-tbl-m-num:         var(--ds-cell-m-num);
+
+  /* L · комфортный */
+  --ds-tbl-l-row-h:       calc(42px   * var(--ds-ws-scale));
+  --ds-tbl-l-header-h:    calc(48px   * var(--ds-ws-scale));
+  --ds-tbl-l-pad-x:       var(--ds-cell-l-pad-x);
+  --ds-tbl-l-gutter-w:    calc(52px   * var(--ds-ws-scale));
+  --ds-tbl-l-content:     var(--ds-cell-l-content);
+  --ds-tbl-l-label:       calc(11px   * var(--ds-ws-scale));
+  --ds-tbl-l-num:         var(--ds-cell-l-num);
+
+  /* Толщина линий (не зависит от размера и темы) */
+  --ds-tbl-line-w:        0.5px;
+
+  /* Типографика шапки (не зависит от размера и темы) */
+  --ds-tbl-header-text-transform: none;
+  --ds-tbl-header-letter-spacing: 0;
+  --ds-tbl-header-font-weight:    500;
+
+  /* ══════ TABLE · ADD-affordances (плашка добавления записи/колонки) ══════ */
+
+  /* Системный столбец — 3 иконки status × 20 + gaps + pad = 76 (хардкод в 3 файлах, убрать в след. коммите) */
+  --ds-tbl-s-system-w: calc(64px * var(--ds-ws-scale));
+  --ds-tbl-m-system-w: calc(76px * var(--ds-ws-scale));
+  --ds-tbl-l-system-w: calc(88px * var(--ds-ws-scale));
+
+  /* Add-плашка — единая толщина для строки и колонки */
+  --ds-tbl-add-thickness: 28px;
+  --ds-tbl-add-radius:    8px;
+
+  /* Цвет плашки = цвет шапки таблицы (--ds-bg-elevated).
+   * Автоматически работает на LIGHT и DARK через ds-bg-* referencing. */
+  --ds-tbl-add-bg:         var(--ds-bg-elevated);
+  --ds-tbl-add-bg-hover:   var(--ds-bg-soft);
+  --ds-tbl-add-icon:       var(--ds-text-muted);
+  --ds-tbl-add-icon-hover: var(--ds-text-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  FIELD FAMILY · размерная матрица S/M/L (семейство RECORD.Field)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── S/M/L каноничная шкала 2:1 ─────────────────────────────────────────
+     inner-pad:    горизонтальный отступ внутри slot
+     outer-pad:    padding внешней карточки  = 2 × inner-pad
+     gap:          зазор label↔slot          = inner-pad
+     slot-h:       высота внутреннего slot
+     slot-radius:  радиус slot              = inner-pad
+     frame-radius: радиус карточки          = outer-pad
+     ─────────────────────────────────────────────────────────────────────── */
+
+  /* S — компактный */
+  --ds-field-s-inner-pad:    6px;
+  --ds-field-s-outer-pad:    12px;
+  --ds-field-s-gap:          6px;
+  --ds-field-s-slot-h:       24px;
+  --ds-field-s-slot-radius:  6px;
+  --ds-field-s-frame-radius: 12px;
+  --ds-field-s-content:      12px;
+  --ds-field-s-num:          calc(12px * var(--ds-ws-scale));
+  --ds-field-s-label:        11px;
+
+  /* M — базовый */
+  --ds-field-m-inner-pad:    8px;
+  --ds-field-m-outer-pad:    16px;
+  --ds-field-m-gap:          8px;
+  --ds-field-m-slot-h:       32px;
+  --ds-field-m-slot-radius:  8px;
+  --ds-field-m-frame-radius: 16px;
+  --ds-field-m-content:      14px;
+  --ds-field-m-num:          calc(13px * var(--ds-ws-scale));
+  --ds-field-m-label:        12px;
+
+  /* L — крупный */
+  --ds-field-l-inner-pad:    12px;
+  --ds-field-l-outer-pad:    24px;
+  --ds-field-l-gap:          12px;
+  --ds-field-l-slot-h:       44px;
+  --ds-field-l-slot-radius:  12px;
+  --ds-field-l-frame-radius: 24px;
+  --ds-field-l-content:      16px;
+  --ds-field-l-num:          calc(15px * var(--ds-ws-scale));
+  --ds-field-l-label:        13px;
+
+  /* ── deprecated aliases (старые имена → новые значения) ─────────────────
+     Убрать в F1.5.x когда нет ссылок. */
+  --ds-field-s-pad-x:      var(--ds-field-s-inner-pad);
+  --ds-field-m-pad-x:      var(--ds-field-m-inner-pad);
+  --ds-field-l-pad-x:      var(--ds-field-l-inner-pad);
+  --ds-field-outer-pad-s:  var(--ds-field-s-outer-pad);
+  --ds-field-outer-pad-m:  var(--ds-field-m-outer-pad);
+  --ds-field-outer-pad-l:  var(--ds-field-l-outer-pad);
+  --ds-field-outer-gap-s:  var(--ds-field-s-gap);
+  --ds-field-outer-gap-m:  var(--ds-field-m-gap);
+  --ds-field-outer-gap-l:  var(--ds-field-l-gap);
+
+  /* Field label width matrix — Прогон 17 */
+  --ds-field-label-w-s: calc(80px  * var(--ds-ws-scale));
+  --ds-field-label-w-m: calc(120px * var(--ds-ws-scale));
+  --ds-field-label-w-l: calc(160px * var(--ds-ws-scale));
+
+  /* Field width matrix — Прогон 17 */
+  --ds-field-width-s:    240px;
+  --ds-field-width-m:    360px;
+  --ds-field-width-l:    500px;
+  --ds-field-width-full: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  CELL CONTENT MATRIX — общий размерный ряд контента для CellValue*
+ * ═══════════════════════════════════════════════════════════════════════════ */
+/* Cell content matrix — общий размерный ряд контента для CellValue*
+   компонентов. Читается ВСЕМИ семействами (Field, Table, KPI, Kanban) —
+   не Field-specific. Семейства передают size пропсом, CellValue сам
+   берёт значения. См. matrix/cell-content.ts (B.7.h · MSP-217). */
+:root {
+  /* Content font-size (текст) */
+  --ds-cell-s-content: calc(11.5px * var(--ds-ws-scale));
+  --ds-cell-m-content: calc(12.5px * var(--ds-ws-scale));
+  --ds-cell-l-content: calc(14px   * var(--ds-ws-scale));
+
+  /* Numeric font-size (цифры) */
+  --ds-cell-s-num:     calc(12px * var(--ds-ws-scale));
+  --ds-cell-m-num:     calc(13px * var(--ds-ws-scale));
+  --ds-cell-l-num:     calc(15px * var(--ds-ws-scale));
+
+  /* Chip font-size (плашки-суффиксы GEL/USD/%) */
+  --ds-cell-s-chip:    calc(10px * var(--ds-ws-scale));
+  --ds-cell-m-chip:    calc(11px * var(--ds-ws-scale));
+  --ds-cell-l-chip:    calc(12px * var(--ds-ws-scale));
+
+  /* Padding X */
+  --ds-cell-s-pad-x:   calc(8px  * var(--ds-ws-scale));
+  --ds-cell-m-pad-x:   calc(12px * var(--ds-ws-scale));
+  --ds-cell-l-pad-x:   calc(14px * var(--ds-ws-scale));
+
+  /* Padding Y */
+  --ds-cell-s-pad-y:   calc(4px  * var(--ds-ws-scale));
+  --ds-cell-m-pad-y:   calc(8px  * var(--ds-ws-scale));
+  --ds-cell-l-pad-y:   calc(12px * var(--ds-ws-scale));
+
+  /* Gap между элементами контента */
+  --ds-cell-s-gap:     calc(6px  * var(--ds-ws-scale));
+  --ds-cell-m-gap:     calc(8px  * var(--ds-ws-scale));
+  --ds-cell-l-gap:     calc(10px * var(--ds-ws-scale));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  DATE PICKER — календарь и popover (MSP-259)
+ *  Единый источник размеров и цветов для DatePicker.
+ *  Используется в CellValueDate (таблица), форм, inspector, filters, reports.
+ *  Цветовые токены ссылаются на --ds-* → наследуют light/dark автоматически.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Container */
+  --ds-datepicker-width:               268px;
+  --ds-datepicker-container-radius:    var(--ds-r-medium);
+  --ds-datepicker-container-padding:   10px;
+  --ds-datepicker-bg:                  var(--ds-bg-surface);
+  --ds-datepicker-shadow:              var(--ds-shadow-2);
+
+  /* Cell — Notion-стиль двухуровневый (outer × inner mark) */
+  --ds-datepicker-cell-width:          34px;
+  --ds-datepicker-cell-height:         32px;
+  --ds-datepicker-cell-mark-size:      28px;
+  --ds-datepicker-cell-radius:         var(--ds-r-tiny);
+
+  /* Typography */
+  --ds-datepicker-day-fs:              var(--ds-cell-m-num);
+  --ds-datepicker-weekday-fs:          var(--ds-cell-m-chip);
+  --ds-datepicker-month-fs:            var(--ds-cell-m-content);
+  --ds-datepicker-footer-fs:           var(--ds-cell-m-chip);
+  --ds-datepicker-chip-fs:             var(--ds-cell-m-num);
+  --ds-datepicker-settings-fs:         12px;
+
+  /* Chip'ы */
+  --ds-datepicker-chip-bg:             var(--ds-bg-surface);
+  --ds-datepicker-chip-border:         var(--ds-border);
+  --ds-datepicker-chip-hover-bg:       var(--ds-tbl-row-hover);
+  --ds-datepicker-chip-hover-border:   var(--ds-border-strong);
+  --ds-datepicker-chip-active-bg:      var(--ds-tbl-row-hover);
+  --ds-datepicker-chip-active-border:  var(--ds-border-strong);
+
+  /* Дни */
+  --ds-datepicker-day-hover:           var(--ds-tbl-row-hover);
+  --ds-datepicker-day-selected:        var(--ds-accent);
+  --ds-datepicker-day-selected-text:   #FFFFFF;
+  --ds-datepicker-day-today-color:     var(--ds-accent);
+  --ds-datepicker-day-out:             var(--ds-text-placeholder);
+  --ds-datepicker-day-range-mid:       var(--ds-accent-lo);
+
+  /* Weekday, footer, settings */
+  --ds-datepicker-weekday-color:       var(--ds-text-muted);
+  --ds-datepicker-divider:             var(--ds-tbl-line-soft);
+  --ds-datepicker-settings-hover-bg:   var(--ds-tbl-row-hover);
+  --ds-datepicker-settings-disabled-opacity: 0.4;
+
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  DS POPOVER — универсальный плавающий контейнер (MSP-260)
+ *  Используется для ВСЕХ выпадающих элементов платформы:
+ *  Select, DatePicker, ContextMenu, Tooltip, UserMenu, ColumnMenu, FilterBuilder.
+ *  Один визуальный язык для всей платформы.
+ *  Все токены ссылаются на --ds-* → наследуют light/dark автоматически.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Размеры и форма */
+  --ds-popover-radius:              var(--ds-r-card);        /* 10px, мягкое скругление */
+  --ds-popover-border-width:        0.5px;
+  --ds-popover-border:              var(--ds-border-strong);
+
+  /* Цвета */
+  --ds-popover-bg:                  var(--ds-bg-surface);
+
+  /* Тень (многослойная мягкая как в Notion) */
+  --ds-popover-shadow:              var(--ds-shadow-3);
+
+  /* Позиционирование */
+  --ds-popover-z-index:             1100;                    /* выше Modal overlay */
+  --ds-popover-offset-default:      4px;                     /* дефолтный отступ от trigger */
+
+  /* Анимация */
+  --ds-popover-animation-duration:  160ms;
+  --ds-popover-animation-easing:    cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  CREATE DROPDOWN — MSP-XXX
+ *  Выпадающий список создания записи в TopBar (кнопка «создать»).
+ *  Показывает window-презентации из БД, сгруппированные по коллекциям.
+ *  Токены наследуют базовые --ds-* → light/dark автоматически.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Container */
+  --ds-create-dropdown-width:              220px;
+  --ds-create-dropdown-max-height:         340px;
+  --ds-create-dropdown-radius:             var(--ds-r-panel);
+  --ds-create-dropdown-bg:                 var(--ds-bg-surface);
+  --ds-create-dropdown-border:             var(--ds-border-strong);
+  --ds-create-dropdown-shadow:             var(--ds-shadow-3);
+  --ds-create-dropdown-offset:             8px;
+  --ds-create-dropdown-z-index:            9999;
+
+  /* Search field */
+  --ds-create-dropdown-search-pad-y:       10px;
+  --ds-create-dropdown-search-pad-x:       10px;
+  --ds-create-dropdown-search-border:      var(--ds-border);
+  --ds-create-dropdown-search-gap:         var(--ds-space-2);
+  --ds-create-dropdown-search-icon-fs:     15px;
+  --ds-create-dropdown-search-fs:          var(--ds-fs-body);
+  --ds-create-dropdown-search-color:       var(--ds-text-primary);
+  --ds-create-dropdown-search-placeholder: var(--ds-text-placeholder);
+
+  /* List */
+  --ds-create-dropdown-list-pad-y:         var(--ds-space-1);
+
+  /* Group */
+  --ds-create-dropdown-group-pad-top:      var(--ds-space-2);
+  --ds-create-dropdown-group-pad-bot:      var(--ds-space-1);
+  --ds-create-dropdown-group-gap-between:  var(--ds-space-2);
+  --ds-create-dropdown-group-divider:      var(--ds-border);
+
+  /* Group title */
+  --ds-create-dropdown-group-title-pad-x:  16px;
+  --ds-create-dropdown-group-title-pad-t:  var(--ds-space-1);
+  --ds-create-dropdown-group-title-pad-b:  var(--ds-space-2);
+  --ds-create-dropdown-group-title-fs:     9px;
+  --ds-create-dropdown-group-title-fw:     var(--ds-fw-semibold);
+  --ds-create-dropdown-group-title-color:  var(--ds-text-muted);
+  --ds-create-dropdown-group-title-tt:     uppercase;
+  --ds-create-dropdown-group-title-ls:     0.6px;
+  --ds-create-dropdown-group-count-color:  var(--ds-text-placeholder);
+
+  /* Item */
+  --ds-create-dropdown-item-pad-y:         6px;
+  --ds-create-dropdown-item-pad-x:         10px;
+  --ds-create-dropdown-item-mar-x:         var(--ds-space-1);
+  --ds-create-dropdown-item-radius:        var(--ds-r-small);
+  --ds-create-dropdown-item-gap:           var(--ds-space-2);
+  --ds-create-dropdown-item-hover-bg:      var(--ds-bg-tinted);
+  --ds-create-dropdown-item-transition:    background 100ms;
+
+  /* Item icon */
+  --ds-create-dropdown-icon-size:          24px;
+  --ds-create-dropdown-icon-radius:        var(--ds-r-small);
+  --ds-create-dropdown-icon-inner-size:    14px;
+  --ds-create-dropdown-icon-bg-opacity:    0.10;
+
+  /* Item title и sub */
+  --ds-create-dropdown-title-fs:           var(--ds-fs-body);
+  --ds-create-dropdown-title-fw:           var(--ds-fw-medium);
+  --ds-create-dropdown-title-color:        var(--ds-text-primary);
+  --ds-create-dropdown-sub-fs:             var(--ds-fs-label);
+  --ds-create-dropdown-sub-color:          var(--ds-text-muted);
+  --ds-create-dropdown-sub-mar-t:          1px;
+
+  /* Empty state */
+  --ds-create-dropdown-empty-pad-y:        40px;
+  --ds-create-dropdown-empty-pad-x:        20px;
+  --ds-create-dropdown-empty-color:        var(--ds-text-muted);
+  --ds-create-dropdown-empty-fs:           var(--ds-fs-body-sm);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  LINKPICKER — размеры/отступы для LinkPicker и связанных
+ *  компонентов (MSP-270 · часть MSP-264 второй раунд UI polish)
+ *
+ *  Токены размерные, в dark theme не дублируются.
+ *  TS-константы: src/design-system/tokens/linkpicker.ts
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Размеры контейнера */
+  --ds-linkpicker-w:                    260px;
+  --ds-linkpicker-max-h:                380px;
+  --ds-linkpicker-sub-w:                220px;
+
+  /* Отступы */
+  --ds-linkpicker-header-pad-y:         6px;
+  --ds-linkpicker-header-pad-x:         8px;
+  --ds-linkpicker-row-pad-y:            5px;
+  --ds-linkpicker-row-pad-x:            10px;
+  --ds-linkpicker-settings-label-w:     68px;
+
+  /* Иконки */
+  --ds-linkpicker-gear-size:            26px;
+  --ds-linkpicker-gear-icon-size:       14px;
+  --ds-linkpicker-dots-size:            20px;
+  --ds-linkpicker-dots-icon-size:       12px;
+  --ds-linkpicker-drag-w:               8px;
+
+  /* Опция chip+текст */
+  --ds-linkpicker-option-gap:           8px;
+  --ds-linkpicker-option-chip-max-w:    100px;
+
+  /* Палитра цветов */
+  --ds-linkpicker-color-swatch-size:    24px;
+  --ds-linkpicker-color-grid-gap:       4px;
+
+  /* Панель настроек — отступы карточки */
+  --ds-linkpicker-settings-outer-pad:   6px;
+  --ds-linkpicker-settings-inner-pad:   2px;
+
+  /* Анимации */
+  --ds-linkpicker-settings-open-ms:     200ms;
+  --ds-linkpicker-option-expand-ms:     180ms;
+
+  /* Expansion — скролл */
+  --ds-linkpicker-expansion-row-h:      32px;
+  --ds-linkpicker-expansion-max-rows:   7;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  DS SCROLLBAR — тонкий полупрозрачный scrollbar (MSP-260)
+ *  Используется в DSPopover и других scrollable-контейнерах ДС.
+ *  Появляется при hover/scroll, исчезает в idle.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --ds-scrollbar-width:        6px;
+  --ds-scrollbar-thumb:        rgba(15, 23, 42, 0.15);
+  --ds-scrollbar-thumb-hover:  rgba(15, 23, 42, 0.28);
+  --ds-scrollbar-thumb-active: rgba(15, 23, 42, 0.40);
+  --ds-scrollbar-track:        transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  WORKSPACE TEXT SIZE
+ * ═══════════════════════════════════════════════════════════════════════════ */
+[data-ws-size="xs"] { --ds-ws-scale: 0.9; }
+[data-ws-size="md"] { --ds-ws-scale: 1.0; }
+[data-ws-size="lg"] { --ds-ws-scale: 1.15; }
+[data-ws-size="xl"] { --ds-ws-scale: 1.3; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  THEME · LIGHT (базовые значения — применяются по умолчанию)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root,
+[data-theme="light"] {
+  /* Backgrounds */
+  --ds-bg-page:        #EAECF3;
+  --ds-bg-surface:     #FFFFFF;
+  /* MSP-166.W · Солидный цвет визуально имитирующий стекло sidebar над серым фоном страницы */
+  --ds-bg-elevated:    #FAFBFC;
+  --ds-bg-soft:        #F4F5F8;
+  --ds-bg-tinted:      #EEF0F5;
+  --ds-bg-glass:       rgba(255, 255, 255, 0.75);
+  --ds-bg-glass-solid: rgba(255, 255, 255, 0.90);
+  --ds-bg-overlay:     rgba(15, 23, 42, 0.35);
+
+  /* Text */
+  --ds-text-primary:       #18181B;
+  --ds-text-secondary:     #4A5060;
+  --ds-text-muted:         #6E7480;
+  --ds-text-placeholder:   #A5AAB8;   /* Placeholder-текст + out-of-month дни — светлее muted (MSP-259) */
+  --ds-text-inverse:       #FFFFFF;
+
+  /* Borders */
+  --ds-border:         rgba(15, 23, 42, 0.08);
+  --ds-border-strong:  rgba(15, 23, 42, 0.14);
+  --ds-border-glass:   rgba(255, 255, 255, 0.92);
+  --ds-border-focus:   rgba(24, 24, 27, 0.35);
+
+  /* Semantic */
+  --ds-positive: #2CB67D;
+  --ds-negative: #E53E3E;
+  --ds-info:     #6B7AFF;
+  --ds-warning:  #F59E0B;
+
+  /* Semantic backgrounds */
+  --ds-positive-bg: rgba(44, 182, 125, 0.10);
+  --ds-negative-bg: rgba(229, 62, 62, 0.10);
+  --ds-info-bg:     rgba(107, 122, 255, 0.10);
+  --ds-lookup:      #A78BFA;
+  --ds-lookup-bg:   rgba(167, 139, 250, 0.10);
+  --ds-accent-bg:   rgba(248, 93, 55, 0.10);
+
+  /* ═══ Chip color families (CHIP_COLOR_BY_KIND · chip-colors.ts) ═══ */
+  --chip-indigo-bg: #E0E2FA;  --chip-indigo-fg: #2E2E7C;
+  --chip-purple-bg: #EAE4F2;  --chip-purple-fg: #492F64;
+  --chip-blue-bg:   #DDEBF1;  --chip-blue-fg:   #183347;
+  --chip-green-bg:  #DBEDDB;  --chip-green-fg:  #1C3829;
+  --chip-yellow-bg: #FDECC8;  --chip-yellow-fg: #64461B;
+  --chip-orange-bg: #FADEC9;  --chip-orange-fg: #5C3B23;
+  --chip-red-bg:    #FFE2DD;  --chip-red-fg:    #5D1715;
+  --chip-pink-bg:   #F5E0E9;  --chip-pink-fg:   #4C2337;
+  --chip-gray-bg:   #E3E2E0;  --chip-gray-fg:   #37352F;
+  --chip-cyan-bg:   #D3E5EF;  --chip-cyan-fg:   #0B4A6F;
+  --chip-brown-bg:  #EEE0DA;  --chip-brown-fg:  #442A1F;
+
+  /* Shadows */
+  --ds-shadow-1: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+  --ds-shadow-2: 0 4px 12px rgba(15,23,42,0.08), 0 2px 4px rgba(15,23,42,0.04);
+  --ds-shadow-3: 0 12px 32px rgba(15,23,42,0.12), 0 4px 8px rgba(15,23,42,0.06);
+  --ds-shadow-4: 0 24px 64px rgba(15,23,42,0.18), 0 8px 16px rgba(15,23,42,0.08);
+  --ds-shadow-accent: 0 4px 14px rgba(248, 93, 55, 0.28);
+  --ds-shadow-hover:  0 1px 3px rgba(15, 23, 42, 0.05);
+  /* Alias на --ds-shadow-2 — тот же tier, что TriggerNode уже использует
+     для hover/selected (см. TriggerNode.module.css). Не новое physical-
+     значение, чтобы не разъезжаться с уже интегрированной шкалой теней. */
+  --ds-shadow-hover-strong: var(--ds-shadow-2);
+
+  /* Board window shell (MSP-295.11) */
+  --ds-window-bg:     var(--ds-bg-surface);
+  --ds-window-border: var(--ds-border);
+  --ds-window-shadow: var(--ds-shadow-2);
+  --ds-window-radius: 12px;
+
+  /* ═══════════════════════════════════════════════════════════════
+     Inspector controls · Прогон 21
+     Активные чипы через мягкую тень (парение), не через inset рамку.
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* Тень для active chip / toggle — микро-подъём над фоном */
+  --ds-shadow-chip: 0 1px 2px rgba(15, 23, 42, 0.08), 0 1px 1px rgba(15, 23, 42, 0.04);
+
+  /* Overview панель — как парящая карточка */
+  --ds-inspector-overview-bg:      var(--ds-bg-surface);
+  --ds-inspector-overview-border:  var(--ds-border);
+  --ds-inspector-overview-shadow:  var(--ds-shadow-1);
+  --ds-inspector-overview-radius:  var(--ds-r-card);
+  --ds-inspector-overview-pad:     16px;
+
+  /* Segment buttons (S/M/L switchers) */
+  --ds-inspector-seg-track-bg:     var(--ds-bg-soft);
+  --ds-inspector-seg-track-pad:    3px;
+  --ds-inspector-seg-track-radius: var(--ds-r-small);
+  --ds-inspector-seg-btn-h:        24px;
+  --ds-inspector-seg-btn-radius:   4px;
+  --ds-inspector-seg-btn-gap:      3px;
+
+  /* Chip active state — WHITE + shadow-chip (не inset рамка!) */
+  --ds-inspector-chip-active-bg:      var(--ds-bg-surface);
+  --ds-inspector-chip-active-shadow:  var(--ds-shadow-chip);
+  --ds-inspector-chip-active-color:   var(--ds-text-primary);
+
+  /* Chip idle */
+  --ds-inspector-chip-idle-color:     var(--ds-text-muted);
+  --ds-inspector-chip-hover-color:    var(--ds-text-secondary);
+
+  /* Frame toggle — 2 больших кнопки Внешняя/Внутренняя рамка */
+  --ds-inspector-toggle-idle-bg:       var(--ds-bg-soft);
+  --ds-inspector-toggle-active-bg:     var(--ds-bg-surface);
+  --ds-inspector-toggle-active-shadow: var(--ds-shadow-chip);
+  --ds-inspector-toggle-idle-color:    var(--ds-text-muted);
+  --ds-inspector-toggle-active-color:  var(--ds-text-primary);
+  --ds-inspector-toggle-pad:           10px;
+  --ds-inspector-toggle-min-h:         40px;
+  --ds-inspector-toggle-gap:           8px;
+  --ds-inspector-toggle-radius:        var(--ds-r-small);
+
+  /* Deep-trigger button */
+  --ds-inspector-deep-trigger-bg:      var(--ds-bg-soft);
+  --ds-inspector-deep-trigger-border:  var(--ds-border-strong);
+  --ds-inspector-deep-trigger-color:   var(--ds-text-secondary);
+
+  /* Row layout — 60px label column + 1fr controls */
+  --ds-inspector-row-label-w:  60px;
+  --ds-inspector-row-gap:      10px;
+  --ds-inspector-row-mb:       10px;
+
+  /* Dot-grid overlay */
+  --ds-dot-color: rgba(0, 0, 0, 0.06);
+
+  /* ═══ Table family · цвета и фоны (light) ═══ */
+
+  /* Линии */
+  --ds-tbl-line:              rgba(15, 23, 42, 0.10);
+  --ds-tbl-line-soft:         rgba(15, 23, 42, 0.06);
+  --ds-tbl-line-strong:       rgba(15, 23, 42, 0.14);
+
+  /* Поверхность второго уровня (gutter, header) */
+  /* MSP-166.I · Унификация с sidebar — шапка/gutter одного цвета что sidebar (--ds-bg-page) */
+  --ds-tbl-surface-alt:       var(--ds-bg-page);
+  --ds-tbl-header-color:      #6E7480;
+
+  /* Состояния строк */
+  --ds-tbl-row-hover:         #EEF0F5;
+  --ds-tbl-row-selected:      #EEF0F5;
+  --ds-tbl-gutter-selected:   #E2E4EB;
+
+  /* Состояния ячеек */
+  --ds-tbl-cell-focus-ring:   rgba(15, 23, 42, 0.45);
+  --ds-tbl-col-hover:         rgba(0, 0, 0, 0.025);
+
+  /* Выделение колонок */
+  --ds-tbl-col-selected:      #EEF0F5;
+  --ds-tbl-col-selected-th:   #E2E4EB;
+  --ds-tbl-col-selected-line: rgb(51, 65, 85);
+
+  /* Активная ячейка */
+  --ds-tbl-selection-fill:        #EEF0F5;
+  --ds-tbl-selection-border:      rgba(15, 23, 42, 0.15);
+  --ds-tbl-editing-border:        rgba(15, 23, 42, 0.45);
+  --ds-tbl-selection-primary-bg:  var(--ds-bg-surface);
+
+  /* MSP-166.K · Drag preview/indicator токены — унифицированное значение для всех drag'ов таблицы */
+  --ds-tbl-drag-preview-bg:        rgba(255, 255, 255, 0.085);
+  --ds-tbl-drag-preview-blur:      10px;
+  --ds-tbl-drag-preview-shadow:    0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --ds-tbl-drag-preview-radius:    var(--ds-r-small);
+  --ds-tbl-drag-indicator-color:   rgba(15, 23, 42, 0.3);
+  --ds-tbl-drag-indicator-w:       1px;
+
+  /* D.5 · Единый цвет выделения: SelectionBar + чекбоксы checked/indeterminate */
+  --ds-selection-accent:           rgba(15, 23, 42, 0.95);
+
+  --ds-field-focus-ring:        rgba(15, 23, 42, 0.06);
+  --ds-field-focus-ring-strong: rgba(15, 23, 42, 0.12);
+
+  /* ═══ Formula tokens · light ═══ */
+  --ds-formula-chip-collection:    var(--ds-text-primary);
+  --ds-formula-chip-collection-bg: var(--ds-bg-surface);
+  --ds-formula-chip-collection-br: var(--ds-border);
+  --ds-formula-chip-field:         var(--ds-text-primary);
+  --ds-formula-chip-field-bg:      var(--ds-bg-surface);
+  --ds-formula-chip-field-br:      var(--ds-border);
+  --ds-formula-chip-period:        #0369A1;
+  --ds-formula-chip-period-bg:     rgba(14,165,233,0.09);
+  --ds-formula-chip-period-br:     rgba(14,165,233,0.28);
+  --ds-formula-function:           var(--fam-logic);
+  --ds-formula-keyword:            var(--fam-logic);
+  --ds-formula-operator:           #475569;
+  --ds-formula-paren:              var(--ds-text-muted);
+  --ds-formula-string:             #059669;
+  --ds-formula-number:             #0284C7;
+  --ds-formula-eq-prefix:          var(--ds-text-muted);
+  --ds-formula-dot:                var(--ds-border-strong);
+
+  color-scheme: light;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  THEME · DARK (синеватые оттенки Apple/Notion, мягко, не чёрно)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  --ds-bg-page:        #1B1D24;
+  --ds-bg-surface:     #262932;
+  /* MSP-166.W · Солидный цвет визуально имитирующий стекло sidebar в dark режиме */
+  --ds-bg-elevated:    #23262F;
+  --ds-bg-soft:        #2A2D37;
+  --ds-bg-tinted:      #323540;
+  --ds-bg-glass:       rgba(38, 41, 50, 0.75);
+  --ds-bg-glass-solid: rgba(38, 41, 50, 0.90);
+  --ds-bg-overlay:     rgba(10, 12, 20, 0.55);
+
+  --ds-text-primary:       #E8EAF0;
+  --ds-text-secondary:     #A9ADBB;
+  --ds-text-muted:         #6E7385;
+  --ds-text-placeholder:   #545866;   /* Placeholder-текст + out-of-month дни — светлее muted (MSP-259) */
+  --ds-text-inverse:       #18181B;
+
+  --ds-border:         rgba(255, 255, 255, 0.07);
+  --ds-border-strong:  rgba(255, 255, 255, 0.12);
+  --ds-border-glass:   rgba(255, 255, 255, 0.08);
+  --ds-border-focus:   rgba(255, 255, 255, 0.35);
+
+  --ds-positive: #4ADE80;
+  --ds-negative: #F87171;
+  --ds-info:     #93A3FF;
+  --ds-warning:  #FBBF24;
+
+  --ds-positive-bg: rgba(74, 222, 128, 0.14);
+  --ds-negative-bg: rgba(248, 113, 113, 0.14);
+  --ds-info-bg:     rgba(147, 163, 255, 0.14);
+  --ds-lookup:      #C4B5FD;
+  --ds-lookup-bg:   rgba(167, 139, 250, 0.14);
+  --ds-accent-bg:   rgba(248, 93, 55, 0.16);
+
+  /* ═══ Chip color families (CHIP_COLOR_BY_KIND · chip-colors.ts) ═══ */
+  --chip-indigo-bg: #2A2E5A;  --chip-indigo-fg: #A9AEE5;
+  --chip-purple-bg: #3E2F4E;  --chip-purple-fg: #C7B4DB;
+  --chip-blue-bg:   #1F3E4C;  --chip-blue-fg:   #A5C5D8;
+  --chip-green-bg:  #22352A;  --chip-green-fg:  #A6C8AA;
+  --chip-yellow-bg: #4A3A1F;  --chip-yellow-fg: #E2C79B;
+  --chip-orange-bg: #4B2E1E;  --chip-orange-fg: #E5B597;
+  --chip-red-bg:    #4A231F;  --chip-red-fg:    #E5AAA5;
+  --chip-pink-bg:   #40232F;  --chip-pink-fg:   #DDA9BE;
+  --chip-gray-bg:   #2A2A28;  --chip-gray-fg:   #A3A19E;
+  --chip-cyan-bg:   #1E3D4E;  --chip-cyan-fg:   #9CC5DD;
+  --chip-brown-bg:  #3A2A22;  --chip-brown-fg:  #C8A895;
+
+  --ds-shadow-1: 0 1px 3px rgba(0,0,0,0.25), 0 1px 2px rgba(0,0,0,0.18);
+  --ds-shadow-2: 0 4px 12px rgba(0,0,0,0.28), 0 2px 4px rgba(0,0,0,0.18);
+  --ds-shadow-3: 0 12px 32px rgba(0,0,0,0.42), 0 4px 8px rgba(0,0,0,0.25);
+  --ds-shadow-4: 0 24px 64px rgba(0,0,0,0.55), 0 8px 16px rgba(0,0,0,0.32);
+  --ds-shadow-accent: 0 4px 18px rgba(248, 93, 55, 0.36);
+  --ds-shadow-hover:  0 1px 3px rgba(0, 0, 0, 0.20);
+  --ds-shadow-hover-strong: var(--ds-shadow-2);
+
+  /* Inspector controls · dark overrides */
+  --ds-shadow-chip:                0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 1px rgba(0, 0, 0, 0.2);
+  --ds-inspector-chip-active-bg:   var(--ds-bg-elevated);
+
+  --ds-dot-color: rgba(255, 255, 255, 0.04);
+
+  /* ═══ Table family · цвета и фоны (dark) ═══ */
+
+  /* Линии */
+  --ds-tbl-line:              rgba(255, 255, 255, 0.12);
+  --ds-tbl-line-soft:         rgba(255, 255, 255, 0.06);
+  --ds-tbl-line-strong:       rgba(255, 255, 255, 0.14);
+
+  /* Поверхность второго уровня (gutter, header) */
+  /* MSP-166.I · Унификация с sidebar — шапка/gutter одного цвета что sidebar (--ds-bg-page) */
+  --ds-tbl-surface-alt:       var(--ds-bg-page);
+  --ds-tbl-header-color:      #A9ADBB;
+
+  /* Состояния строк */
+  --ds-tbl-row-hover:         #363945;
+  --ds-tbl-row-selected:      #363945;
+  --ds-tbl-gutter-selected:   #3D404C;
+
+  /* Состояния ячеек */
+  --ds-tbl-cell-focus-ring:   rgba(255, 255, 255, 0.55);
+  --ds-tbl-col-hover:         rgba(255, 255, 255, 0.04);
+
+  /* Выделение колонок */
+  --ds-tbl-col-selected:      #363945;
+  --ds-tbl-col-selected-th:   #3D404C;
+  --ds-tbl-col-selected-line: rgba(255, 255, 255, 0.7);
+
+  /* Активная ячейка */
+  --ds-tbl-selection-fill:        #363945;
+  --ds-tbl-selection-border:      rgba(255, 255, 255, 0.15);
+  --ds-tbl-editing-border:        rgba(255, 255, 255, 0.45);
+  --ds-tbl-selection-primary-bg:  var(--ds-bg-surface);
+
+  /* MSP-166.K · Drag preview/indicator — dark theme overrides */
+  --ds-tbl-drag-preview-bg:        rgba(38, 41, 50, 0.125);
+  --ds-tbl-drag-preview-shadow:    0 1px 3px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --ds-tbl-drag-indicator-color:   rgba(255, 255, 255, 0.3);
+
+  /* D.5 · selection accent — в тёмной теме чуть светлее slate для контраста */
+  --ds-selection-accent:           rgba(30, 41, 59, 0.97);
+
+  --ds-field-focus-ring:        rgba(255, 255, 255, 0.06);
+  --ds-field-focus-ring-strong: rgba(255, 255, 255, 0.14);
+
+  /* Scrollbar — dark theme (MSP-260) */
+  --ds-scrollbar-thumb:        rgba(255, 255, 255, 0.15);
+  --ds-scrollbar-thumb-hover:  rgba(255, 255, 255, 0.28);
+  --ds-scrollbar-thumb-active: rgba(255, 255, 255, 0.40);
+
+  /* ═══ Formula tokens · dark ═══ */
+  --ds-formula-chip-collection:    var(--ds-text-primary);
+  --ds-formula-chip-collection-bg: var(--ds-bg-surface);
+  --ds-formula-chip-collection-br: var(--ds-border);
+  --ds-formula-chip-field:         var(--ds-text-primary);
+  --ds-formula-chip-field-bg:      var(--ds-bg-surface);
+  --ds-formula-chip-field-br:      var(--ds-border);
+  --ds-formula-chip-period:        #7DD3FC;
+  --ds-formula-chip-period-bg:     rgba(14,165,233,0.14);
+  --ds-formula-chip-period-br:     rgba(125,211,252,0.32);
+  --ds-formula-function:           var(--fam-logic);
+  --ds-formula-keyword:            var(--fam-logic);
+  --ds-formula-operator:           #CBD5E1;
+  --ds-formula-paren:              var(--ds-text-muted);
+  --ds-formula-string:             #6EE7B7;
+  --ds-formula-number:             #7DD3FC;
+  --ds-formula-eq-prefix:          var(--ds-text-muted);
+  --ds-formula-dot:                var(--ds-border-strong);
+
+  color-scheme: dark;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  ACCESSIBILITY · reduced motion
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-motion-instant: 0ms;
+    --ds-motion-fast:    0ms;
+    --ds-motion-base:    0ms;
+    --ds-motion-slow:    0ms;
+    --ds-motion-spring:  0ms;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  ACCESSIBILITY · reduced transparency
+ *  Отключает blur и превращает glass в solid для юзеров с системной настройкой.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --ds-blur-1: 0px;
+    --ds-blur-2: 0px;
+    --ds-blur-3: 0px;
+  }
+  :root,
+  [data-theme="light"] {
+    --ds-bg-glass:       var(--ds-bg-surface);
+    --ds-bg-glass-solid: var(--ds-bg-surface);
+  }
+  [data-theme="dark"] {
+    --ds-bg-glass:       var(--ds-bg-surface);
+    --ds-bg-glass-solid: var(--ds-bg-surface);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  DESIGN SYSTEM · UTILITY CLASSES (A.4)
+ *  Готовые CSS-классы для motion, glass, elevation эффектов.
+ *  Импортируются как отдельные файлы из соседних папок.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+
+
+

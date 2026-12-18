@@ -1,0 +1,36 @@
+:root{
+  /* aliases: прежние имена → токены globals.css (SVG-контент использует их) */
+  --ds-bg-shell:#1B1D24;
+  --ds-ink-1:var(--ds-text-primary); --ds-ink-2:var(--ds-text-secondary);
+  --ds-ink-3:var(--ds-text-muted); --ds-ink-4:var(--ds-text-placeholder);
+  --ds-accent-soft:#FEF0ED; --ds-accent-dark:#C43D1C;
+  --ds-border-mid:var(--ds-border-strong);
+  --ds-s1:var(--ds-shadow-1); --ds-s2:var(--ds-shadow-2); --ds-s3:var(--ds-shadow-3); --ds-s4:var(--ds-shadow-4);
+  --r-chip:var(--ds-r-chip); --r-sm:var(--ds-r-small); --r-md:var(--ds-r-medium); --r-card:var(--ds-r-card); --r-panel:var(--ds-r-panel);
+  --font-content:var(--ds-font-content); --font-mono:var(--ds-font-label);
+  --bg:var(--ds-bg-surface); --bg-soft:var(--ds-bg-elevated); --bg-panel:var(--ds-bg-page);
+  --ink:var(--ds-text-primary); --ink-2:var(--ds-text-secondary); --ink-3:var(--ds-text-muted); --ink-4:var(--ds-text-placeholder);
+  --border:var(--ds-border); --border-dark:var(--ds-border-strong);
+  --accent:var(--ds-accent); --accent-soft:#F1EEFC; --accent-dark:#5B3FC4;
+  /* GMP zone colors — anatomy style: almost-white fills, precise color borders */
+  --cls-a-bg: #EBF3FD; --cls-a-stroke: #2E60A8; --cls-a-text: #1A4070;
+  --cls-b-bg: #F0F6FE; --cls-b-stroke: #5A8BC0; --cls-b-text: #25507E;
+  --cls-c-bg: #EBF7EB; --cls-c-stroke: #48894A; --cls-c-text: #244D26;
+  --cls-d-bg: #F9F5E8; --cls-d-stroke: #B8921F; --cls-d-text: #6A500C;
+  --cls-cnc-bg: #F5F4F1; --cls-cnc-stroke: #7A756A; --cls-cnc-text: #3E3A33;
+  --tech-bg: #F4EEE8; --tech-stroke: #9A7C58; --tech-text: #503C22;
+
+  --flow-material: #2B5C9E;
+  --flow-personnel: #C99E2E;
+  --flow-waste: #B04438;
+  --flow-utility: #559256;
+  --hvac-supply: #3F72B0;
+  --hvac-return: #B04438;
+  --wfi: #559256;
+  --steam: #D4A93C;
+  --power: #8B5A3C;
+  --sewer: #666666;
+}
+
+/* фиолетовый акцент · из дизайн-системы (--fam-logic) */
+:root { --ds-accent:#7F77DD; --ds-accent-2:#A39DE8; --ds-accent-hi:rgba(127,119,221,.35); --ds-accent-lo:rgba(127,119,221,.08); --ds-accent-bg:rgba(127,119,221,.10); --ds-shadow-accent:0 4px 14px rgba(127,119,221,.26); --ds-accent-soft:rgba(127,119,221,.10); --ds-accent-dark:#534AB7; }

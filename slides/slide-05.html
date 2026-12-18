@@ -1,0 +1,72 @@
+<div class="slide" id="slide-5">
+  <div class="slide-grid">
+    <div class="canvas">
+  <div class="slide-header">
+    <div class="slide-eyebrow">План 09 · инженерные системы</div>
+    <div class="slide-title">Инженерный слой · <em>HVAC, WFI, пар, электричество, канализация</em></div>
+    <div class="slide-desc">
+      Техническая обвязка завода. HVAC с каскадом давлений (приток через HEPA, вытяжка), WFI и пар от техзоны к каждому цеху,
+      электричество (резерв УПС для критичных), канализация, газы (N₂ для компаундера и Sonata+).
+    </div>
+  </div>
+      <div class="canvas-toolbar"><span>Источник · <b>Техзона</b></span><span>Трассы · <b>по главному коридору</b></span></div>
+
+      <div class="eng-legend" id="eng-legend"></div>
+      <svg id="eng-plan" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;margin-bottom:20px"></svg>
+      <div class="eng-ct" style="margin-bottom:8px">Что и куда подаётся</div>
+      <div class="eng-matrix" id="eng-matrix"></div>
+      <div class="eng-casc"><div class="eng-ct">Каскад давлений · воздух течёт от чистого к менее чистому</div><div class="eng-cr"><span class="eng-ch" style="background:var(--cls-cnc-bg);border-color:var(--cls-cnc-stroke)"><b>CNC</b> 0</span><span class="eng-ar">→</span><span class="eng-ch" style="background:var(--cls-d-bg);border-color:var(--cls-d-stroke)"><b>D</b> +5 Па</span><span class="eng-ar">→</span><span class="eng-ch" style="background:var(--cls-c-bg);border-color:var(--cls-c-stroke)"><b>C</b> +10 Па</span><span class="eng-ar">→</span><span class="eng-ch" style="background:var(--cls-b-bg);border-color:var(--cls-b-stroke)"><b>B</b> +20 Па</span><span class="eng-ar">→</span><span class="eng-ch" style="background:var(--cls-a-bg);border-color:var(--cls-a-stroke)"><b>A</b> +25 Па</span></div><div class="eng-note">Все линии HVAC, WFI и пара идут под потолком в скрытой разводке (п. 3.10 GMP). Техзона расположена в южном ряду коробки рядом с главным коридором, откуда трассы расходятся к северным модулям.</div></div>
+    </div>
+
+    <!-- SIDE PANEL -->
+    <div class="side-panel">
+      <h3><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Инженерные системы</h3>
+      <div class="sp-group">
+        <div class="sp-group-title" style="color: var(--hvac-supply);">HVAC приток (синий)</div>
+        <div class="sp-item"><span class="dot" style="background:var(--hvac-supply);"></span><div><span class="name">Приточная установка</span><div class="meta">1000-1500 м³/ч · HEPA H14</div></div></div>
+        <div class="sp-item"><span class="dot" style="background:var(--hvac-supply);"></span><div><span class="name">HEPA H14</span><div class="meta">потолочные массивы в A/B</div></div></div>
+        <div class="sp-item"><span class="dot" style="background:var(--hvac-supply);"></span><div><span class="name">HEPA H13</span><div class="meta">в C-зонах</div></div></div>
+        <div class="sp-item"><span class="dot" style="background:var(--hvac-supply);"></span><div><span class="name">Предфильтры F9</span><div class="meta">перед HEPA</div></div></div>
+      </div>
+      <div class="sp-group">
+        <div class="sp-group-title" style="color: var(--hvac-return);">HVAC вытяжка (красный пунктир)</div>
+        <div class="sp-item"><span class="dot" style="background:var(--hvac-return);"></span><div><span class="name">Общая вытяжка</span><div class="meta">из всех зон</div></div></div>
+        <div class="sp-item"><span class="dot" style="background:var(--hvac-return);"></span><div><span class="name">Локальная вытяжка</span><div class="meta">ДМФА (синтез) · ТФУ (отщепл.)</div></div></div>
+        <div class="sp-item"><span class="dot" style="background:var(--hvac-return);"></span><div><span class="name">Скрубберы</span><div class="meta">нейтрализация органики</div></div></div>
+      </div>
+      <div class="sp-group">
+        <div class="sp-group-title" style="color: var(--wfi);">WFI вода (зелёный)</div>
+        <div class="sp-item"><span class="dot" style="background:var(--wfi);"></span><div><span class="name">Установка WFI</span><div class="meta">250-300 л/ч</div></div></div>
+        <div class="sp-item"><span class="dot" style="background:var(--wfi);"></span><div><span class="name">Распределение</span><div class="meta">петля с рециркуляцией 80°C</div></div></div>
+        <div class="sp-item"><span class="dot" style="background:var(--wfi);"></span><div><span class="name">Потребители</span><div class="meta">компаундер, мойка, синтез, лаб.</div></div></div>
+      </div>
+      <div class="sp-group">
+        <div class="sp-group-title" style="color: var(--steam);">Пар (жёлтый)</div>
+        <div class="sp-item"><span class="dot" style="background:var(--steam);"></span><div><span class="name">Парогенератор чистого пара</span><div class="meta">для стерилизации SIP</div></div></div>
+        <div class="sp-item"><span class="dot" style="background:var(--steam);"></span><div><span class="name">Потребители</span><div class="meta">автоклавы, SIP, сухожар. туннель</div></div></div>
+      </div>
+      <div class="sp-group">
+        <div class="sp-group-title" style="color: #8B5A3C;">Азот N₂</div>
+        <div class="sp-item"><span class="dot" style="background:#8B5A3C;"></span><div><span class="name">Газификатор / баллоны</span><div class="meta">подача под давлением</div></div></div>
+        <div class="sp-item"><span class="dot" style="background:#8B5A3C;"></span><div><span class="name">Потребители</span><div class="meta">компаундер (инерт.), Sonata+ (растворители)</div></div></div>
+      </div>
+      <div class="sp-group">
+        <div class="sp-group-title" style="color: var(--accent);">Электричество + УПС</div>
+        <div class="sp-item"><span class="dot" style="background:var(--accent);"></span><div><span class="name">УПС 2 часа</span><div class="meta">критичные: RABS, HVAC</div></div></div>
+        <div class="sp-item"><span class="dot" style="background:var(--accent);"></span><div><span class="name">Резервное питание</span><div class="meta">ОКК, холод. камеры</div></div></div>
+        <div class="sp-item"><span class="dot" style="background:var(--accent);"></span><div><span class="name">Дизель-генератор</span><div class="meta">опция для длительных отключений</div></div></div>
+      </div>
+      <div class="sp-group">
+        <div class="sp-group-title">Канализация</div>
+        <div class="sp-item"><span class="dot"></span><div><span class="name">Санузлы</span><div class="meta">бытовая канализация</div></div></div>
+        <div class="sp-item"><span class="dot"></span><div><span class="name">Технологические стоки</span><div class="meta">нейтрализация перед выводом</div></div></div>
+      </div>
+
+      <h3 style="margin-top: 20px;"><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.3"/><path d="M16.5 14c2.8 0 4.5 1.4 4.5 4"/></svg> Инженерная служба · 1 чел</h3>
+      <div class="sp-item"><span class="dot"></span><div><span class="name">Инженер HVAC/WFI</span><div class="meta">главный · 175к ₽ · GMP обязателен</div></div></div>
+      <div style="margin-top: 14px; padding: 10px; background: var(--ds-bg-elevated); border-radius: var(--r-chip); font-size: 10px; font-family: var(--font-mono); color: var(--ds-ink-3); line-height: 1.5;">
+        Обслуживание скрубберов, фильтров, IQ/OQ/PQ оборудования, валидация систем — через аутсорс-подрядчика (CSV-консультант, 120к ₽)
+      </div>
+    </div>
+  </div>
+</div>

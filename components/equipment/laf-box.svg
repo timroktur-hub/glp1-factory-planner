@@ -1,0 +1,9 @@
+<!-- Ламинарный бокс + весы (класс D, п. 3.13) -->
+<symbol id="eq-laf-box" viewBox="0 0 120 80">
+  <rect x="2" y="14" width="116" height="62" rx="6" fill="#fff" stroke="var(--ds-ink-2)" stroke-width="1.2"/>
+  <rect x="2" y="2" width="116" height="12" rx="3" fill="var(--ds-bg-soft)" stroke="var(--ds-ink-4)" stroke-width=".6"/>
+  <g stroke="var(--ds-ink-4)" stroke-width=".5"><line x1="12" y1="8" x2="108" y2="8"/></g>
+  <rect x="42" y="50" width="36" height="14" rx="2" fill="var(--ds-bg-soft)" stroke="var(--ds-ink-2)"/>
+  <rect x="48" y="40" width="24" height="10" rx="2" fill="#18181B"/>
+  <text x="60" y="48" text-anchor="middle" style="font-family:var(--ds-font-label);font-size:6px;fill:var(--ds-positive);">0.1 мг</text>
+</symbol>
