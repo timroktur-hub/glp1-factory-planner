@@ -13,6 +13,7 @@
   const base = JSON.parse(document.getElementById('plan-layout').textContent);
   let layout = clone(base);
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.version === base.version) layout = s; } catch (e) {}
+  layout.items.forEach(i => { delete i.icon; }); // без эмодзи, в том числе в ранее сохранённых раскладках
   const wrap = document.getElementById('plan-wrap'), bar = document.getElementById('plan-toolbar'), stats = document.getElementById('plan-stats');
   const state = { edit: false, sel: null, savedAt: null, hist: [], hi: -1 };
   const nodes = {}; // id -> {g, art}
