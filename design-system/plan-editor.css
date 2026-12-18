@@ -114,7 +114,7 @@
 .section-header { font:600 13px var(--ds-font-ui); }
 .staff-table th { font:600 11px var(--ds-font-content); }
 /* закрытая полоса над парящей шапкой */
-.top-bar::before { content:''; position:fixed; left:0; right:0; top:0; height:12px; background:var(--ds-bg-page); z-index:-1; pointer-events:none; }
+.top-bar::before { content:''; position:absolute; left:-24px; right:-24px; top:-12px; height:12px; background:var(--ds-bg-page); pointer-events:none; }
 .kpi-tile.accent { background:var(--ds-accent-lo); border-color:var(--ds-accent-hi); }
 
 .bv-fp { stroke:var(--flow-personnel); }
@@ -165,3 +165,33 @@
 .eq-sub { display:block; font-size:11px; color:var(--ds-ink-3); }
 .eq-ok { color:#2F7D4F !important; } .eq-bad { color:#B3261E !important; font-weight:600; }
 .eq-c { display:inline-block; padding:0 6px; border-radius:6px; font-size:11px; background:#fff; border:0.5px solid var(--ds-border-strong); }
+
+/* ───── телефон ───── */
+html, body { overflow-x:clip; }
+@media (max-width:700px) {
+  .top-bar { margin:8px 8px 0; top:8px; padding:0 8px; height:48px; gap:8px; }
+  .top-bar::before { left:-8px; right:-8px; top:-8px; height:8px; }
+  .top-bar .brand-name { display:none; }
+  .slide-grid, .slide-grid.full { padding:10px 8px; gap:10px; }
+  .canvas, .slide-grid.full .canvas { padding:14px 12px; min-width:0; }
+  .canvas-toolbar { position:static; flex-wrap:wrap; margin:0 0 10px; }
+  .canvas-toolbar span { white-space:normal; }
+  .slide-title { font-size:20px; }
+  .plan-toolbar { gap:6px; }
+  .plan-toolbar .pe-f { flex-wrap:wrap; }
+  .plan-toolbar .pe-saved { margin-left:0; }
+  .bv-secs .ps-grid.bv-g, .ps-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .bv-secs .ps-cell, .ps-cell { min-width:0; padding:8px 10px; }
+  .ps-v { font-size:15px; } .ps-s { white-space:normal; font-size:10px; }
+  .bv-secs .ps-list, .ps-list { grid-template-columns:minmax(0,1fr); }
+  .ps-row { white-space:normal; }
+  .ps-row span { white-space:normal; }
+  .hero, .hero-kpis { min-width:0; }
+  .hero-wrap { padding:10px 8px 0 !important; margin:0 !important; }
+  .hero.hero-card { padding:16px 14px !important; }
+  .eq-card { flex-direction:column; } .eq-draw { max-width:100%; }
+  .eq-kv { grid-template-columns:120px 1fr; }
+  .req-grid { grid-template-columns:minmax(0,1fr); }
+  .eng-matrix, .staff-table-wrap, .canvas > table { overflow-x:auto; display:block; }
+  .side-panel { padding:14px 12px; }
+}
